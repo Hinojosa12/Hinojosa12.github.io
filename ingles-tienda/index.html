@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -63,6 +63,7 @@ h2{font-size:20px;margin:10px 0 0}
 .bub.c{background:#1e293b;align-self:flex-start;border-bottom-left-radius:4px}
 .bub.y{background:#14532d;align-self:flex-end;border-bottom-right-radius:4px}
 </style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f172a"><link rel="icon" href="icon-192.png">
 </head>
 <body>
 <div id="top" class="hidden">
@@ -730,5 +731,6 @@ function goHome() {
 on('#stopbtn', goHome);
 goHome();
 </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>

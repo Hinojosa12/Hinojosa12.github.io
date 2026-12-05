@@ -55,6 +55,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:syste
 .why{background:rgba(248,113,113,.12);border-left:4px solid #f87171;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.45}
 #toast{position:fixed;left:50%;top:45%;transform:translateX(-50%);z-index:15;background:#15803d;color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;text-align:center;max-width:90%}
 </style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f172a"><link rel="icon" href="icon-192.png">
 </head>
 <body>
 <div id="app"></div>
@@ -85,7 +86,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:syste
   <button class="b1" id="go">Entrar a la tienda</button>
 </div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script src="objetos.js"></script>
 <script>
 if (!window.THREE) {
@@ -1017,5 +1018,6 @@ on('#go', () => {
 updateMins(); updateScore();
 requestAnimationFrame(frame);
 </script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
