@@ -721,7 +721,7 @@ function goHome() {
     }).join('')}
     <p class="small">Repite SIEMPRE en voz alta, aunque te dé pena: así es como se aprende a hablar. Usa audífonos o el volumen alto.</p>
     <button class="b2 wide" id="reset">Borrar progreso</button>`);
-  on('#go', () => startSession());
+  on('#go', () => { if (histDue()) location.href = 'historias.html?repaso=1'; else startSession(); });
   document.querySelectorAll('[data-dlg]').forEach(b => b.onclick = () => startSession({ type: 'dialog', mod: b.dataset.dlg }));
   on('#reset', () => {
     if (confirm('¿Seguro que quieres borrar todo el progreso?')) {
@@ -730,6 +730,8 @@ function goHome() {
   });
 }
 on('#stopbtn', goHome);
+function histDue() { try { const h = JSON.parse(localStorage.getItem('historias.v1')) || {}; return Object.keys(h).some(k => k.endsWith('_done')) && h.lastRev !== today(); } catch (e) { return false; } }
+if (location.search.includes('go=1')) { history.replaceState(null, '', 'index.html'); setTimeout(() => startSession(), 0); }
 goHome();
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>

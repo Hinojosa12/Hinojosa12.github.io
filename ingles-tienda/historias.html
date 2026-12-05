@@ -1,3 +1,4 @@
+﻿
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -363,19 +364,64 @@ async function typeStep(st, L, label) {
     speak(L.en); await waitNext();
   }
 }
+/* Pedir antes de mostrar: ve el dibujo, intenta decir la frase y luego la escucha */
+async function recallStep(st, L, label) {
+  card(`<div class="step">${esc(st.title)} · ${label} · Recuerda</div>${SCENES[L.scene]()}
+    <div class="big">🤔 ¿Qué pasa aquí?</div>
+    <div class="tip">Di la frase en inglés <b>en voz alta</b> antes de escucharla. Si no te sale completa, di lo que recuerdes.</div>
+    <button class="b1" id="next">👂 Ya lo intenté, quiero escucharla</button>`);
+  await waitNext();
+  card(`<div class="step">${esc(st.title)} · ${label} · Comprueba</div>${SCENES[L.scene]()}
+    <div class="big">${esc(L.en)}</div><div class="es">${esc(L.es)}</div>
+    <button class="b2" id="p1">🔊 Otra vez</button>
+    <div class="row"><button class="b1" id="ok" disabled style="flex:1">✓ La dije bien</button><button class="b2" id="ko" disabled style="flex:1">✘ Me equivoqué</button></div>`);
+  on('#p1', () => speak(L.en));
+  await speak(L.en); await wait(300);
+  $('#ok').disabled = false; $('#ko').disabled = false;
+  const good = await new Promise(r => { on('#ok', () => r(true)); on('#ko', () => r(false)); });
+  if (!good) await sayStep(L.en, L.es, `${esc(st.title)} · ${label} · Repítela`, SCENES[L.scene]());
+  return good;
+}
 async function reviewPrev(st, k) {
-  if (!k) return;
-  for (let i = 0; i < k; i++) {
-    const L = st.lines[i];
-    card(`<div class="step">${esc(st.title)} · Repaso de la historia · ${i + 1} de ${k}</div>${SCENES[L.scene]()}
-      <div class="big">${esc(L.en)}</div><div class="es">${esc(L.es)}</div>
-      <div class="small">Escucha y repítela en voz alta.</div>
-      <button class="b2" id="p1">🔊 Otra vez</button><button class="b1" id="next" disabled>Escucha primero…</button>`);
-    on('#p1', () => speak(L.en));
-    await speak(L.en); await wait(300);
-    const b = $('#next'); b.disabled = false; b.textContent = '✓ Ya la dije';
+  for (let i = 0; i < k; i++) await recallStep(st, st.lines[i], `Repaso de la historia · ${i + 1} de ${k}`);
+}
+/* Escribir de memoria: sale la palabra en español y hay que escribirla en inglés */
+function storyWords(st) {
+  const seen = new Set(), out = [];
+  for (const L of st.lines) for (const t of L.teach) if (t.w && !seen.has(norm(t.w))) { seen.add(norm(t.w)); out.push(t); }
+  return out;
+}
+async function vocabStep(st, words, label) {
+  const q = shuffle(words.map(t => ({ t, again: false })));
+  let errors = 0, n = 0;
+  while (q.length) {
+    const it = q.shift(), t = it.t; n++;
+    card(`<div class="step">${esc(st.title)} · ${label} · Escribe de memoria</div>
+      <div class="small">¿Cómo se dice en inglés?</div>
+      ${t.pic && t.pic !== 'scene' ? `<div class="pic" style="font-size:80px">${t.pic}</div>` : ''}
+      <div class="word" style="color:#fcd34d">${esc(t.es)}</div>
+      <input class="inp" id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Escribe en inglés…">
+      <div class="small">Quedan ${q.length + 1} palabras.</div>
+      <button class="b1" id="chk">Comprobar</button>`);
+    $('#inp').focus();
+    const res = await new Promise(r => { on('#chk', () => r($('#inp').value)); $('#inp').onkeydown = e => { if (e.key === 'Enter') r($('#inp').value); }; });
+    if (norm(res) === norm(t.w)) {
+      speak(t.w);
+      card(`<div class="ok">✔ ¡Correcto!</div><div class="word">${esc(t.w)}<small>${esc(t.es)}</small></div>${next()}`);
+    } else {
+      errors++;
+      if (!it.again) q.push({ t, again: true });
+      speak(t.w);
+      card(`<div class="bad">✘ No era así</div>${res.trim() ? `<div class="small">Tú escribiste:</div><div class="big">${esc(res)}</div>` : ''}
+        <div class="small">Lo correcto:</div><div class="word">${esc(t.w)}<small>${esc(t.es)}</small></div>
+        <div class="tip">${esc(t.w.split('').join(' '))}</div>
+        <button class="b2" id="p1">🔊 Escuchar</button>${next()}
+        ${!it.again ? '<div class="small">Te la vuelvo a preguntar al final.</div>' : ''}`);
+      on('#p1', () => speak(t.w));
+    }
     await waitNext();
   }
+  return errors;
 }
 async function learnLine(st, k) {
   const L = st.lines[k], label = `Frase ${k + 1} de ${st.lines.length}`;
@@ -421,9 +467,10 @@ async function fullText(st) {
     card(`<div class="bad">✘ Ese no es el orden</div><div class="small">Mira otra vez la historia:</div>${lines.map(L => `<div class="line">${SCENES[L.scene]()}<div>${esc(L.en)}</div></div>`).join('')}${next('Intentar otra vez ▸')}`);
     await waitNext();
   }
-  H[st.id + '_done'] = (H[st.id + '_done'] || 0) + 1; saveH();
-  card(`<div class="ok">🎉 ¡Texto aprendido!</div><div class="big">${esc(st.title)}</div><div class="es">${esc(st.es)}</div>
-    <div class="tip">Ahora léelo todo en voz alta sin mirar la traducción. Mañana repásalo una vez más.</div>${next('Volver ▸')}`);
+  const errs = await vocabStep(st, storyWords(st), 'Palabras de la historia');
+  H[st.id + '_done'] = (H[st.id + '_done'] || 0) + 1; H.lastRev = today(); saveH();
+  card(`<div class="ok">🎉 ¡Texto aprendido!</div><div class="es">${errs ? `Fallaste ${errs} palabra(s) al escribirlas de memoria. Mañana salen en el repaso.` : '¡Escribiste todas las palabras sin errores!'}</div><div class="big">${esc(st.title)}</div><div class="es">${esc(st.es)}</div>
+    <div class="tip">Desde mañana, esta historia sale en el <b>repaso del día</b> con menos pasos: ver el dibujo, decir la frase y escribir palabras de memoria.</div>${next('Volver ▸')}`);
   await waitNext();
 }
 async function playStory(st) {
@@ -444,22 +491,51 @@ async function playStory(st) {
   await fullText(st);
   busy = false; home();
 }
+const doneStories = () => STORIES.filter(st => H[st.id + '_done']);
+const reviewDue = () => doneStories().length > 0 && H.lastRev !== today();
+async function dailyReview() {
+  busy = true;
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+  for (const st of doneStories()) {
+    card(`<div class="step">📚 Repaso del día</div><h1>${st.icon} ${esc(st.title)}</h1><div class="es">${esc(st.es)}</div>
+      <div class="tip">Mira cada dibujo y di la frase <b>antes</b> de escucharla. Al final escribes algunas palabras de memoria.</div>${next('Empezar ▸')}`);
+    await waitNext();
+    for (let i = 0; i < st.lines.length; i++) await recallStep(st, st.lines[i], `Repaso · ${i + 1} de ${st.lines.length}`);
+    await vocabStep(st, shuffle(storyWords(st)).slice(0, 5), 'Repaso');
+  }
+  H.lastRev = today(); saveH();
+  busy = false;
+  card(`<div class="ok">✔ Repaso del día terminado</div><div class="es">Mañana te tocará otra vez.</div>${next(FROM_PRACTICE ? 'Seguir con la práctica ▸' : 'Ver las historias ▸')}`);
+  await waitNext();
+  if (FROM_PRACTICE) location.href = 'index.html?go=1'; else home();
+}
+const FROM_PRACTICE = location.search.includes('repaso=1');
 function home() {
   busy = false;
+  if (reviewDue()) {
+    card(`<a class="b2" href="index.html" style="align-self:flex-start">← Práctica</a>
+      <h1>📚 Repaso del día</h1>
+      <div class="es">Antes de seguir, repasa las historias que ya aprendiste: ${doneStories().map(st => esc(st.title)).join(', ')}.</div>
+      <div class="tip">Es más corto que aprenderlas: ves cada dibujo, intentas decir la frase y escribes algunas palabras de memoria.</div>
+      <button class="b1" id="rev">▶ Empezar el repaso</button>`);
+    on('#rev', dailyReview);
+    return;
+  }
   if (window.speechSynthesis) speechSynthesis.cancel();
   card(`<a class="b2" href="index.html" style="align-self:flex-start">← Práctica</a>
     <h1>📚 Historias</h1>
     <div class="es">Aprende frase por frase: escucha, mira, repite, ordena, deletrea y escribe. Cada vez repasas todo lo anterior y agregas algo nuevo.</div>
     ${STORIES.map((st, i) => {
       const k = H[st.id] || 0, n = st.lines.length, done = H[st.id + '_done'];
-      return `<div class="story"><span class="ico">${st.icon}</span><div><b>${esc(st.title)}</b><small>${esc(st.es)} · ${done ? '✔ aprendido' : `${k} de ${n} frases`}</small>
+      const locked = i > 0 && !H[STORIES[i - 1].id + '_done'];
+      return `<div class="story" style="${locked ? 'opacity:.45' : ''}"><span class="ico">${locked ? '🔒' : st.icon}</span><div><b>${esc(st.title)}</b><small>${locked ? 'Termina la historia anterior para abrirla' : `${esc(st.es)} · ${done ? '✔ aprendido' : `${k} de ${n} frases`}`}</small>
         <div class="bar"><i style="width:${Math.round(k / n * 100)}%"></i></div></div>
-        <button class="b1" data-i="${i}" style="padding:10px 14px;font-size:16px">${done ? 'Repasar' : k ? 'Seguir' : 'Empezar'}</button></div>`;
+        ${locked ? '' : `<button class="b1" data-i="${i}" style="padding:10px 14px;font-size:16px">${done ? 'Repasar' : k ? 'Seguir' : 'Empezar'}</button>`}</div>`;
     }).join('')}
-    <p class="small">Consejo: termina una historia antes de empezar otra.</p>`);
+    <p class="small">Las historias se abren en orden: termina una para abrir la siguiente.</p>`);
   document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => playStory(STORIES[+b.dataset.i]));
 }
-home();
+if (FROM_PRACTICE && reviewDue()) dailyReview(); else home();
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
