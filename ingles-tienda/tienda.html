@@ -50,7 +50,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:syste
 .mic{font:800 17px system-ui;padding:11px 16px;border-radius:999px;border:none;background:#22c55e;color:#04130a;cursor:pointer}
 .mic.on{background:#ef4444;color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.55}}
-.miss{color:#f87171;font-weight:800;text-decoration:underline}
+.sayq{background:rgba(127,211,255,.1);border-left:4px solid #7fd3ff;padding:8px 10px;border-radius:8px;font-size:15px;line-height:1.45}.sayq.badq{background:rgba(248,113,113,.12);border-left-color:#f87171}.sayq.okq{background:rgba(74,222,128,.12);border-left-color:#4ade80}.opt.picked{border-color:#7fd3ff;background:rgba(30,58,138,.55)}.miss{color:#f87171;font-weight:800;text-decoration:underline}
 .hit{color:#4ade80;font-weight:700}
 .why{background:rgba(248,113,113,.12);border-left:4px solid #f87171;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.45}
 #toast{position:fixed;left:50%;top:45%;transform:translateX(-50%);z-index:15;background:#15803d;color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;text-align:center;max-width:90%}
@@ -750,8 +750,8 @@ async function answer(o, btn) {
   mission.phase = 'say'; mission.sayTries = 0; mission.sayOpt = o;
   a.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b !== btn) b.classList.add('hidden'); });
   a.querySelectorAll('.fb').forEach(f => { if (f !== fb) f.classList.add('hidden'); });
-  btn.classList.add('right');
-  fb.innerHTML = `<div class="good">✔ <b>¡Correcta!</b> Ahora <b>dísela en voz alta</b> al cliente.
+  btn.classList.add('picked');
+  fb.innerHTML = `<div class="sayq" id="sayq"><span id="sayt">&#128077; <b>Buena elecci&oacute;n.</b> Ahora <b>d&iacute;sela en voz alta</b> al cliente. Si no te entiende, no cuenta.</span>
     <div class="row"><button class="mic" id="mic">🎤 Hablar</button><button class="mini" id="hear">🔊 Escuchar</button><button class="mini" id="slow">🐢 Lento</button></div>
     <div id="heard" class="tip"></div></div>`;
   on('#mic', () => listen());
@@ -776,10 +776,11 @@ function scoreSay(heard, target) {
   return { s: (tw.length - tw.filter(w => miss.has(w)).length) / (tw.length || 1), miss };
 }
 function sayHeard(html) { const h = $('#heard'); if (h) h.innerHTML = html; }
+function sayState(cls, txt) { const q = $('#sayq'); if (q) q.className = 'sayq ' + cls; const t = $('#sayt'); if (t) t.innerHTML = txt; }
 function sayFail(html) {
   mission.sayTries++;
   const skip = mission.sayTries >= 3 ? ` <button class="mini" id="skip">Seguir sin micrófono</button>` : '';
-  sayHeard(html + skip);
+  sayHeard(html + skip); sayState('badq', '&#10008; <b>Todav&iacute;a no.</b> D&iacute;sela otra vez, m&aacute;s claro.');
   on('#skip', () => { stopRec(); startWalk(); });
 }
 function listen() {
@@ -802,7 +803,7 @@ function listen() {
     for (const t of alts) { const sc = scoreSay(t, o.en); if (!best || sc.s > best.s) { best = sc; bestTxt = t; } }
     if (best && best.s >= .7) {
       sayHeard(`<span class="ok">✔ ¡Te entendí!</span> «${esc(bestTxt)}»`);
-      mission.phase = 'said';
+      mission.phase = 'said'; sayState('okq', '&#10004; <b>&iexcl;Correcto!</b> El cliente te entendi&oacute;.'); const pb = document.querySelector('.opt.picked'); if (pb) pb.classList.replace('picked', 'right');
       setTimeout(startWalk, 900);
     } else {
       const marked = o.en.split(' ').map(tok => words(tok).some(w => best && best.miss.has(w)) ? `<span class="miss">${esc(tok)}</span>` : `<span class="hit">${esc(tok)}</span>`).join(' ');
