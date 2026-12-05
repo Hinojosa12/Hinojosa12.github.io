@@ -33,7 +33,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:syste
 #cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.85);z-index:3;pointer-events:none}
 #stick{display:none;position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.55);z-index:6;pointer-events:none}
 #knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.8)}
-#hint{position:fixed;bottom:10px;right:12px;font-size:12px;opacity:.85;z-index:5;text-shadow:0 1px 3px #000;text-align:right;line-height:1.4}
+@media (pointer:coarse){#hint{display:none!important}}#hint{position:fixed;bottom:10px;right:12px;font-size:12px;opacity:.85;z-index:5;text-shadow:0 1px 3px #000;text-align:right;line-height:1.4}
 #start{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.55)}
 #start .box{background:#f6f1ea;color:#1e1e1c;border-radius:16px;padding:22px 24px;max-width:420px;margin:16px}
 #start h1{margin:0 0 6px;font-size:24px}
@@ -994,7 +994,7 @@ function frame(now) {
     const zid = zoneAt();
     if (zid !== pendingZone) { pendingZone = zid; zoneT = now; }
     else if (zid !== zone && now - zoneT > 450) enterZone(zid);
-    if (cust.visible && mission && !['ask', 'say', 'said'].includes(mission.phase)) {
+    if (cust.visible && mission && !mission.done && !['ask', 'say', 'said'].includes(mission.phase)) {
       trail.push({ x: P.x, y: P.y, z: P.z, t: now });
       while (trail.length > 2 && now - trail[1].t > 900) trail.shift();
       const tgt = trail[0];
@@ -1018,6 +1018,7 @@ on('#go', () => {
 updateMins(); updateScore();
 requestAnimationFrame(frame);
 </script>
+<script src="gente.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
