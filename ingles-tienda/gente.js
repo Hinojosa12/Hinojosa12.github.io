@@ -1,4 +1,4 @@
-﻿/* ================= GENTE: clientes que pasean por la tienda ================= */
+/* ================= GENTE: clientes que pasean por la tienda ================= */
 const SKINS = [0x8d5a3b, 0xc68642, 0xe0ac69, 0x5c3a21, 0xf1c27d, 0x3d2314];
 const HAIRS = [0x1a1110, 0x3b2314, 0x6b4423, 0x111111, 0x8b5a2b];
 const TOPS = [0xdb2777, 0x2563eb, 0x16a34a, 0xf59e0b, 0x9333ea, 0xef4444, 0x0d9488, 0xf1f5f9, 0x1f2937, 0xfacc15];
@@ -87,7 +87,7 @@ const NPCS = [];
 function spotXZ(sec, i) { const a = SPOTS[sec].at[i]; return [a[0], a[1]]; }
 function placeNpc(n, sec, i) {
   taken[sec][i] = n; n.sec = sec; n.spot = i;
-  n.wait = 40 + Math.random() * 40; n.state = 'browse';
+  n.wait = 13 + Math.random() * 4; n.state = 'browse';
 }
 for (const sec of Object.keys(SPOTS)) for (let i = 0; i < 2; i++) {
   const root = new THREE.Group(); scene.add(root);
@@ -96,12 +96,12 @@ for (const sec of Object.keys(SPOTS)) for (let i = 0; i < 2; i++) {
   const up = ['electro', 'juguetes', 'ninos'].includes(sec);
   root.position.set(x, up ? FLOOR_Y : 0, z);
   placeNpc(n, sec, i);
-  n.wait = 10 + Math.random() * 60;
+  n.wait = 2 + Math.random() * 15;
   NPCS.push(n);
 }
 function sendNpc(n) {
   const opts = Object.keys(SPOTS).filter(s => s !== n.sec && taken[s].includes(null));
-  if (!opts.length) { n.wait = 20; return; }
+  if (!opts.length) { n.wait = 5; return; }
   const sec = pick(opts), i = taken[sec].indexOf(null);
   if (n.sec) taken[n.sec][n.spot] = null;
   taken[sec][i] = n;
@@ -163,7 +163,7 @@ function peopleLoop(now) {
       if (n.wait <= 0) sendNpc(n);
     } else if (n.state === 'walk') {
       const t = n.path[0];
-      if (!t) { n.state = 'browse'; n.wait = 50 + Math.random() * 20; continue; }
+      if (!t) { n.state = 'browse'; n.wait = 13 + Math.random() * 4; continue; }
       const dx = t[0] - pos.x, dz = t[1] - pos.z, d = Math.hypot(dx, dz), step = 1.1 * dt;
       if (d <= step) { pos.x = t[0]; pos.z = t[1]; n.path.shift(); }
       else { pos.x += dx / d * step; pos.z += dz / d * step; faceTo(o, t[0], t[1], dt * 8); }
