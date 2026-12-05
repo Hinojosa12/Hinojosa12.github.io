@@ -2,103 +2,302 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Tienda 3D · Guía al cliente</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Inglés para la tienda</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
-#app{position:fixed;inset:0}
-#app canvas{display:block}
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:#fff;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer}
 .hidden{display:none!important}
-#top{position:fixed;top:8px;left:8px;right:8px;z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-#top > *{pointer-events:auto}
-.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pill{font:700 13px system-ui;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(15,15,20,.6);color:#fff;text-decoration:none;cursor:pointer}
-#views{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
-#views button{flex:0 0 auto;font:600 12px system-ui;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(15,15,20,.55);color:#fff;cursor:pointer}
-.card{background:rgba(10,14,28,.84);border-radius:14px;padding:10px 12px;max-width:520px}
-.where{font-size:19px;font-weight:800}
-.es{color:#fcd34d;font-size:14px;line-height:1.35}
-.tip{font-size:13px;line-height:1.45;margin-top:6px}
-.tip b{font-size:15px}
-.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.chips button,.mini{font:600 12px system-ui;padding:4px 9px;border-radius:999px;border:1px solid #334155;background:#1e293b;color:#fff;cursor:pointer}
-#mission{border:2px solid #fcd34d}
-#mission .t{font-size:11px;color:#fcd34d;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-#mission .q{font-size:18px;font-weight:800;margin:3px 0}
-.b1{background:#fcd34d;color:#1a1400;border:none;border-radius:10px;padding:8px 12px;font:800 14px system-ui;cursor:pointer}
-.ok{color:#4ade80;font-weight:800;font-size:16px}
-.bad{color:#f87171;font-weight:800;font-size:16px}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
-#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.85);z-index:3;pointer-events:none}
-#stick{display:none;position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.55);z-index:6;pointer-events:none}
-#knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.8)}
-#hint{position:fixed;bottom:10px;right:12px;font-size:12px;opacity:.85;z-index:5;text-shadow:0 1px 3px #000;text-align:right;line-height:1.4}
-#start{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.55)}
-#start .box{background:#f6f1ea;color:#1e1e1c;border-radius:16px;padding:22px 24px;max-width:420px;margin:16px}
-#start h1{margin:0 0 6px;font-size:24px}
-#start p{font-size:14px;line-height:1.5;margin:6px 0}
-#start kbd{background:#1e1e1c;color:#fff;border-radius:4px;padding:1px 6px;font-size:12px}
-#toast{position:fixed;left:50%;top:45%;transform:translateX(-50%);z-index:15;background:#15803d;color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;text-align:center;max-width:90%}
+#top{position:sticky;top:0;z-index:5;background:#111c33;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1e293b}
+#top .bar{flex:1}
+#toptxt{font-size:15px;color:#cbd5e1;white-space:nowrap}
+.bar{height:10px;background:#334155;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#4ade80;transition:width .5s}
+#card{max-width:560px;margin:0 auto;padding:18px 16px 48px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:30px;margin:0}
+h2{font-size:20px;margin:10px 0 0}
+.step{font-size:13px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px}
+.who{color:#7fd3ff;font-weight:700;font-size:17px}
+.big{font-size:28px;font-weight:800;line-height:1.25}
+.big2{font-size:21px;font-weight:700;line-height:1.3}
+.es{font-size:19px;color:#fcd34d;line-height:1.35}
+.gy{font-size:14px;background:#14532d;color:#bbf7d0;padding:4px 10px;border-radius:999px;align-self:flex-start}
+.tip{background:rgba(252,211,77,.12);border-left:4px solid #fcd34d;padding:10px 12px;border-radius:8px;font-size:17px;line-height:1.4}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.b1{background:#fcd34d;color:#1a1400;border:none;border-radius:14px;padding:16px;font-size:20px;font-weight:800}
+.b1:disabled{opacity:.45}
+.b2{background:#1e293b;color:#fff;border:1px solid #334155;border-radius:12px;padding:12px 14px;font-size:17px}
+.wide{width:100%}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts.grid{display:grid;grid-template-columns:1fr 1fr}
+.opt{background:#1e293b;color:#fff;border:2px solid #334155;border-radius:14px;padding:16px;font-size:20px;font-weight:700;text-align:left}
+.opt:active{border-color:#7fd3ff}
+.grid .opt{text-align:center;font-size:24px}
+.ok{color:#4ade80;font-size:24px;font-weight:800}
+.bad{color:#f87171;font-size:24px;font-weight:800}
+.say{font-size:20px;font-weight:700}
+.count{color:#94a3b8;font-size:16px}
+.list{display:flex;flex-direction:column;gap:8px}
+.li{display:flex;align-items:center;gap:10px;background:#1e293b;border-radius:12px;padding:10px 12px}
+.li div{flex:1}
+.li b{display:block;font-size:19px}
+.li span{color:#fcd34d;font-size:15px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat div{background:#1e293b;border-radius:12px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:28px}
+.stat span{font-size:13px;color:#94a3b8}
+.mod{display:flex;gap:12px;align-items:center;background:#1e293b;border-radius:12px;padding:12px}
+.mod > span{font-size:28px}
+.mod > div{flex:1}
+.mod small{display:block;color:#94a3b8}
+.small{font-size:14px;color:#94a3b8;line-height:1.4}
+.slots,.chips{display:flex;flex-wrap:wrap;gap:8px}
+.slots{min-height:66px;padding:10px;border:2px dashed #475569;border-radius:12px;align-items:center}
+.chip{background:#1e293b;border:2px solid #475569;border-radius:10px;padding:10px 13px;font-size:19px;font-weight:700;color:#fff}
+.chip.on{background:#1e3a8a;border-color:#7fd3ff}
+.chip.ghost{opacity:.2;border-style:dashed}
+.chat{display:flex;flex-direction:column;gap:8px}
+.bub{max-width:86%;padding:10px 14px;border-radius:16px;font-size:18px;line-height:1.35}
+.bub small{display:block;color:#fcd34d;font-size:14px;margin-top:3px}
+.bub.c{background:#1e293b;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.y{background:#14532d;align-self:flex-end;border-bottom-right-radius:4px}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<div id="cross"></div>
-<div id="top">
-  <div class="bar">
-    <a class="pill" href="index.html">← Práctica</a>
-    <button class="pill" id="missionbtn">🎯 Misión</button>
-    <span class="pill" id="mins">0/25 min</span>
-    <span class="pill" id="score">✔ 0 · ✘ 0</span>
-  </div>
-  <div id="views"></div>
-  <div id="mission" class="card hidden"></div>
-  <div id="cap" class="card hidden"></div>
+<div id="top" class="hidden">
+  <div class="bar"><i id="topbar"></i></div>
+  <span id="toptxt"></span>
+  <button class="b2" id="stopbtn">Terminar</button>
 </div>
-<div id="stick"><div id="knob"></div></div>
-<div id="hint">PC: W A S D o flechas para caminar · arrastra el ratón para mirar<br>Teléfono: dedo izquierdo para caminar · dedo derecho para mirar</div>
-<div id="toast" class="hidden"></div>
-<div id="start"><div class="box">
-  <h1>🏬 Tienda 3D</h1>
-  <p>Camina por la tienda como si estuvieras dentro.</p>
-  <p><b>PC:</b> <kbd>W A S D</kbd> o flechas para caminar, <kbd>Shift</kbd> para ir rápido. Arrastra con el ratón para mirar.</p>
-  <p><b>Teléfono:</b> pon el dedo en la mitad izquierda para caminar y arrastra en la mitad derecha para mirar.</p>
-  <p><b>🎯 Misión:</b> un cliente te pregunta dónde está algo y tú lo llevas caminando. Él te sigue.</p>
-  <p>La escalera del fondo, a la derecha, sube a los juguetes y a la ropa de niños.</p>
-  <button class="b1" id="go">Entrar a la tienda</button>
-</div></div>
+<div id="card"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-if (!window.THREE) {
-  document.getElementById('start').innerHTML = '<div class="box"><h1>Sin conexión</h1><p>La tienda 3D necesita internet la primera vez para cargar el motor 3D. Conéctate y recarga la página.</p></div>';
-  throw new Error('THREE no cargó');
-}
+/* ================= CONFIGURACIÓN ================= */
+const CFG = { name: 'Gloria', goalMin: 25, newPerDay: 6 };
+const INTERVALS = [0, 1, 2, 4, 7, 14, 30];
 
-/* ================= GUARDADO (compartido con la app de práctica) ================= */
-const CFG = { goalMin: 25 };
-const KEY = 'tienda-ingles.v1';
-function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function addDays(ds, n) { const d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return s; } catch (e) {} return { items: {}, days: {}, streak: 0, lastGoal: '' }; }
-let S = load();
-S.days = S.days || {};
-S.tour = S.tour || { served: 0, errors: 0 };
-function save() {
-  try {
-    const fresh = load();
-    fresh.days = S.days; fresh.streak = S.streak; fresh.lastGoal = S.lastGoal; fresh.tour = S.tour;
-    localStorage.setItem(KEY, JSON.stringify(fresh));
-  } catch (e) {}
-}
-function dayRec() { const t = today(); return S.days[t] || (S.days[t] = { ms: 0, newCount: 0 }); }
+const MODULES = [
+  { id: 'm1', name: 'Saludar y ofrecer ayuda', icon: '👋' },
+  { id: 'm2', name: 'Tallas, colores y probador', icon: '👗' },
+  { id: 'm3', name: 'Precios, caja y pago', icon: '💵' }
+];
 
-/* ================= UTILIDADES Y VOZ ================= */
+/*
+  c = lo que dice el cliente [inglés, español, 1 si es estilo guyanés]
+  a = respuestas correctas [inglés, español]
+  t = trampas [inglés, lo que significa de verdad, por qué está mal]
+*/
+const ITEMS = [
+  { id: 'm1-hola', mod: 'm1',
+    c: [[`Good morning.`, `Buenos días.`], [`Hi!`, `¡Hola!`], [`Morning!`, `¡Buenos días!`, 1]],
+    a: [[`Good morning! Welcome.`, `¡Buenos días! Bienvenido.`], [`Hi! Welcome to our store.`, `¡Hola! Bienvenido a nuestra tienda.`], [`Good morning! How can I help you?`, `¡Buenos días! ¿En qué le puedo ayudar?`]],
+    t: [[`You're welcome.`, `De nada.`, `Se responde cuando alguien te da las gracias. El cliente solo te saludó.`],
+        [`Good night.`, `Buenas noches (solo al despedirse).`, `"Good night" es para despedirse de noche, nunca para saludar.`],
+        [`Goodbye.`, `Adiós.`, `Es una despedida, y el cliente acaba de entrar.`],
+        [`I'm fine, thank you.`, `Estoy bien, gracias.`, `Responde a "How are you?", y el cliente no te preguntó eso.`]] },
+  { id: 'm1-mirando', mod: 'm1',
+    c: [[`I'm just looking, thanks.`, `Solo estoy mirando, gracias.`], [`Just looking.`, `Solo mirando.`], [`Ah only looking, thanks.`, `Solo estoy mirando, gracias.`, 1]],
+    a: [[`No problem. Let me know if you need help.`, `No hay problema. Avíseme si necesita ayuda.`], [`Okay, take your time.`, `Está bien, tómese su tiempo.`], [`Sure. I'm here if you need anything.`, `Claro. Aquí estoy si necesita algo.`]],
+    t: [[`Look at me.`, `Míreme.`, `Le pides al cliente que te mire a ti. No tiene sentido.`],
+        [`I'm looking too.`, `Yo también estoy mirando.`, `Hablas de ti. El cliente solo quiere mirar tranquilo.`],
+        [`Buy something, please.`, `Compre algo, por favor.`, `Presionas al cliente. Es de mala educación y lo espanta.`],
+        [`You can't look.`, `No puede mirar.`, `Le prohíbes mirar. En una tienda, mirar siempre está permitido.`]] },
+  { id: 'm1-busca', mod: 'm1',
+    c: [[`I'm looking for a dress.`, `Estoy buscando un vestido.`], [`Do you have dresses?`, `¿Tienen vestidos?`], [`Where are the dresses?`, `¿Dónde están los vestidos?`]],
+    a: [[`Yes, the dresses are over here.`, `Sí, los vestidos están por aquí.`], [`Sure, follow me, please.`, `Claro, sígame, por favor.`], [`This way, please.`, `Por aquí, por favor.`]],
+    t: [[`I don't have a dress.`, `Yo no tengo vestido.`, `Hablas de ti, no de la tienda. "I" es "yo".`],
+        [`Yes, I'm wearing a dress.`, `Sí, llevo puesto un vestido.`, `Hablas de tu ropa, no de lo que vende la tienda.`],
+        [`The dress is looking.`, `El vestido está mirando.`, `No tiene sentido: los vestidos no miran.`],
+        [`No, thank you.`, `No, gracias.`, `Rechazas algo que nadie te ofreció. El cliente busca algo y tú debes ayudarle.`]] },
+  { id: 'm1-ayuda', mod: 'm1',
+    c: [[`Can you help me?`, `¿Me puede ayudar?`], [`Excuse me, can I ask you something?`, `Disculpe, ¿le puedo preguntar algo?`], [`Miss, yuh could help me?`, `Señorita, ¿me puede ayudar?`, 1]],
+    a: [[`Of course! How can I help?`, `¡Claro! ¿En qué le ayudo?`], [`Sure, what do you need?`, `Claro, ¿qué necesita?`], [`Yes, of course.`, `Sí, por supuesto.`]],
+    t: [[`Help me, please.`, `Ayúdeme, por favor.`, `Es al revés: el cliente pide ayuda, no tú.`],
+        [`I can't.`, `No puedo.`, `Le niegas ayuda al cliente. Tu trabajo es ayudarle.`],
+        [`You're welcome.`, `De nada.`, `Nadie te dio las gracias todavía.`],
+        [`Excuse me.`, `Disculpe / con permiso.`, `Repites lo que dijo el cliente, pero no le respondes.`]] },
+  { id: 'm1-donde', mod: 'm1',
+    c: [[`Where are the toys?`, `¿Dónde están los juguetes?`], [`Where can I find the toys?`, `¿Dónde encuentro los juguetes?`], [`Toys deh where?`, `¿Dónde están los juguetes?`, 1]],
+    a: [[`The toys are at the back.`, `Los juguetes están al fondo.`], [`They're on the left, next to the shoes.`, `Están a la izquierda, al lado de los zapatos.`], [`Follow me, I'll show you.`, `Sígame, le enseño.`]],
+    t: [[`The toys are playing.`, `Los juguetes están jugando.`, `No tiene sentido: los juguetes no juegan.`],
+        [`I like toys.`, `Me gustan los juguetes.`, `Hablas de tus gustos y no dices dónde están.`],
+        [`Toys are for children.`, `Los juguetes son para niños.`, `Es verdad, pero no dice DÓNDE están.`],
+        [`Yes, toys.`, `Sí, juguetes.`, `Respondes "sí" a una pregunta de "dónde". "Where" pide un lugar.`]] },
+  { id: 'm1-gracias', mod: 'm1',
+    c: [[`Thank you, bye!`, `¡Gracias, adiós!`], [`Thanks for your help.`, `Gracias por su ayuda.`], [`Alright, thanks.`, `Bueno, gracias.`, 1]],
+    a: [[`You're welcome! Have a nice day.`, `¡De nada! Que tenga un buen día.`], [`Thank you for coming!`, `¡Gracias por venir!`], [`My pleasure. Come again!`, `Con gusto. ¡Vuelva pronto!`]],
+    t: [[`Welcome.`, `Bienvenido.`, `Eso se dice cuando el cliente LLEGA, no cuando se va.`],
+        [`Good morning.`, `Buenos días.`, `Es un saludo, no una despedida.`],
+        [`Same to you.`, `Igualmente.`, `Sirve para devolver un deseo. El cliente te dio las gracias, no te deseó nada.`],
+        [`Thanks for your help.`, `Gracias por su ayuda.`, `Repites lo que dijo el cliente. Pero quien ayudó fuiste tú.`]] },
+
+  { id: 'm2-talla', mod: 'm2',
+    c: [[`Do you have this in medium?`, `¿Tiene esto en talla mediana?`], [`Do you have a medium?`, `¿Tiene una mediana?`], [`Yuh got dis in medium?`, `¿Tiene esto en mediana?`, 1]],
+    a: [[`Let me check for you.`, `Déjeme revisar.`], [`Yes, here's a medium.`, `Sí, aquí hay una mediana.`], [`One moment, I'll check.`, `Un momento, voy a revisar.`]],
+    t: [[`I'm a medium.`, `Yo soy talla mediana.`, `Hablas de tu talla, no de la del cliente.`],
+        [`Medium, please.`, `Mediana, por favor.`, `Así habla el cliente que pide. Tú eres la que busca.`],
+        [`Yes, I have it at home.`, `Sí, la tengo en mi casa.`, `Hablas de tu casa, no de la tienda.`],
+        [`It's medium price.`, `Es de precio medio.`, `Confundes talla con precio. "Medium" aquí es la talla M.`]] },
+  { id: 'm2-pequeno', mod: 'm2',
+    c: [[`This is too small.`, `Esto me queda muy pequeño.`], [`I need a bigger size.`, `Necesito una talla más grande.`], [`Dis one too small.`, `Este me queda muy pequeño.`, 1]],
+    a: [[`Let me get you a bigger size.`, `Le traigo una talla más grande.`], [`Do you want a large?`, `¿Quiere una grande?`], [`Okay, try this one.`, `Bien, pruébese este.`]],
+    t: [[`You are too big.`, `Usted es demasiado grande.`, `¡Muy ofensivo! Hablas del cuerpo del cliente, no de la ropa.`],
+        [`Yes, it's small.`, `Sí, es pequeño.`, `Le das la razón pero no le ayudas. Ofrécele otra talla.`],
+        [`Small is cute.`, `Lo pequeño es lindo.`, `No resuelves el problema del cliente.`],
+        [`I need a bigger size.`, `Necesito una talla más grande.`, `Repites lo del cliente, como si tú necesitaras la talla.`]] },
+  { id: 'm2-grande', mod: 'm2',
+    c: [[`It's too big.`, `Me queda muy grande.`], [`It's too loose.`, `Me queda muy suelto.`], [`Dis too big fuh me.`, `Esto me queda muy grande.`, 1]],
+    a: [[`Let me get you a smaller size.`, `Le traigo una talla más pequeña.`], [`Do you want to try a small?`, `¿Quiere probarse una pequeña?`], [`Okay, try this one.`, `Bien, pruébese este.`]],
+    t: [[`Yes, you're big.`, `Sí, usted es grande.`, `¡Ofensivo! Hablas del cuerpo del cliente.`],
+        [`Big is better.`, `Grande es mejor.`, `No necesita tu opinión: necesita otra talla.`],
+        [`It's not my size.`, `No es mi talla.`, `Hablas de ti, no del cliente.`],
+        [`Too big, thank you.`, `Muy grande, gracias.`, `No tiene sentido dar las gracias por eso. Ofrécele otra talla.`]] },
+  { id: 'm2-zapatos', mod: 'm2',
+    c: [[`Do you have these in size eight?`, `¿Tiene estos en talla ocho?`], [`Can I try these in a nine?`, `¿Me puedo probar estos en nueve?`], [`Yuh got size eight?`, `¿Tiene talla ocho?`, 1]],
+    a: [[`Let me check in the back.`, `Déjeme revisar atrás (en el almacén).`], [`Sure, one moment, please.`, `Claro, un momento, por favor.`], [`I'll check for you.`, `Voy a revisar.`]],
+    t: [[`I wear size eight.`, `Yo uso talla ocho.`, `Hablas de tu talla, no de la del cliente.`],
+        [`It's eight o'clock.`, `Son las ocho.`, `"O'clock" es para la hora, no para tallas.`],
+        [`Try the back.`, `Pruebe la parte de atrás.`, `Suena a que el cliente se pruebe "atrás". Lo correcto es "Let me check in the back".`],
+        [`These are not shoes.`, `Estos no son zapatos.`, `No tiene sentido: sí son zapatos.`]] },
+  { id: 'm2-color', mod: 'm2',
+    c: [[`Do you have this in black?`, `¿Tiene esto en negro?`], [`Does it come in other colours?`, `¿Viene en otros colores?`], [`It have dis in black?`, `¿Hay esto en negro?`, 1]],
+    a: [[`Yes, we have it in black and white.`, `Sí, lo tenemos en negro y en blanco.`], [`Sorry, only in red.`, `Lo siento, solo en rojo.`], [`Let me check the colours.`, `Déjeme revisar los colores.`]],
+    t: [[`Black is my favourite.`, `El negro es mi favorito.`, `Hablas de tus gustos y no respondes.`],
+        [`Yes, it's black.`, `Sí, es negro.`, `Dices que ESTE es negro. El cliente pregunta si hay OTRO en negro.`],
+        [`Colours are nice.`, `Los colores son bonitos.`, `No respondes la pregunta.`],
+        [`No, it's free.`, `No, es gratis.`, `¡Cuidado! "Free" es gratis. Nada que ver con colores.`]] },
+  { id: 'm2-probador', mod: 'm2',
+    c: [[`Can I try this on?`, `¿Me puedo probar esto?`], [`Where is the fitting room?`, `¿Dónde está el probador?`], [`Whey de fitting room deh?`, `¿Dónde está el probador?`, 1]],
+    a: [[`Sure, the fitting room is over there.`, `Claro, el probador está allí.`], [`Yes, follow me, please.`, `Sí, sígame, por favor.`], [`Of course. Only three items, please.`, `Claro. Solo tres prendas, por favor.`]],
+    t: [[`Try it on the floor.`, `Pruébeselo en el piso.`, `No tiene sentido. "Try on" es probarse ropa.`],
+        [`Yes, I can try.`, `Sí, yo puedo intentarlo.`, `Hablas de ti. Es el cliente quien quiere probarse la ropa.`],
+        [`You can't try.`, `No puede probarse.`, `En una tienda de ropa, probarse casi siempre está permitido.`],
+        [`The room is fitting.`, `El cuarto se está probando.`, `Separas mal "fitting room" (probador). No tiene sentido.`]] },
+  { id: 'm2-queda', mod: 'm2',
+    c: [[`How does it look?`, `¿Cómo me queda?`], [`Does this look good on me?`, `¿Me queda bien esto?`], [`It look nice?`, `¿Se ve bonito?`, 1]],
+    a: [[`It looks great on you!`, `¡Le queda muy bien!`], [`That colour is nice on you.`, `Ese color le queda bonito.`], [`It fits you well.`, `Le queda bien de talla.`]],
+    t: [[`It looks at you.`, `Te está mirando.`, `"Look at" es mirar a alguien. La ropa no mira.`],
+        [`You look tired.`, `Se ve cansada.`, `¡Grosero! Hablas de su cara, no de la ropa.`],
+        [`I don't know.`, `No sé.`, `El cliente quiere tu opinión. "No sé" suena a que no te importa.`],
+        [`It's ugly.`, `Es feo.`, `Nunca le digas eso a un cliente. Si no le queda bien, ofrécele otra opción.`]] },
+
+  { id: 'm3-cuanto', mod: 'm3',
+    c: [[`How much is this?`, `¿Cuánto cuesta esto?`], [`How much does it cost?`, `¿Cuánto cuesta?`], [`How much dis one cost?`, `¿Cuánto cuesta este?`, 1]],
+    a: [[`It's two thousand dollars.`, `Cuesta dos mil dólares.`], [`That one is two thousand.`, `Ese cuesta dos mil.`], [`Two thousand dollars, please.`, `Dos mil dólares, por favor.`]],
+    t: [[`It's two o'clock.`, `Son las dos.`, `Le dices la hora, no el precio.`],
+        [`Too much.`, `Demasiado.`, `"Too much" significa "demasiado". Suena a que tú te quejas del precio.`],
+        [`I have two thousand dollars.`, `Yo tengo dos mil dólares.`, `Hablas de tu dinero, no del precio.`],
+        [`It's two.`, `Es dos.`, `Muy confuso: ¿dos dólares? ¿dos mil? Di el precio completo.`]] },
+  { id: 'm3-oferta', mod: 'm3',
+    c: [[`Is this on sale?`, `¿Esto está en oferta?`], [`Do you have any discounts?`, `¿Tienen descuentos?`], [`It have any sale?`, `¿Hay alguna oferta?`, 1]],
+    a: [[`Yes, it's twenty percent off.`, `Sí, tiene veinte por ciento de descuento.`], [`Sorry, it's not on sale.`, `Lo siento, no está en oferta.`], [`Yes, buy two, get one free.`, `Sí, compre dos y lleve uno gratis.`]],
+    t: [[`Yes, it's for sale.`, `Sí, está a la venta.`, `¡Trampa! "For sale" = se vende. "On sale" = está rebajado.`],
+        [`Sale is outside.`, `La venta es afuera.`, `No tiene sentido aquí.`],
+        [`No, it's free.`, `No, es gratis.`, `"Free" es gratis: estarías regalando el producto.`],
+        [`Yes, discount, please.`, `Sí, descuento, por favor.`, `Así habla quien pide un descuento, no la vendedora.`]] },
+  { id: 'm3-tarjeta', mod: 'm3',
+    c: [[`Can I pay by card?`, `¿Puedo pagar con tarjeta?`], [`Do you take cards?`, `¿Aceptan tarjeta?`], [`Allyuh tek card?`, `¿Ustedes aceptan tarjeta?`, 1]],
+    a: [[`Yes, we take cards.`, `Sí, aceptamos tarjeta.`], [`Sorry, cash only.`, `Lo siento, solo efectivo.`], [`Yes, card or cash is fine.`, `Sí, tarjeta o efectivo está bien.`]],
+    t: [[`Yes, I have a card.`, `Sí, yo tengo una tarjeta.`, `Hablas de tu tarjeta. El cliente pregunta si la tienda acepta tarjetas.`],
+        [`Cards are on the left.`, `Las tarjetas están a la izquierda.`, `Hablas como si vendieras tarjetas.`],
+        [`Take it.`, `Tómelo.`, `No respondes si se puede pagar con tarjeta.`],
+        [`Pay at the door.`, `Pague en la puerta.`, `Se paga en la caja ("at the cashier"), no en la puerta.`]] },
+  { id: 'm3-total', mod: 'm3',
+    c: [[`What's the total?`, `¿Cuánto es en total?`], [`How much altogether?`, `¿Cuánto es todo junto?`], [`How much all together?`, `¿Cuánto es todo?`, 1]],
+    a: [[`Your total is five thousand dollars.`, `Su total es cinco mil dólares.`], [`That's five thousand, please.`, `Son cinco mil, por favor.`], [`Five thousand dollars altogether.`, `Cinco mil dólares en total.`]],
+    t: [[`Five, please.`, `Cinco, por favor.`, `Suena a cinco dólares. Di "five THOUSAND".`],
+        [`The total is good.`, `El total está bien.`, `No dices cuánto es.`],
+        [`It's five o'clock.`, `Son las cinco.`, `Es la hora, no el precio.`],
+        [`All together, please.`, `Todos juntos, por favor.`, `No dices el precio.`]] },
+  { id: 'm3-cambio', mod: 'm3',
+    c: [[`Here's ten thousand.`, `Aquí tiene diez mil.`], [`Do you have change for ten thousand?`, `¿Tiene cambio de diez mil?`], [`Yuh got change?`, `¿Tiene cambio?`, 1]],
+    a: [[`Thank you. Here's your change.`, `Gracias. Aquí tiene su cambio.`], [`Yes, no problem.`, `Sí, no hay problema.`], [`Here's your change and your receipt.`, `Aquí tiene su cambio y su recibo.`]],
+    t: [[`Keep the change.`, `Quédese con el cambio.`, `Eso lo dice el CLIENTE cuando deja propina. Si lo dices tú, el cliente pierde su dinero.`],
+        [`Change your clothes.`, `Cámbiese de ropa.`, `"Change" también es cambiar, pero aquí significa el vuelto.`],
+        [`No, I don't change.`, `No, yo no cambio.`, `No tiene sentido.`],
+        [`Ten thousand is change.`, `Diez mil es cambio.`, `No tiene sentido.`]] },
+  { id: 'm3-bolsa', mod: 'm3',
+    c: [[`Can I have a bag?`, `¿Me da una bolsa?`], [`Do you have a bag?`, `¿Tiene una bolsa?`], [`Gimme a bag, please.`, `Deme una bolsa, por favor.`, 1]],
+    a: [[`Sure, here you go.`, `Claro, aquí tiene.`], [`Of course. Here's a bag.`, `Claro. Aquí tiene una bolsa.`], [`Yes. Small or big?`, `Sí. ¿Pequeña o grande?`]],
+    t: [[`I have a bag.`, `Yo tengo una bolsa.`, `Hablas de tu bolsa, pero no se la das.`],
+        [`No, you have it.`, `No, usted la tiene.`, `Le dices al cliente que él ya la tiene. Confuso.`],
+        [`Have a nice bag.`, `Que tenga una bonita bolsa.`, `Mezcla rara de "have a nice day". No tiene sentido.`],
+        [`Bags, please.`, `Bolsas, por favor.`, `Así habla quien PIDE bolsas, no quien las da.`]] }
+];
+
+/* Diálogos completos: se desbloquean al aprender todas las frases del tema */
+const DIALOGS = {
+  m1: { title: 'Un cliente entra a la tienda', turns: [
+    { c: [`Good morning!`, `¡Buenos días!`], a: [`Good morning! Welcome.`, `¡Buenos días! Bienvenido.`],
+      t: [[`You're welcome.`, `De nada.`, `Se responde a "thank you", y el cliente solo saludó.`], [`Good night.`, `Buenas noches (al despedirse).`, `Es para despedirse de noche, no para saludar.`]] },
+    { c: [`Can you help me? I'm looking for a dress.`, `¿Me puede ayudar? Busco un vestido.`], a: [`Of course! The dresses are over here.`, `¡Claro! Los vestidos están por aquí.`],
+      t: [[`I don't have a dress.`, `Yo no tengo vestido.`, `Hablas de ti, no de la tienda.`], [`Help me, please.`, `Ayúdeme, por favor.`, `Es al revés: el cliente pide ayuda.`]] },
+    { c: [`Oh, nice. I'm just looking for now, thanks.`, `Ah, bonito. Por ahora solo estoy mirando, gracias.`], a: [`No problem. Take your time.`, `No hay problema. Tómese su tiempo.`],
+      t: [[`Buy something, please.`, `Compre algo, por favor.`, `Presionas al cliente.`], [`I'm looking too.`, `Yo también estoy mirando.`, `Hablas de ti.`]] },
+    { c: [`Where are the toys? It's for my son.`, `¿Dónde están los juguetes? Es para mi hijo.`], a: [`The toys are at the back. Follow me.`, `Los juguetes están al fondo. Sígame.`],
+      t: [[`I like toys.`, `Me gustan los juguetes.`, `No dices dónde están.`], [`Yes, toys.`, `Sí, juguetes.`, `"Where" pide un lugar, no un sí.`]] },
+    { c: [`Thanks for your help!`, `¡Gracias por su ayuda!`], a: [`You're welcome! Have a nice day.`, `¡De nada! Que tenga un buen día.`],
+      t: [[`Welcome.`, `Bienvenido.`, `Eso se dice cuando el cliente llega.`], [`Same to you.`, `Igualmente.`, `Nadie te deseó nada: te dieron las gracias.`]] }
+  ] },
+  m2: { title: 'Una clienta se prueba ropa', turns: [
+    { c: [`Hi. Do you have this shirt in medium?`, `Hola. ¿Tiene esta camisa en mediana?`], a: [`Let me check for you.`, `Déjeme revisar.`],
+      t: [[`I'm a medium.`, `Yo soy talla mediana.`, `Hablas de tu talla.`], [`It's medium price.`, `Es de precio medio.`, `Es la talla, no el precio.`]] },
+    { c: [`Does it come in black?`, `¿Viene en negro?`], a: [`Yes, here's a medium in black.`, `Sí, aquí hay una mediana en negro.`],
+      t: [[`Black is my favourite.`, `El negro es mi favorito.`, `Hablas de tus gustos.`], [`No, it's free.`, `No, es gratis.`, `"Free" es gratis.`]] },
+    { c: [`Can I try it on?`, `¿Me la puedo probar?`], a: [`Sure, the fitting room is over there.`, `Claro, el probador está allí.`],
+      t: [[`Try it on the floor.`, `Pruébesela en el piso.`, `No tiene sentido.`], [`You can't try.`, `No puede probársela.`, `Probarse casi siempre está permitido.`]] },
+    { c: [`Hmm, it's too small.`, `Mmm, me queda muy pequeña.`], a: [`Let me get you a large.`, `Le traigo una grande.`],
+      t: [[`You are too big.`, `Usted es demasiado grande.`, `¡Muy ofensivo!`], [`Small is cute.`, `Lo pequeño es lindo.`, `No le ayudas.`]] },
+    { c: [`How does it look?`, `¿Cómo me queda?`], a: [`It looks great on you!`, `¡Le queda muy bien!`],
+      t: [[`You look tired.`, `Se ve cansada.`, `¡Grosero!`], [`It looks at you.`, `Te está mirando.`, `La ropa no mira.`]] },
+    { c: [`Great, I'll take it.`, `Genial, me la llevo.`], a: [`Perfect! The cashier is over there.`, `¡Perfecto! La caja está allí.`],
+      t: [[`I'll take it too.`, `Yo también me la llevo.`, `Hablas de ti.`], [`Take it.`, `Tómela.`, `Suena a que se la regalas.`]] }
+  ] },
+  m3: { title: 'Un cliente paga en la caja', turns: [
+    { c: [`Hi. How much is this?`, `Hola. ¿Cuánto cuesta esto?`], a: [`It's three thousand dollars.`, `Cuesta tres mil dólares.`],
+      t: [[`It's three o'clock.`, `Son las tres.`, `Es la hora, no el precio.`], [`Too much.`, `Demasiado.`, `Suena a que te quejas del precio.`]] },
+    { c: [`Is it on sale?`, `¿Está en oferta?`], a: [`Yes, it's twenty percent off.`, `Sí, tiene veinte por ciento de descuento.`],
+      t: [[`Yes, it's for sale.`, `Sí, está a la venta.`, `"For sale" = se vende. "On sale" = rebajado.`], [`No, it's free.`, `No, es gratis.`, `"Free" es gratis.`]] },
+    { c: [`Okay, I'll take it. Can I pay by card?`, `Bien, me lo llevo. ¿Puedo pagar con tarjeta?`], a: [`Sorry, cash only.`, `Lo siento, solo efectivo.`],
+      t: [[`Yes, I have a card.`, `Sí, yo tengo tarjeta.`, `Hablas de tu tarjeta.`], [`Pay at the door.`, `Pague en la puerta.`, `Se paga en la caja.`]] },
+    { c: [`No problem. Here's five thousand.`, `No hay problema. Aquí tiene cinco mil.`], a: [`Thank you. Here's your change and your receipt.`, `Gracias. Aquí tiene su cambio y su recibo.`],
+      t: [[`Keep the change.`, `Quédese con el cambio.`, `Eso lo dice el cliente, no tú.`], [`Change your clothes.`, `Cámbiese de ropa.`, `Aquí "change" es el vuelto.`]] },
+    { c: [`Can I have a bag?`, `¿Me da una bolsa?`], a: [`Of course. Here you go.`, `Claro. Aquí tiene.`],
+      t: [[`I have a bag.`, `Yo tengo una bolsa.`, `No se la das.`], [`Bags, please.`, `Bolsas, por favor.`, `Así pide el cliente.`]] },
+    { c: [`Thanks, bye!`, `¡Gracias, adiós!`], a: [`Thank you for coming! Have a nice day.`, `¡Gracias por venir! Que tenga un buen día.`],
+      t: [[`Welcome.`, `Bienvenido.`, `Es para cuando llega.`], [`Good morning.`, `Buenos días.`, `Es un saludo.`]] }
+  ] }
+};
+
+/* Precios para el ejercicio de números (pares que se confunden: 15/50, 1500/5000…) */
+const PRICES = [13, 30, 14, 40, 15, 50, 16, 60, 17, 70, 18, 80, 19, 90, 150, 500, 160, 600, 250, 450, 750, 950,
+  1200, 1300, 3000, 1400, 4000, 1500, 5000, 1600, 6000, 1800, 8000, 1900, 9000, 2200, 2500, 3500, 7500, 12000, 15000, 20000];
+const PRICE_TPL = [`It's {w} dollars.`, `That's {w}.`, `{w} dollars, please.`, `Your total is {w} dollars.`, `This one is {w}.`];
+
+/* ================= UTILIDADES ================= */
 const $ = s => document.querySelector(s);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function on(sel, fn) { const e = $(sel); if (e) e.onclick = fn; }
+function card(html) { $('#card').innerHTML = html; window.scrollTo(0, 0); }
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function addDays(ds, n) { const d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+const money = n => '$' + n.toLocaleString('en-US');
+const normTxt = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/* ================= GUARDADO ================= */
+const KEY = 'tienda-ingles.v1';
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return s; } catch (e) {} return { items: {}, days: {}, streak: 0, lastGoal: '' }; }
+let S = load();
+S.items = S.items || {}; S.days = S.days || {}; S.dlg = S.dlg || {};
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function dayRec() { const t = today(); return S.days[t] || (S.days[t] = { ms: 0, newCount: 0 }); }
+function modDone(mod) { return ITEMS.filter(i => i.mod === mod).every(i => S.items[i.id]); }
+
+/* ================= VOZ ================= */
 let VOICES = [];
 function loadVoices() { VOICES = speechSynthesis.getVoices(); }
 if (window.speechSynthesis) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
@@ -108,463 +307,428 @@ function pickVoice() {
   return vs.find(v => v.lang.toLowerCase() === 'en-us') || vs[0] || null;
 }
 function speak(text, opt = {}) {
+  const rate = opt.rate || 0.95;
   return new Promise(res => {
     if (!window.speechSynthesis) return res();
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const v = pickVoice(); if (v) u.voice = v;
-    u.lang = 'en-US'; u.rate = opt.rate || .92; u.pitch = opt.pitch || 1;
+    u.lang = 'en-US'; u.rate = rate; u.pitch = opt.pitch || 1;
     let done = false;
     const fin = () => { if (!done) { done = true; clearTimeout(t); res(); } };
-    const t = setTimeout(fin, 1500 + text.length * 110 / u.rate);
+    const t = setTimeout(fin, 1500 + text.length * 110 / rate);
     u.onend = fin; u.onerror = fin;
     setTimeout(() => speechSynthesis.speak(u), 50);
   });
 }
-const sayCustomer = t => speak(t, { pitch: 1.25 });
 
-/* ================= CONTENIDO ================= */
-/* Zonas de la tienda (metros). f: 0 = planta baja, 1 = arriba, 2 = cualquiera */
-const ZONES = [
-  { id: 'escalera', x0: 13, x1: 15, z0: 1, z1: 6.6, f: 2 },
-  { id: 'entrada', x0: 7, x1: 14, z0: 13, z1: 16, f: 0 },
-  { id: 'caja', x0: 14, x1: 20, z0: 11, z1: 16, f: 0 },
-  { id: 'mujer', x0: 0, x1: 7, z0: 6, z1: 16, f: 0 },
-  { id: 'hombre', x0: 15, x1: 20, z0: 5, z1: 11, f: 0 },
-  { id: 'zapatos', x0: 0, x1: 7.5, z0: 0, z1: 6, f: 0 },
-  { id: 'probador', x0: 7.5, x1: 12.5, z0: 0, z1: 4, f: 0 },
-  { id: 'centro', x0: 7, x1: 15, z0: 0, z1: 13, f: 0 },
-  { id: 'juguetes', x0: 0, x1: 13, z0: 0, z1: 8, f: 1 },
-  { id: 'ninos', x0: 15, x1: 20, z0: 0, z1: 8, f: 1 },
-  { id: 'arriba', x0: 0, x1: 20, z0: 0, z1: 8, f: 1 }
-];
-const PLACES = {
-  entrada: { en: 'Entrance', es: 'Entrada', say: `This is the entrance.`, words: [['welcome', 'bienvenido'], ['door', 'puerta']] },
-  centro: { en: 'Middle of the store', es: 'Centro de la tienda', say: `This is the middle of the store.`, words: [['aisle', 'pasillo'], ['straight ahead', 'derecho, al frente']] },
-  caja: { en: 'Cashier', es: 'Caja', say: `This is the cashier. You pay here.`, words: [['cash register', 'caja registradora'], ['receipt', 'recibo'], ['card', 'tarjeta'], ['bag', 'bolsa']] },
-  mujer: { en: "Women's clothes", es: 'Ropa de mujer', say: `This is the women's section.`, words: [['dress', 'vestido'], ['blouse', 'blusa'], ['skirt', 'falda']] },
-  hombre: { en: "Men's clothes", es: 'Ropa de hombre', say: `This is the men's section.`, words: [['shirt', 'camisa'], ['pants', 'pantalones'], ['jeans', 'jeans']] },
-  zapatos: { en: 'Shoes', es: 'Zapatos', say: `This is the shoe section.`, words: [['shoes', 'zapatos'], ['sneakers', 'tenis'], ['sandals', 'sandalias'], ['size', 'talla']] },
-  probador: { en: 'Fitting rooms', es: 'Probadores', say: `These are the fitting rooms.`, words: [['fitting room', 'probador'], ['mirror', 'espejo'], ['curtain', 'cortina']] },
-  escalera: { en: 'Stairs', es: 'Escalera', say: `These are the stairs.`, words: [['stairs', 'escalera'], ['upstairs', 'arriba'], ['downstairs', 'abajo']] },
-  juguetes: { en: 'Toys', es: 'Juguetes', say: `This is the toy section. It's upstairs.`, words: [['toys', 'juguetes'], ['ball', 'pelota'], ['teddy bear', 'osito de peluche'], ['batteries', 'baterías']] },
-  ninos: { en: "Kids' clothes", es: 'Ropa de niños', say: `This is the kids' section. It's upstairs.`, words: [["kids' clothes", 'ropa de niños'], ['baby clothes', 'ropa de bebé']] },
-  arriba: { en: 'Upstairs', es: 'Piso de arriba', say: `You are upstairs.`, words: [['upstairs', 'arriba']] }
-};
-const DIRS = {
-  caja: [`It's right by the door, on your right.`, `Está junto a la puerta, a su derecha.`],
-  mujer: [`They're on the left side of the store.`, `Están en el lado izquierdo de la tienda.`],
-  hombre: [`They're on the right, behind the cashier.`, `Están a la derecha, detrás de la caja.`],
-  zapatos: [`They're at the back, on the left.`, `Están al fondo, a la izquierda.`],
-  probador: [`They're at the back, in the middle.`, `Están al fondo, en el centro.`],
-  juguetes: [`They're upstairs, on the left.`, `Están arriba, a la izquierda.`],
-  ninos: [`They're upstairs, on the right.`, `Están arriba, a la derecha.`]
-};
-const SECT = {
-  mujer: { here: [`Hmm… this is the women's section.`, `Mmm… esta es la sección de mujer.`], ask: [`women's clothes`, `ropa de mujer`] },
-  hombre: { here: [`Hmm… this is the men's section.`, `Mmm… esta es la sección de hombre.`], ask: [`men's clothes`, `ropa de hombre`] },
-  zapatos: { here: [`Hmm… these are shoes.`, `Mmm… esto son zapatos.`], ask: [`shoes`, `zapatos`] },
-  probador: { here: [`Hmm… these are the fitting rooms.`, `Mmm… estos son los probadores.`], ask: [`the fitting rooms`, `los probadores`] },
-  caja: { here: [`Hmm… this is the cashier.`, `Mmm… esta es la caja.`], ask: [`the cashier`, `la caja`] },
-  juguetes: { here: [`Hmm… these are toys.`, `Mmm… esto son juguetes.`], ask: [`toys`, `juguetes`] },
-  ninos: { here: [`Hmm… these are kids' clothes.`, `Mmm… esto es ropa de niños.`], ask: [`kids' clothes`, `ropa de niños`] }
-};
-const QUEST = {
-  mujer: [[`Where are the women's clothes?`, `¿Dónde está la ropa de mujer?`], [`I'm looking for a dress.`, `Busco un vestido.`], [`Where can I find blouses?`, `¿Dónde encuentro blusas?`]],
-  hombre: [[`Where are the men's shirts?`, `¿Dónde están las camisas de hombre?`], [`I need some pants.`, `Necesito unos pantalones.`], [`Where's the men's section?`, `¿Dónde está la sección de hombre?`]],
-  zapatos: [[`Where are the shoes?`, `¿Dónde están los zapatos?`], [`I'm looking for sneakers.`, `Busco tenis.`], [`Where de shoes deh?`, `¿Dónde están los zapatos? (creolés)`]],
-  probador: [[`Where can I try this on?`, `¿Dónde me puedo probar esto?`], [`Where are the fitting rooms?`, `¿Dónde están los probadores?`]],
-  caja: [[`Where do I pay?`, `¿Dónde pago?`], [`Where's the cashier?`, `¿Dónde está la caja?`], [`I'm ready to pay.`, `Ya estoy listo para pagar.`]],
-  juguetes: [[`Where are the toys?`, `¿Dónde están los juguetes?`], [`I need a gift for my son.`, `Necesito un regalo para mi hijo.`], [`Toys deh where?`, `¿Dónde están los juguetes? (creolés)`]],
-  ninos: [[`Where are the kids' clothes?`, `¿Dónde está la ropa de niños?`], [`I'm looking for baby clothes.`, `Busco ropa de bebé.`]]
-};
-/* Botones para saltar a cada lugar: [x, z, piso, hacia dónde mira] */
-const VIEWS = {
-  'Entrance': [10, 14.8, 0, 0], "Women's": [3.5, 15.2, 0, 0], "Men's": [17.6, 10.8, 0, 0], 'Cashier': [14.4, 14.6, 0, -.8],
-  'Shoes': [5.5, 4.5, 0, .9], 'Fitting rooms': [10, 3.7, 0, 0], 'Stairs': [14, 6.4, 0, 0],
-  'Toys': [10.5, 6.2, 1, .9], "Kids'": [17.6, 7.3, 1, 0]
-};
-
-/* ================= ESCENA 3D ================= */
-const app = $('#app');
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-app.appendChild(renderer.domElement);
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xdfe7ee);
-const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, .05, 120);
-camera.rotation.order = 'YXZ';
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a68, .72));
-const sun = new THREE.DirectionalLight(0xffffff, .3); sun.position.set(6, 14, 10); scene.add(sun);
-
-const MATS = {};
-const mat = c => MATS[c] || (MATS[c] = new THREE.MeshLambertMaterial({ color: c }));
-const glass = new THREE.MeshLambertMaterial({ color: 0xbfe3f5, transparent: true, opacity: .35 });
-function boxB(x0, x1, y0, y1, z0, z1, m) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)), typeof m === 'number' ? mat(m) : m);
-  mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
-  scene.add(mesh);
-  return mesh;
+/* ================= NÚMEROS EN PALABRAS ================= */
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+function w99(n) { return n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : ''); }
+function w999(n) { const h = Math.floor(n / 100), r = n % 100; if (!h) return w99(r); return ONES[h] + ' hundred' + (r ? ' and ' + w99(r) : ''); }
+function numWords(n, hundredsStyle) {
+  if (hundredsStyle && n >= 1100 && n < 10000 && n % 1000 !== 0 && n % 100 === 0) return w99(n / 100) + ' hundred';
+  const th = Math.floor(n / 1000), r = n % 1000;
+  let s = th ? w999(th) + ' thousand' : '';
+  if (r) s += (th ? (r < 100 ? ' and ' : ' ') : '') + w999(r);
+  return s || 'zero';
 }
-function cyl(r, h, x, y, z, c, rotZ) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 10), mat(c));
-  m.position.set(x, y, z); if (rotZ) m.rotation.z = rotZ; scene.add(m); return m;
-}
-function ball(r, x, y, z, c) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), mat(c)); m.position.set(x, y, z); scene.add(m); return m; }
-function tileTexture(c1, c2, n) {
-  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
-  const g = cv.getContext('2d'); g.fillStyle = c1; g.fillRect(0, 0, 128, 128);
-  g.strokeStyle = c2; g.lineWidth = 3; g.strokeRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n[0], n[1]); return t;
-}
-function sign(text, bg, x, y, z, ry = 0, w = 2.6, h = .62) {
-  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
-  const g = cv.getContext('2d');
-  g.fillStyle = bg; g.fillRect(0, 0, 512, 128);
-  g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 6; g.strokeRect(6, 6, 500, 116);
-  let fs = 70; g.font = `bold ${fs}px Segoe UI, Arial, sans-serif`;
-  while (g.measureText(text).width > 470 && fs > 24) { fs -= 4; g.font = `bold ${fs}px Segoe UI, Arial, sans-serif`; }
-  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 68);
-  const t = new THREE.CanvasTexture(cv);
-  const m1 = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t }));
-  const m2 = m1.clone(); m2.rotation.y = Math.PI;
-  const grp = new THREE.Group(); grp.add(m1, m2); grp.position.set(x, y, z); grp.rotation.y = ry; scene.add(grp);
-  return grp;
+const SW = { 13: 30, 14: 40, 15: 50, 16: 60, 17: 70, 18: 80, 19: 90, 30: 13, 40: 14, 50: 15, 60: 16, 70: 17, 80: 18, 90: 19 };
+function swapTT(n) { for (const m of [1, 10, 100, 1000]) { if (n % m === 0 && SW[n / m]) return SW[n / m] * m; } return null; }
+function numDistractors(n) {
+  const step = n >= 1000 ? 1000 : n >= 100 ? 100 : 10;
+  const c = [swapTT(n), n * 10, (n % 10 === 0 && n >= 100) ? n / 10 : null, n + step, n - step];
+  const out = [];
+  for (const x of c) { if (x && x > 0 && x !== n && !out.includes(x)) out.push(x); if (out.length === 3) break; }
+  return out;
 }
 
-/* Piso, paredes, techo */
-const FLOOR_Y = 3.2;
-boxB(0, 20, -.1, 0, 0, 16, new THREE.MeshLambertMaterial({ map: tileTexture('#c9b9a2', '#b3a28a', [20, 16]) }));
-boxB(-.2, 0, 0, 6.4, 0, 16, 0xf1e9dd); boxB(20, 20.2, 0, 6.4, 0, 16, 0xf1e9dd); boxB(0, 20, 0, 6.4, -.2, 0, 0xece3d5);
-boxB(0, 9, 0, 6.4, 16, 16.2, 0xf1e9dd); boxB(11, 20, 0, 6.4, 16, 16.2, 0xf1e9dd); boxB(9, 11, 2.6, 6.4, 16, 16.2, 0xf1e9dd);
-boxB(9, 11, 0, 2.6, 16.05, 16.1, glass);
-boxB(0, 20, 6.4, 6.5, 0, 16, 0xfaf7f2);
-boxB(8.6, 11.4, .005, .02, 14.6, 15.8, 0x7c2d3a);
-sign('WELCOME', '#0a7d3e', 10, 3.2, 15.9, Math.PI, 2.4, .55);
-for (const [x, z] of [[5, 4], [15, 4], [5, 12], [15, 12], [10, 8]]) boxB(x - .6, x + .6, 6.36, 6.4, z - .6, z + .6, 0xffffff);
-
-/* Piso de arriba (entresuelo), barandas y escalera */
-const slab = 0xe8ddcd;
-boxB(0, 13, FLOOR_Y - .2, FLOOR_Y, 0, 8, new THREE.MeshLambertMaterial({ map: tileTexture('#e6d8c3', '#cdbda6', [13, 8]) }));
-boxB(15, 20, FLOOR_Y - .2, FLOOR_Y, 0, 8, new THREE.MeshLambertMaterial({ map: tileTexture('#e6d8c3', '#cdbda6', [5, 8]) }));
-boxB(13, 15, FLOOR_Y - .2, FLOOR_Y, 0, 1, slab);
-boxB(13, 15, FLOOR_Y - .2, FLOOR_Y, 6, 8, slab);
-boxB(0, 20, FLOOR_Y, FLOOR_Y + 1, 7.96, 8.0, glass); boxB(0, 20, FLOOR_Y + .96, FLOOR_Y + 1.04, 7.93, 8.03, 0x555555);
-boxB(12.96, 13.0, 0, FLOOR_Y + 1, 1, 6, glass); boxB(15.0, 15.04, 0, FLOOR_Y + 1, 1, 6, glass);
-boxB(13, 15, FLOOR_Y, FLOOR_Y + 1, 5.98, 6.02, glass);
-for (let i = 0; i < 16; i++) {
-  const zb = 6 - i * 5 / 16, za = 6 - (i + 1) * 5 / 16;
-  boxB(13, 15, 0, (i + 1) * FLOOR_Y / 16, za, zb, i % 2 ? 0xb8a690 : 0xcdbba4);
-}
-
-/* Muebles */
-function rack(x0, x1, z, type, colors, base = 0, along = 'x') {
-  const len = Math.abs(x1 - x0), n = Math.max(2, Math.floor(len / .45));
-  const h = type === 'kid' ? 1.3 : 1.65;
-  if (along === 'x') {
-    cyl(.025, len, (x0 + x1) / 2, base + h, z, 0x888888, Math.PI / 2);
-    cyl(.025, h, x0, base + h / 2, z, 0x888888); cyl(.025, h, x1, base + h / 2, z, 0x888888);
-  }
-  for (let i = 0; i < n; i++) {
-    const x = x0 + (i + .5) * len / n, c = colors[i % colors.length];
-    if (type === 'dress') { const m = new THREE.Mesh(new THREE.ConeGeometry(.24, .95, 4), mat(c)); m.position.set(x, base + h - .55, z); m.rotation.y = Math.PI / 4; m.scale.z = .35; scene.add(m); }
-    else if (type === 'pants') boxB(x - .17, x + .17, base + h - 1.0, base + h - .08, z - .03, z + .03, c);
-    else if (type === 'kid') boxB(x - .15, x + .15, base + h - .5, base + h - .08, z - .03, z + .03, c);
-    else boxB(x - .22, x + .22, base + h - .72, base + h - .08, z - .03, z + .03, c);
+/* ================= PASOS ================= */
+async function chooseStep(it, v, label) {
+  let first = true, avoid = [];
+  while (true) {
+    const ans = pick(it.a);
+    let pool = it.t.filter(t => !avoid.includes(t[0]));
+    if (pool.length < 3) pool = it.t.slice();
+    const traps = shuffle(pool.slice()).slice(0, 3);
+    avoid = traps.map(t => t[0]);
+    const opts = shuffle([{ en: ans[0], es: ans[1], ok: true }, ...traps.map(t => ({ en: t[0], es: t[1], why: t[2], ok: false }))]);
+    const choice = await new Promise(res => {
+      card(`<div class="step">${label} · ¿Qué le respondes?</div>
+        <div class="who">🧍 Cliente</div>
+        <div class="big">${esc(v[0])}</div>${v[2] ? '<div class="gy">Así se oye en la calle (Guyana)</div>' : ''}
+        <div class="row"><button class="b2" id="play">🔊 Otra vez</button><button class="b2" id="slow">🐢 Lento</button></div>
+        <div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.en)}</button>`).join('')}</div>`);
+      on('#play', () => speak(v[0]));
+      on('#slow', () => speak(v[0], { rate: .6 }));
+      document.querySelectorAll('.opt').forEach(b => b.onclick = () => res(opts[+b.dataset.i]));
+      speak(v[0]);
+    });
+    await speak(choice.en);
+    if (choice.ok) {
+      await new Promise(res => {
+        card(`<div class="ok">✔ ¡Correcto!</div><div class="big">${esc(choice.en)}</div><div class="es">${esc(choice.es)}</div>
+          <button class="b1" id="next">Siguiente ▸</button>`);
+        on('#next', res);
+      });
+      return { ans: choice, first };
+    }
+    first = false;
+    await new Promise(res => {
+      card(`<div class="bad">✘ No es correcto</div>
+        <div class="big">${esc(choice.en)}</div>
+        <div class="es">Significa: «${esc(choice.es)}»</div>
+        <div class="tip">${esc(choice.why)}</div>
+        <div class="small">El cliente dijo: «${esc(v[0])}» = ${esc(v[1])}</div>
+        <button class="b1" id="next">Intentar otra vez ▸</button>`);
+      on('#next', res);
+    });
   }
 }
-function shelfUnit(x0, x1, z0, z1, rows, kind, base = 0) {
-  const H = 2.0;
-  boxB(x0, x1, base, base + H, z0, z1, 0x7a5a40);
-  const front = (z1 - z0) > (x1 - x0) ? 'x' : 'z';
-  const cols = ['#222', '#a52a2a', '#f4f4f4', '#1d4ed8', '#d97706', '#db2777', '#065f46', '#ef4444', '#22c55e', '#a855f7'];
-  for (let r = 0; r < rows; r++) {
-    const y = base + .25 + r * (H - .3) / rows;
-    const len = front === 'z' ? x1 - x0 : z1 - z0;
-    const n = Math.floor(len / .42);
-    for (let i = 0; i < n; i++) {
-      const t = (i + .5) * len / n, c = parseInt(cols[(i + r * 3) % cols.length].slice(1), 16);
-      const px = front === 'z' ? x0 + t : (x0 + x1) / 2 + (x0 < 1 ? .2 : -.2);
-      const pz = front === 'z' ? (z0 + z1) / 2 + (z0 < 1 ? .2 : -.2) : z0 + t;
-      if (kind === 'shoes') boxB(px - .14, px + .14, y, y + .1, pz - .08, pz + .08, c);
-      else {
-        const k = (i + r) % 3;
-        if (k === 0) ball(.13, px, y + .13, pz, c);
-        else if (k === 1) boxB(px - .12, px + .12, y, y + .24, pz - .12, pz + .12, c);
-        else { ball(.11, px, y + .11, pz, 0xa0522d); ball(.08, px, y + .27, pz, 0xa0522d); }
-      }
+
+/* Armar la frase: las palabras salen desordenadas (con una palabra trampa de más) */
+function wordsOf(s) {
+  const w = s.split(/\s+/).map(x => x.replace(/^[¿¡"]+|[.,!?"]+$/g, '')).filter(Boolean);
+  if (w[0] && w[0] !== 'I' && !w[0].startsWith("I'")) w[0] = w[0][0].toLowerCase() + w[0].slice(1);
+  return w;
+}
+async function buildStep(it, answer, v, label) {
+  const words = wordsOf(answer[0]);
+  const used = new Set(words.map(w => w.toLowerCase()));
+  const extraPool = [...new Set(it.t.flatMap(t => wordsOf(t[0])).filter(w => w.length > 2 && !used.has(w.toLowerCase())))];
+  const extra = extraPool.length ? [pick(extraPool)] : [];
+  let first = true;
+  while (true) {
+    const pool = shuffle([...words, ...extra].map((w, i) => ({ w, id: i })));
+    const placed = [];
+    const result = await new Promise(resolve => {
+      const render = () => {
+        card(`<div class="step">${label} · Arma la respuesta</div>
+          ${v ? `<div class="who">🧍 Cliente</div><div class="big2">${esc(v[0])}</div>` : ''}
+          <div class="small">Arma en inglés:</div>
+          <div class="es">«${esc(answer[1])}»</div>
+          <div class="slots">${placed.length ? placed.map((p, i) => `<button class="chip on" data-p="${i}">${esc(p.w)}</button>`).join('') : '<span class="small">Toca las palabras en orden…</span>'}</div>
+          <div class="chips">${pool.map((p, i) => placed.includes(p) ? `<span class="chip ghost">${esc(p.w)}</span>` : `<button class="chip" data-i="${i}">${esc(p.w)}</button>`).join('')}</div>
+          <div class="small">Ojo: sobra una palabra.</div>
+          <div class="row"><button class="b2" id="clear">↺ Borrar</button><button class="b2" id="hint">💡 Escuchar pista</button>${v ? '<button class="b2" id="play">🔊 Cliente</button>' : ''}</div>
+          <button class="b1" id="check" ${placed.length ? '' : 'disabled'}>Comprobar</button>`);
+        document.querySelectorAll('.chip[data-i]').forEach(b => b.onclick = () => { placed.push(pool[+b.dataset.i]); render(); });
+        document.querySelectorAll('.chip[data-p]').forEach(b => b.onclick = () => { placed.splice(+b.dataset.p, 1); render(); });
+        on('#clear', () => { placed.length = 0; render(); });
+        on('#hint', () => speak(answer[0], { rate: .7 }));
+        on('#play', () => speak(v[0]));
+        on('#check', () => resolve(placed.map(p => p.w).join(' ')));
+      };
+      render();
+    });
+    const ok = normTxt(result) === normTxt(words.join(' '));
+    if (ok) {
+      await speak(answer[0]);
+      await new Promise(res => {
+        card(`<div class="ok">✔ ¡Bien armada!</div><div class="big">${esc(answer[0])}</div><div class="es">${esc(answer[1])}</div>
+          <button class="b1" id="next">Siguiente ▸</button>`);
+        on('#next', res);
+      });
+      return first;
+    }
+    first = false;
+    await new Promise(res => {
+      card(`<div class="bad">✘ No está bien armada</div>
+        <div class="small">Tú pusiste:</div><div class="big2">${esc(result)}</div>
+        <div class="small">Lo correcto es:</div><div class="big">${esc(answer[0])}</div>
+        <div class="es">${esc(answer[1])}</div>
+        <div class="tip">Fíjate en el orden. En inglés casi siempre va: quién + qué hace + lo demás.</div>
+        <div class="row"><button class="b2" id="p1">🔊 Escuchar</button></div>
+        <button class="b1" id="next">Intentar otra vez ▸</button>`);
+      on('#p1', () => speak(answer[0]));
+      on('#next', res);
+      speak(answer[0]);
+    });
+  }
+}
+
+async function repeatStep(a, times, label) {
+  const rates = [.95, .6, .95];
+  for (let k = 0; k < times; k++) {
+    await new Promise(async res => {
+      card(`<div class="step">${label}</div>
+        <div class="say">🗣️ Dilo en voz alta</div>
+        <div class="big">${esc(a.en)}</div>
+        <div class="es">${esc(a.es)}</div>
+        <div class="count">${k + 1} de ${times}${rates[k] < .9 ? ' · lento' : ''}</div>
+        <button class="b2" id="play">🔊 Escuchar otra vez</button>
+        <button class="b1" id="did" disabled>Escucha primero…</button>`);
+      on('#play', () => speak(a.en, { rate: rates[k] }));
+      await speak(a.en, { rate: rates[k] });
+      await wait(400);
+      const b = $('#did'); if (!b) return;
+      b.disabled = false;
+      b.textContent = '✓ Ya lo dije en voz alta';
+      b.onclick = res;
+    });
+  }
+}
+
+async function learnJob(it) {
+  const v = pick(it.c);
+  await new Promise(res => {
+    card(`<div class="step">Frase nueva · paso 1 de 5 · Escucha al cliente</div>
+      <div class="who">🧍 Cliente</div>
+      <div class="big">${esc(v[0])}</div>${v[2] ? '<div class="gy">Así se oye en la calle (Guyana)</div>' : ''}
+      <div class="es hidden" id="es">${esc(v[1])}</div>
+      <div class="row"><button class="b2" id="play">🔊 Otra vez</button><button class="b2" id="slow">🐢 Lento</button><button class="b2" id="mean">¿Qué significa?</button></div>
+      <button class="b1" id="next">Siguiente ▸</button>`);
+    on('#play', () => speak(v[0]));
+    on('#slow', () => speak(v[0], { rate: .6 }));
+    on('#mean', () => $('#es').classList.remove('hidden'));
+    on('#next', res);
+    speak(v[0]);
+  });
+  const r = await chooseStep(it, v, 'Frase nueva · paso 2 de 5');
+  await buildStep(it, [r.ans.en, r.ans.es], v, 'Frase nueva · paso 3 de 5');
+  await repeatStep(r.ans, 2, 'Frase nueva · paso 4 de 5');
+  await new Promise(res => {
+    card(`<div class="step">Frase nueva · paso 5 de 5 · Otras formas de responder</div>
+      <div class="small">El cliente: «${esc(v[0])}»</div>
+      <div class="list">${it.a.map((a, i) => `<div class="li"><div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div><button class="b2" data-i="${i}">🔊</button></div>`).join('')}</div>
+      <button class="b1" id="next">Siguiente ▸</button>`);
+    document.querySelectorAll('.li button').forEach(b => b.onclick = () => speak(it.a[+b.dataset.i][0]));
+    on('#next', res);
+  });
+}
+
+async function reviewJob(it) {
+  const v = pick(it.c);
+  if (Math.random() < .5) {
+    const r = await chooseStep(it, v, 'Repaso');
+    await repeatStep(r.ans, 1, 'Repaso · repite');
+    return r.first;
+  }
+  const a = pick(it.a);
+  const first = await buildStep(it, a, v, 'Repaso');
+  await repeatStep({ en: a[0], es: a[1] }, 1, 'Repaso · repite');
+  return first;
+}
+
+async function numberJob() {
+  const n = pick(PRICES);
+  const words = numWords(n, Math.random() < .5);
+  const text = pick(PRICE_TPL).replace('{w}', words);
+  const opts = shuffle([n, ...numDistractors(n)]);
+  const choice = await new Promise(res => {
+    card(`<div class="step">Números · Escucha el precio (sin mirar el texto)</div>
+      <div class="big">🎧 ¿Cuánto dijo?</div>
+      <div class="row"><button class="b2" id="play">🔊 Otra vez</button><button class="b2" id="slow">🐢 Lento</button></div>
+      <div class="opts grid">${opts.map(o => `<button class="opt" data-n="${o}">${money(o)}</button>`).join('')}</div>`);
+    on('#play', () => speak(text));
+    on('#slow', () => speak(text, { rate: .6 }));
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => res(+b.dataset.n));
+    speak(text);
+  });
+  const ok = choice === n;
+  const teen = (swapTT(n) === choice || swapTT(choice) === n)
+    ? ' Fíjate: en los "-teen" (fifTEEN = 15) la fuerza va al final; en los "-ty" (FIFty = 50) va al principio.' : '';
+  await new Promise(res => {
+    card(`<div class="${ok ? 'ok' : 'bad'}">${ok ? '✔ ¡Correcto!' : '✘ Era otro número'}</div>
+      <div class="big">${money(n)}</div>
+      <div class="es">Dijo: «${esc(text)}»</div>
+      ${ok ? '' : `<div class="tip">Elegiste ${money(choice)}, que se dice «${esc(numWords(choice))}».${teen}</div>`}
+      <div class="row"><button class="b2" id="p1">🔊 ${money(n)}</button>${ok ? '' : `<button class="b2" id="p2">🔊 ${money(choice)}</button>`}</div>
+      <button class="b1" id="next">Siguiente ▸</button>`);
+    on('#p1', () => speak(text));
+    on('#p2', () => speak(numWords(choice)));
+    on('#next', res);
+  });
+  S.nums = S.nums || { ok: 0, fail: 0 };
+  if (ok) S.nums.ok++; else S.nums.fail++;
+}
+
+/* Diálogo completo con burbujas tipo chat */
+const bubble = (l, showEs) => `<div class="bub ${l.who}">${esc(l.en)}${showEs ? `<small>${esc(l.es)}</small>` : ''}</div>`;
+async function dialogJob(mod) {
+  const D = DIALOGS[mod];
+  const log = [];
+  let errors = 0;
+  const pitchC = 1.15;
+  for (let k = 0; k < D.turns.length; k++) {
+    const tn = D.turns[k];
+    while (true) {
+      const opts = shuffle([{ en: tn.a[0], es: tn.a[1], ok: true }, ...tn.t.map(t => ({ en: t[0], es: t[1], why: t[2], ok: false }))]);
+      const c = await new Promise(res => {
+        card(`<div class="step">💬 Diálogo · ${esc(D.title)} · ${k + 1} de ${D.turns.length}</div>
+          <div class="chat">${log.map(l => bubble(l, true)).join('')}
+            <div class="bub c">${esc(tn.c[0])}<small class="hidden" id="es">${esc(tn.c[1])}</small></div></div>
+          <div class="row"><button class="b2" id="play">🔊</button><button class="b2" id="slow">🐢 Lento</button><button class="b2" id="mean">¿Qué significa?</button></div>
+          <div class="small">¿Qué le respondes?</div>
+          <div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.en)}</button>`).join('')}</div>`);
+        on('#play', () => speak(tn.c[0], { pitch: pitchC }));
+        on('#slow', () => speak(tn.c[0], { pitch: pitchC, rate: .6 }));
+        on('#mean', () => $('#es').classList.remove('hidden'));
+        document.querySelectorAll('.opt').forEach(b => b.onclick = () => res(opts[+b.dataset.i]));
+        speak(tn.c[0], { pitch: pitchC });
+      });
+      await speak(c.en);
+      if (c.ok) { log.push({ who: 'c', en: tn.c[0], es: tn.c[1] }, { who: 'y', en: c.en, es: c.es }); break; }
+      errors++;
+      await new Promise(res => {
+        card(`<div class="bad">✘ No es correcto</div>
+          <div class="big2">${esc(c.en)}</div>
+          <div class="es">Significa: «${esc(c.es)}»</div>
+          <div class="tip">${esc(c.why)}</div>
+          <div class="small">El cliente dijo: «${esc(tn.c[0])}» = ${esc(tn.c[1])}</div>
+          <button class="b1" id="next">Intentar otra vez ▸</button>`);
+        on('#next', res);
+      });
     }
   }
+  S.dlg[mod] = { done: ((S.dlg[mod] && S.dlg[mod].done) || 0) + 1, lastErrors: errors };
+  save();
+  await new Promise(res => {
+    card(`<div class="ok">🎉 ¡Diálogo completo!</div>
+      <div class="es">${errors ? `Errores: ${errors}. Repítelo otro día hasta hacerlo sin errores.` : '¡Sin errores!'}</div>
+      <div class="chat">${log.map(l => bubble(l, true)).join('')}</div>
+      <button class="b2 wide" id="playall">🔊 Escuchar todo el diálogo</button>
+      <button class="b1" id="next">Siguiente ▸</button>`);
+    on('#playall', async () => { for (const l of log) await speak(l.en, { pitch: l.who === 'c' ? pitchC : .9 }); });
+    on('#next', res);
+  });
 }
-function mannequin(x, z, c, base = 0) {
-  cyl(.03, .9, x, base + .45, z, 0x888888);
-  const body = new THREE.Mesh(new THREE.ConeGeometry(.3, 1.0, 12), mat(c)); body.position.set(x, base + 1.15, z); scene.add(body);
-  ball(.13, x, base + 1.82, z, 0xe8d5c4);
-}
-const DRESS = [0xec4899, 0xf472b6, 0xa855f7, 0xf59e0b, 0xef4444, 0x14b8a6];
-const MEN = [0x1d4ed8, 0x64748b, 0x0f766e, 0xf1f5f9, 0x1e293b];
-const KID = [0xfde047, 0x86efac, 0x93c5fd, 0xf9a8d4, 0xfdba74];
 
-/* Ropa de mujer (izquierda) */
-rack(1.2, 5.8, 9.6, 'dress', DRESS); rack(1.2, 5.8, 12.6, 'blouse', [0xfbcfe8, 0xc4b5fd, 0xfde68a, 0xfca5a5]);
-mannequin(6.3, 7.6, 0xdb2777); mannequin(6.3, 14.6, 0x7c3aed);
-sign('WOMEN', '#db2777', 3.5, 2.75, 11, 0);
-/* Ropa de hombre (derecha, detrás de la caja) */
-rack(15.8, 19.5, 6.8, 'shirt', MEN); rack(15.8, 19.5, 8.6, 'pants', [0x1e3a8a, 0x111827, 0x78716c, 0x1e40af]);
-sign('MEN', '#1d4ed8', 17.6, 2.65, 6.0, 0);
-/* Caja (adelante, a la derecha) */
-boxB(15, 18, 0, 1.0, 12, 13, 0x5b4636); boxB(14.9, 18.1, 1.0, 1.06, 11.95, 13.05, 0x3f3128);
-boxB(16.6, 17.4, 1.06, 1.5, 12.3, 12.7, 0x222222); boxB(16.65, 17.35, 1.15, 1.45, 12.29, 12.3, 0x38bdf8);
-boxB(15.3, 15.7, 1.06, 1.4, 12.3, 12.6, 0xf59e0b);
-sign('CASHIER', '#15803d', 16.5, 2.85, 12.5, 0);
-/* Zapatos (fondo, izquierda, debajo del piso de arriba) */
-shelfUnit(0, .5, .6, 5.6, 5, 'shoes'); shelfUnit(.6, 7, 0, .5, 5, 'shoes');
-boxB(2.5, 5, 0, .45, 3, 3.5, 0x8b5e3c);
-sign('SHOES', '#7c3aed', 3.6, 2.6, 5.9, 0);
-/* Probadores (fondo, centro) */
-for (const x of [8, 9.33, 10.67, 12]) boxB(x - .04, x + .04, 0, 2.3, 0, 2.5, 0xd6c7b5);
-for (let i = 0; i < 3; i++) { const x0 = 8.06 + i * 1.333; boxB(x0, x0 + 1.22, .25, 2.2, 2.47, 2.5, i % 2 ? 0x7c2d3a : 0x9b3a4a); }
-boxB(7.3, 7.9, .2, 2.0, .05, .1, 0xcfe8f5);
-sign('FITTING ROOMS', '#9b3a4a', 10, 2.7, 2.65, 0);
-/* Escalera */
-sign('STAIRS ↑ TOYS · KIDS', '#ea580c', 14, 2.55, 6.75, 0, 2.6, .55);
-/* Arriba: juguetes (izquierda) y ropa de niños (derecha) */
-shelfUnit(0, .5, .6, 7.4, 4, 'toys', FLOOR_Y); shelfUnit(.6, 12.5, 0, .5, 4, 'toys', FLOOR_Y);
-boxB(4, 9, FLOOR_Y, FLOOR_Y + .9, 3.6, 4.4, 0x9b7653);
-for (let i = 0; i < 10; i++) { const x = 4.3 + i * .5, c = [0xef4444, 0x22c55e, 0x3b82f6, 0xf59e0b, 0xa855f7][i % 5]; if (i % 3 === 0) ball(.16, x, FLOOR_Y + 1.06, 4, c); else if (i % 3 === 1) boxB(x - .15, x + .15, FLOOR_Y + .9, FLOOR_Y + 1.2, 3.85, 4.15, c); else { ball(.13, x, FLOOR_Y + 1.03, 4, 0xa0522d); ball(.09, x, FLOOR_Y + 1.22, 4, 0xa0522d); } }
-sign('TOYS', '#ea580c', 6.5, FLOOR_Y + 2.5, 7.5, 0);
-rack(15.8, 19.5, 3.0, 'kid', KID, FLOOR_Y); rack(15.8, 19.5, 5.4, 'kid', [0xfb7185, 0x38bdf8, 0xa3e635, 0xfacc15], FLOOR_Y);
-sign("KIDS' CLOTHES", '#0d9488', 17.6, FLOOR_Y + 2.5, 7.5, 0);
+/* ================= SESIÓN ================= */
+let Q = [], sessionOn = false, sessionId = 0;
 
-/* El cliente que te sigue */
-const cust = new THREE.Group();
-const cBody = new THREE.Mesh(new THREE.CylinderGeometry(.2, .26, 1.1, 12), mat(0x2a9d8f)); cBody.position.y = .95;
-const cLegs = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .45, 10), mat(0x264653)); cLegs.position.y = .22;
-const cHead = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 10), mat(0x8d5a3b)); cHead.position.y = 1.68;
-cust.add(cBody, cLegs, cHead); cust.visible = false; scene.add(cust);
-
-/* ================= MOVIMIENTO Y CHOQUES ================= */
-const P = { x: 10, z: 14.8, y: 0, yaw: 0, pitch: 0 };
-const R = .3;
-/* paredes como segmentos: [x1, z1, x2, z2, nivel] nivel 0 = abajo, 1 = arriba, 2 = ambos */
-const SEGS = [
-  [0, 0, 20, 0, 2], [20, 0, 20, 16, 2], [20, 16, 0, 16, 2], [0, 16, 0, 0, 2],
-  [13, 1, 13, 6, 2], [15, 1, 15, 6, 2], [13, 1, 15, 1, 0], [13, 6, 15, 6, 1], [0, 8, 13, 8, 1], [15, 8, 20, 8, 1],
-  [8, 0, 8, 2.5, 0], [9.33, 0, 9.33, 2.5, 0], [10.67, 0, 10.67, 2.5, 0], [12, 0, 12, 2.5, 0],
-  [15, 12, 18, 12, 0], [18, 12, 18, 13, 0], [18, 13, 15, 13, 0], [15, 13, 15, 12, 0],
-  [1.2, 9.6, 5.8, 9.6, 0], [1.2, 12.6, 5.8, 12.6, 0], [15.8, 6.8, 19.5, 6.8, 0], [15.8, 8.6, 19.5, 8.6, 0],
-  [2.5, 3, 5, 3, 0], [5, 3, 5, 3.5, 0], [5, 3.5, 2.5, 3.5, 0], [2.5, 3.5, 2.5, 3, 0],
-  [.5, .6, .5, 5.6, 0], [.6, .5, 7, .5, 0], [.5, .6, .5, 7.4, 1], [.6, .5, 12.5, .5, 1],
-  [4, 3.6, 9, 3.6, 1], [9, 3.6, 9, 4.4, 1], [9, 4.4, 4, 4.4, 1], [4, 4.4, 4, 3.6, 1],
-  [15.8, 3.0, 19.5, 3.0, 1], [15.8, 5.4, 19.5, 5.4, 1]
-];
-function groundAt(x, z, y) {
-  if (x > 13 && x < 15 && z > 1 && z < 6) return FLOOR_Y * (6 - z) / 5;
-  if (y > 1.6 && z < 8) return FLOOR_Y;
-  return 0;
+function dueItems() { const t = today(); return ITEMS.filter(i => S.items[i.id] && S.items[i.id].due <= t); }
+function buildQueue() {
+  const d = dayRec();
+  const list = [];
+  dueItems().sort((a, b) => S.items[a.id].box - S.items[b.id].box).forEach(i => list.push({ type: 'review', id: i.id, sched: true }));
+  const n = Math.max(0, CFG.newPerDay - d.newCount);
+  ITEMS.filter(i => !S.items[i.id]).slice(0, n).forEach(i => list.push({ type: 'learn', id: i.id }));
+  Q = [];
+  list.forEach((j, k) => { Q.push(j); if (k % 3 === 2) Q.push({ type: 'num' }); });
 }
-function level() { return P.y > 1.6 ? 1 : 0; }
-function collide() {
-  const lv = level();
-  for (let it = 0; it < 3; it++) for (const s of SEGS) {
-    if (s[4] !== 2 && s[4] !== lv) continue;
-    const dx = s[2] - s[0], dz = s[3] - s[1], L2 = dx * dx + dz * dz || 1e-6;
-    let t = ((P.x - s[0]) * dx + (P.z - s[1]) * dz) / L2; t = Math.max(0, Math.min(1, t));
-    const cx = s[0] + t * dx, cz = s[1] + t * dz, ex = P.x - cx, ez = P.z - cz, d = Math.hypot(ex, ez);
-    if (d < R) { if (d < 1e-5) { P.x += R; continue; } P.x = cx + ex / d * R; P.z = cz + ez / d * R; }
-  }
-  P.x = Math.max(.31, Math.min(19.69, P.x)); P.z = Math.max(.31, Math.min(15.69, P.z));
+function extraJob() {
+  const seen = ITEMS.filter(i => S.items[i.id]);
+  const doneMods = MODULES.filter(m => modDone(m.id));
+  const r = Math.random();
+  if (doneMods.length && r < .2) return { type: 'dialog', mod: pick(doneMods).id };
+  if (!seen.length || r < .5) return { type: 'num' };
+  seen.sort((a, b) => (S.items[b.id].wrong || 0) - (S.items[a.id].wrong || 0));
+  return { type: 'review', id: pick(seen.slice(0, Math.max(4, Math.ceil(seen.length / 2)))).id };
 }
-const keys = {};
-addEventListener('keydown', e => { keys[e.code] = true; });
-addEventListener('keyup', e => { keys[e.code] = false; });
-const joy = { id: null, x: 0, y: 0, cx: 0, cy: 0 };
-const look = { id: null, lx: 0, ly: 0 };
-const cv = renderer.domElement;
-cv.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'touch' && e.clientX < innerWidth * .45 && joy.id === null) {
-    joy.id = e.pointerId; joy.cx = e.clientX; joy.cy = e.clientY; joy.x = joy.y = 0;
-    const st = $('#stick'); st.style.left = e.clientX + 'px'; st.style.top = e.clientY + 'px'; st.style.display = 'block';
-  } else if (look.id === null) { look.id = e.pointerId; look.lx = e.clientX; look.ly = e.clientY; }
-  cv.setPointerCapture(e.pointerId);
-});
-cv.addEventListener('pointermove', e => {
-  if (e.pointerId === joy.id) {
-    let dx = e.clientX - joy.cx, dy = e.clientY - joy.cy; const d = Math.hypot(dx, dy), m = 50;
-    if (d > m) { dx = dx / d * m; dy = dy / d * m; }
-    joy.x = dx / m; joy.y = dy / m;
-    $('#knob').style.left = (40 + dx) + 'px'; $('#knob').style.top = (40 + dy) + 'px';
-  } else if (e.pointerId === look.id) {
-    P.yaw -= (e.clientX - look.lx) * .005; P.pitch -= (e.clientY - look.ly) * .004;
-    P.pitch = Math.max(-1.1, Math.min(1.1, P.pitch));
-    look.lx = e.clientX; look.ly = e.clientY;
-  }
-});
-function endPtr(e) {
-  if (e.pointerId === joy.id) { joy.id = null; joy.x = joy.y = 0; $('#stick').style.display = 'none'; $('#knob').style.left = '40px'; $('#knob').style.top = '40px'; }
-  if (e.pointerId === look.id) look.id = null;
-}
-cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
-
-function teleport(x, z, f, yaw) { P.x = x; P.z = z; P.y = f ? FLOOR_Y : 0; P.yaw = yaw; P.pitch = 0; trail.length = 0; }
-
-/* ================= ZONAS, LEYENDA Y MISIONES ================= */
-let zone = null, zoneT = 0, pendingZone = null, active = false, mission = null;
-function zoneAt() {
-  const lv = level();
-  for (const z of ZONES) if ((z.f === 2 || z.f === lv) && P.x >= z.x0 && P.x < z.x1 && P.z >= z.z0 && P.z < z.z1) return z.id;
-  return null;
-}
-function showCaption(id) {
-  const Pl = PLACES[id], d = DIRS[id], c = $('#cap');
-  c.innerHTML = `<div class="row" style="margin-top:0"><span class="where">📍 ${esc(Pl.en)}</span><span class="es">${esc(Pl.es)}</span>
-      <button class="mini" id="say">🔊</button><button class="mini" id="more">📖 Palabras</button></div>
-    ${d ? `<div class="tip">Si preguntan, dile: <b>${esc(d[0])}</b> <button class="mini" id="dir">🔊</button> <span class="es">${esc(d[1])}</span></div>` : ''}
-    <div class="chips hidden" id="wchips">${Pl.words.map((w, i) => `<button data-w="${i}">🔊 ${esc(w[0])} · ${esc(w[1])}</button>`).join('')}</div>`;
-  c.classList.toggle('hidden', !!(mission && !mission.done));
-  on('#say', () => speak(Pl.say));
-  on('#more', () => $('#wchips').classList.toggle('hidden'));
-  on('#dir', () => speak(d[0]));
-  c.querySelectorAll('[data-w]').forEach(b => b.onclick = () => speak(Pl.words[+b.dataset.w][0]));
-}
-function enterZone(id) {
-  zone = id;
-  if (!active || !id) return;
-  if (mission && !mission.done) {
-    if (id === mission.target) return missionSuccess();
-    showCaption(id);
+async function runJob(j) {
+  if (j.type === 'num') return numberJob();
+  if (j.type === 'dialog') return dialogJob(j.mod);
+  const it = ITEMS.find(i => i.id === j.id);
+  const t = today();
+  if (j.type === 'learn') {
+    await learnJob(it);
+    S.items[it.id] = { box: 1, due: addDays(t, 1), wrong: 0 };
+    dayRec().newCount++;
+    Q.splice(Math.min(3, Q.length), 0, { type: 'review', id: it.id });
+    if (modDone(it.mod) && !S.dlg[it.mod]) Q.splice(Math.min(5, Q.length), 0, { type: 'dialog', mod: it.mod });
     return;
   }
-  showCaption(id);
-  speak(PLACES[id].say);
+  const first = await reviewJob(it);
+  const s = S.items[it.id];
+  if (!first) {
+    s.wrong = (s.wrong || 0) + 1; s.box = 1; s.due = addDays(t, 1);
+    if (!j.again) Q.splice(Math.min(3, Q.length), 0, { type: 'review', id: it.id, again: true });
+  } else if (j.sched) {
+    s.box = Math.min(s.box + 1, INTERVALS.length - 1);
+    s.due = addDays(t, INTERVALS[s.box]);
+  }
 }
-function updateScore() { $('#score').textContent = `✔ ${S.tour.served} · ✘ ${S.tour.errors}`; }
-function startMission() {
-  let target;
-  do { target = pick(Object.keys(QUEST)); } while ((mission && target === mission.target) || target === zone);
-  const q = pick(QUEST[target]);
-  mission = { target, q };
-  trail.length = 0;
-  cust.visible = true;
-  const fx = P.x - Math.sin(P.yaw + Math.PI) * 1.2, fz = P.z - Math.cos(P.yaw + Math.PI) * 1.2;
-  cust.position.set(fx, P.y, fz);
-  $('#views').classList.add('hidden');
-  $('#cap').classList.add('hidden');
-  const m = $('#mission');
-  m.innerHTML = `<div class="t">🎯 Misión · llévalo caminando, te va a seguir</div>
-    <div class="q">🧍 ${esc(q[0])}</div>
-    <div class="es hidden" id="mes">${esc(q[1])}</div>
-    <div class="row"><button class="mini" id="m1">🔊 Otra vez</button><button class="mini" id="m2">¿Qué significa?</button>
-    <button class="b1" id="m4">📍 ¡Es aquí!</button><button class="mini" id="m3">✕ Cancelar</button></div>`;
-  m.classList.remove('hidden');
-  on('#m1', () => sayCustomer(q[0]));
-  on('#m2', () => $('#mes').classList.remove('hidden'));
-  on('#m3', endMission);
-  on('#m4', claimHere);
-  sayCustomer(q[0]);
-}
-function endMission() { mission = null; cust.visible = false; $('#mission').classList.add('hidden'); $('#views').classList.remove('hidden'); }
-async function missionSuccess() {
-  if (!mission || mission.done) return;
-  mission.done = true;
-  const T = mission.target, d = DIRS[T];
-  S.tour.served++; save(); updateScore();
-  const m = $('#mission');
-  m.innerHTML = `<div class="ok">✔ ¡Lo trajiste al lugar correcto!</div>
-    <div class="tip">La próxima vez, díselo en inglés:<br><b>${esc(d[0])}</b><br><span class="es">${esc(d[1])}</span></div>
-    <div class="row"><button class="mini" id="d1">🔊 Escuchar</button><button class="b1" id="again">🎯 Otra misión</button><button class="mini" id="free">Seguir caminando</button></div>`;
-  on('#d1', () => speak(d[0]));
-  on('#again', startMission);
-  on('#free', endMission);
-  showCaption(T);
-  await sayCustomer('Perfect, thank you!');
-  await wait(250);
-  speak(d[0]);
-}
-function claimHere() {
-  if (!mission || mission.done) return;
-  const id = zone;
-  if (id === mission.target) return missionSuccess();
-  S.tour.errors++; save(); updateScore();
-  const TT = SECT[mission.target];
-  const here = SECT[id] ? SECT[id].here : [`Hmm… there's nothing here.`, `Mmm… aquí no hay nada.`];
-  const line = [`${here[0]} But I asked for ${TT.ask[0]}.`, `${here[1]} Pero yo pregunté por ${TT.ask[1]}.`];
-  toast(`🧍 ${line[0]}\n${line[1]}`);
-  sayCustomer(line[0]);
-}
-on('#missionbtn', () => { if (!active || (mission && !mission.done)) return; teleport(10, 14.8, 0, 0); startMission(); });
-
-/* Botones para saltar */
-for (const [name, v] of Object.entries(VIEWS)) {
-  const b = document.createElement('button'); b.textContent = name;
-  b.onclick = () => teleport(...v);
-  $('#views').appendChild(b);
-}
-
-/* ================= MINUTOS Y META ================= */
-function toast(msg) { const e = $('#toast'); e.innerText = msg; e.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hidden'), 4500); }
-function updateMins() { $('#mins').textContent = Math.floor(dayRec().ms / 60000) + '/' + CFG.goalMin + ' min'; }
-function checkGoal() {
+async function checkGoal() {
   const d = dayRec();
   if (d.ms < CFG.goalMin * 60000 || d.goal) return;
   d.goal = true;
   const t = today();
   S.streak = S.lastGoal === addDays(t, -1) ? (S.streak || 0) + 1 : (S.lastGoal === t ? S.streak : 1);
   S.lastGoal = t; save();
-  toast(`🎉 ¡Meta de ${CFG.goalMin} minutos cumplida! Racha: ${S.streak} día(s)`);
+  const more = await new Promise(res => {
+    card(`<div class="ok">🎉 ¡Meta de hoy cumplida!</div>
+      <div class="big">${CFG.goalMin} minutos</div>
+      <div class="es">Racha: ${S.streak} día(s) seguidos. Si puedes seguir un rato más, mucho mejor.</div>
+      <button class="b1" id="more">Seguir practicando</button>
+      <button class="b2 wide" id="stop">Terminar por hoy</button>`);
+    on('#more', () => res(true));
+    on('#stop', () => res(false));
+  });
+  if (!more) goHome();
+}
+async function startSession(firstJob) {
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+  sessionOn = true;
+  const my = ++sessionId;
+  buildQueue();
+  if (firstJob) Q.unshift(firstJob);
+  $('#top').classList.remove('hidden');
+  updateTop();
+  while (sessionOn && my === sessionId) {
+    const j = Q.length ? Q.shift() : extraJob();
+    await runJob(j);
+    if (!sessionOn || my !== sessionId) break;
+    save();
+    await checkGoal();
+  }
+}
+function updateTop() {
+  const d = dayRec();
+  $('#topbar').style.width = Math.min(100, d.ms / (CFG.goalMin * 600)) + '%';
+  $('#toptxt').textContent = Math.floor(d.ms / 60000) + ' / ' + CFG.goalMin + ' min';
 }
 setInterval(() => {
-  if (active && document.visibilityState === 'visible') {
-    const d = dayRec(); d.ms += 1000;
+  if (sessionOn && document.visibilityState === 'visible') {
+    const d = dayRec();
+    d.ms += 1000;
     if (d.ms % 10000 === 0) save();
-    updateMins(); checkGoal();
+    updateTop();
   }
 }, 1000);
 
-/* ================= BUCLE PRINCIPAL ================= */
-const trail = [];
-let last = performance.now();
-function frame(now) {
-  const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (active) {
-    let fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y;
-    let str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + joy.x;
-    if (keys.ArrowLeft) P.yaw += 2 * dt;
-    if (keys.ArrowRight) P.yaw -= 2 * dt;
-    const len = Math.hypot(fwd, str); if (len > 1) { fwd /= len; str /= len; }
-    const sp = 2.3 * (keys.ShiftLeft || keys.ShiftRight ? 1.8 : 1);
-    P.x += (-Math.sin(P.yaw) * fwd + Math.cos(P.yaw) * str) * sp * dt;
-    P.z += (-Math.cos(P.yaw) * fwd - Math.sin(P.yaw) * str) * sp * dt;
-    collide();
-    const gy = groundAt(P.x, P.z, P.y);
-    P.y += (gy - P.y) * Math.min(1, dt * 14);
-    const zid = zoneAt();
-    if (zid !== pendingZone) { pendingZone = zid; zoneT = now; }
-    else if (zid !== zone && now - zoneT > 450) enterZone(zid);
-    if (cust.visible) {
-      trail.push({ x: P.x, y: P.y, z: P.z, t: now });
-      while (trail.length > 2 && now - trail[1].t > 900) trail.shift();
-      const tgt = trail[0];
-      if (tgt && Math.hypot(tgt.x - P.x, tgt.z - P.z) > 0.9) { cust.position.x += (tgt.x - cust.position.x) * Math.min(1, dt * 4); cust.position.z += (tgt.z - cust.position.z) * Math.min(1, dt * 4); }
-      cust.position.y += (groundAt(cust.position.x, cust.position.z, cust.position.y) - cust.position.y) * Math.min(1, dt * 10);
-      cust.rotation.y = Math.atan2(P.x - cust.position.x, P.z - cust.position.z);
+/* ================= INICIO ================= */
+function goHome() {
+  sessionOn = false;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  S = Object.assign(load(), { items: S.items, days: S.days, dlg: S.dlg, streak: S.streak, lastGoal: S.lastGoal, nums: S.nums });
+  save();
+  $('#top').classList.add('hidden');
+  const d = dayRec();
+  const t = today();
+  const streak = (S.lastGoal === t || S.lastGoal === addDays(t, -1)) ? S.streak : 0;
+  const newLeft = Math.min(Math.max(0, CFG.newPerDay - d.newCount), ITEMS.filter(i => !S.items[i.id]).length);
+  card(`<h1>Hola, ${esc(CFG.name)} 👋</h1>
+    <div class="es">Inglés para trabajar en tienda</div>
+    <div class="stat">
+      <div><b>${Math.floor(d.ms / 60000)}</b><span>de ${CFG.goalMin} min hoy</span></div>
+      <div><b>${streak}</b><span>días seguidos</span></div>
+      <div><b>${dueItems().length}</b><span>para repasar</span></div>
+    </div>
+    <div class="bar"><i style="width:${Math.min(100, d.ms / (CFG.goalMin * 600))}%"></i></div>
+    <button class="b1" id="go">▶ Practicar hoy</button>
+    <a class="b2 wide" href="tienda.html" style="display:block;text-align:center;text-decoration:none">🏬 Guiar clientes en la tienda</a>
+    <div class="small">Hoy te tocan ${newLeft} frases nuevas, los repasos y ejercicios de precios.</div>
+    <h2>Temas</h2>
+    ${MODULES.map(m => {
+      const its = ITEMS.filter(i => i.mod === m.id);
+      const done = its.filter(i => S.items[i.id]).length;
+      const dl = modDone(m.id) ? `<button class="b2" data-dlg="${m.id}">💬 Diálogo</button>` : '';
+      return `<div class="mod"><span>${m.icon}</span><div><b>${esc(m.name)}</b><small>${done} de ${its.length} frases aprendidas</small></div>${dl}</div>`;
+    }).join('')}
+    <p class="small">Repite SIEMPRE en voz alta, aunque te dé pena: así es como se aprende a hablar. Usa audífonos o el volumen alto.</p>
+    <button class="b2 wide" id="reset">Borrar progreso</button>`);
+  on('#go', () => startSession());
+  document.querySelectorAll('[data-dlg]').forEach(b => b.onclick = () => startSession({ type: 'dialog', mod: b.dataset.dlg }));
+  on('#reset', () => {
+    if (confirm('¿Seguro que quieres borrar todo el progreso?')) {
+      S = { items: {}, days: {}, dlg: {}, streak: 0, lastGoal: '' }; save(); goHome();
     }
-  }
-  camera.position.set(P.x, P.y + 1.6, P.z);
-  camera.rotation.set(P.pitch, P.yaw, 0);
-  renderer.render(scene, camera);
-  requestAnimationFrame(frame);
+  });
 }
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-on('#go', () => {
-  $('#start').classList.add('hidden');
-  if (window.speechSynthesis) speechSynthesis.getVoices();
-  active = true;
-  zone = null;
-});
-updateMins(); updateScore();
-requestAnimationFrame(frame);
+on('#stopbtn', goHome);
+goHome();
 </script>
 </body>
 </html>
