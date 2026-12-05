@@ -1,0 +1,466 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Historias · Inglés paso a paso</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f172a"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:#fff;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#card{max-width:560px;margin:0 auto;padding:14px 16px 48px;display:flex;flex-direction:column;gap:12px}
+h1{font-size:28px;margin:0}
+h2{font-size:20px;margin:8px 0 0}
+.step{font-size:13px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px}
+.big{font-size:27px;font-weight:800;line-height:1.3}
+.big mark{background:#fcd34d;color:#1a1400;border-radius:6px;padding:0 4px}
+.es{font-size:18px;color:#fcd34d;line-height:1.35}
+.tip{background:rgba(252,211,77,.12);border-left:4px solid #fcd34d;padding:10px 12px;border-radius:8px;font-size:17px;line-height:1.45}
+.tip b{color:#fcd34d}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.b1{background:#fcd34d;color:#1a1400;border:none;border-radius:14px;padding:15px;font-size:19px;font-weight:800}
+.b1:disabled{opacity:.45}
+.b2{background:#1e293b;color:#fff;border:1px solid #334155;border-radius:12px;padding:11px 14px;font-size:16px;text-decoration:none;text-align:center}
+.wide{width:100%}
+.ok{color:#4ade80;font-size:23px;font-weight:800}
+.bad{color:#f87171;font-size:23px;font-weight:800}
+.small{font-size:14px;color:#94a3b8;line-height:1.4}
+.scene{width:100%;border-radius:16px;background:#e8eef5;display:block}
+.pic{font-size:110px;text-align:center;line-height:1.1}
+.word{font-size:44px;font-weight:900;text-align:center}
+.word small{display:block;font-size:22px;color:#fcd34d;font-weight:600;margin-top:4px}
+.slots,.chips{display:flex;flex-wrap:wrap;gap:8px}
+.slots{min-height:64px;padding:10px;border:2px dashed #475569;border-radius:12px;align-items:center}
+.chip{background:#1e293b;border:2px solid #475569;border-radius:10px;padding:10px 13px;font-size:20px;font-weight:700;color:#fff}
+.chip.on{background:#1e3a8a;border-color:#7fd3ff}
+.chip.ghost{opacity:.2;border-style:dashed}
+.letter{min-width:46px;text-align:center;font-size:24px}
+.inp{width:100%;font-size:21px;padding:14px;border-radius:12px;border:2px solid #475569;background:#0b1222;color:#fff}
+.story{display:flex;gap:12px;align-items:center;background:#1e293b;border-radius:14px;padding:12px}
+.story .ico{font-size:40px}
+.story div{flex:1}
+.story small{display:block;color:#94a3b8}
+.bar{height:8px;background:#334155;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:#4ade80}
+.line{display:flex;gap:10px;align-items:center;background:#1e293b;border-radius:12px;padding:8px}
+.line svg{width:120px;flex:0 0 auto;border-radius:10px}
+.line div{flex:1;font-size:17px;font-weight:700}
+.line small{display:block;color:#fcd34d;font-weight:500}
+.line.now{outline:3px solid #fcd34d}
+.miss{color:#f87171;text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script>
+/* ================= DIBUJOS (SVG) ================= */
+const SK = { boy: '#c68642', girl: '#e0ac69', mom: '#8d5a3b', man: '#c68642' };
+function ik(sx, sy, hx, hy, l, side) {
+  let dx = hx - sx, dy = hy - sy, d = Math.hypot(dx, dy);
+  if (d > 2 * l - .1) { hx = sx + dx / d * (2 * l - .1); hy = sy + dy / d * (2 * l - .1); dx = hx - sx; dy = hy - sy; d = Math.hypot(dx, dy); }
+  const mx = (sx + hx) / 2, my = (sy + hy) / 2, h = Math.sqrt(Math.max(0, l * l - d * d / 4));
+  return [mx - dy / d * h * side, my + dx / d * h * side, hx, hy];
+}
+/* Persona de frente. Coordenadas locales: pies en y=0, arriba negativo */
+function person(o) {
+  const s = o.s || 1, skin = o.skin, sh = o.shirt, pa = o.pants || '#1e3a8a';
+  const hL = o.hL || [-30, -72], hR = o.hR || [30, -72];
+  const fL = o.fL || [-11, 0], fR = o.fR || [11, 0];
+  const limb = (sx, sy, t, side, col, w) => { const [ex, ey, hx, hy] = ik(sx, sy, t[0], t[1], 30, side); return `<polyline points="${sx},${sy} ${ex},${ey} ${hx},${hy}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; };
+  const legs = limb(-10, -66, fL, -1, pa, 13) + limb(10, -66, fR, 1, pa, 13) + `<ellipse cx="${fL[0] - 2}" cy="${fL[1] + 2}" rx="10" ry="5" fill="#222"/><ellipse cx="${fR[0] + 2}" cy="${fR[1] + 2}" rx="10" ry="5" fill="#222"/>`;
+  const skirt = o.skirt ? `<path d="M-20,-78 L20,-78 L30,-44 L-30,-44 Z" fill="${o.skirt}"/>` : '';
+  const hair = o.female
+    ? `<path d="M-21,-150 Q0,-178 21,-150 L23,-118 Q16,-130 14,-148 Q0,-158 -14,-148 Q-16,-130 -23,-118 Z" fill="${o.hairC || '#2b1a10'}"/>`
+    : `<path d="M-20,-150 Q0,-176 20,-150 Q14,-160 0,-160 Q-14,-160 -20,-150 Z" fill="${o.hairC || '#2b1a10'}"/>`;
+  const mouth = o.mouth === 'o' ? `<ellipse cx="0" cy="-136" rx="4" ry="5" fill="#7a2e2e"/>` : o.mouth === 'sad' ? `<path d="M-6,-133 Q0,-139 6,-133" stroke="#5a2020" stroke-width="2.5" fill="none"/>` : `<path d="M-7,-138 Q0,-131 7,-138" stroke="#5a2020" stroke-width="2.5" fill="none"/>`;
+  const upper = `
+    <rect x="-20" y="-124" width="40" height="${o.skirt ? 48 : 60}" rx="12" fill="${sh}"/>
+    ${limb(-19, -118, hL, 1, sh, 11)}${limb(19, -118, hR, -1, sh, 11)}
+    <circle cx="${ik(-19, -118, hL[0], hL[1], 30, 1)[2]}" cy="${ik(-19, -118, hL[0], hL[1], 30, 1)[3]}" r="6" fill="${skin}"/>
+    <circle cx="${ik(19, -118, hR[0], hR[1], 30, -1)[2]}" cy="${ik(19, -118, hR[0], hR[1], 30, -1)[3]}" r="6" fill="${skin}"/>
+    <rect x="-6" y="-132" width="12" height="10" fill="${skin}"/>
+    <circle cx="0" cy="-146" r="20" fill="${skin}"/>${hair}
+    <circle cx="-7" cy="-148" r="2.6" fill="#111"/><circle cx="7" cy="-148" r="2.6" fill="#111"/>${mouth}
+    ${o.extra || ''}`;
+  return `<g transform="translate(${o.x},${o.y}) scale(${s})">${legs}${skirt}<g transform="rotate(${o.bend || 0} 0 -66)">${upper}</g></g>`;
+}
+const APPLE = (x, y, r = 11) => `<g transform="translate(${x},${y})"><circle r="${r}" fill="#e11d48"/><path d="M0,${-r} q2,-7 6,-9" stroke="#5b3a1a" stroke-width="2.5" fill="none"/><ellipse cx="${r * .5}" cy="${-r - 3}" rx="5" ry="2.6" fill="#16a34a"/><circle cx="${-r * .35}" cy="${-r * .35}" r="${r * .25}" fill="#fff" opacity=".45"/></g>`;
+const ROOM = (wall = '#f3efe6', floor = '#d8c3a0') => `<rect width="400" height="260" fill="${wall}"/><rect y="225" width="400" height="35" fill="${floor}"/><line x1="0" y1="225" x2="400" y2="225" stroke="#b9a37f" stroke-width="2"/>`;
+const SKY = () => `<rect width="400" height="260" fill="#cfe8fb"/><rect y="215" width="400" height="45" fill="#9ca3af"/><rect y="205" width="400" height="12" fill="#d1d5db"/><circle cx="340" cy="45" r="22" fill="#fde047"/>`;
+const BUBBLE = (x, y, txt, w = 70) => `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="-22" width="${w}" height="34" rx="12" fill="#fff" stroke="#334155" stroke-width="2"/><path d="M-6,12 L-14,26 L6,12" fill="#fff" stroke="#334155" stroke-width="2"/><text y="2" text-anchor="middle" font-size="18" font-weight="800" font-family="system-ui,Segoe UI,sans-serif" fill="#0f172a">${txt}</text></g>`;
+const SINK = `<rect x="270" y="150" width="120" height="75" fill="#94a3b8"/><rect x="262" y="140" width="136" height="12" rx="3" fill="#cbd5e1"/><path d="M330,140 L330,112 Q330,104 340,104 L352,104" stroke="#64748b" stroke-width="7" fill="none" stroke-linecap="round"/><g stroke="#38bdf8" stroke-width="3" stroke-linecap="round"><line x1="352" y1="112" x2="350" y2="128"/><line x1="356" y1="114" x2="356" y2="132"/><line x1="347" y1="116" x2="344" y2="130"/></g>`;
+const STOVE = `<rect x="270" y="150" width="110" height="75" fill="#475569"/><rect x="264" y="142" width="122" height="10" rx="3" fill="#cbd5e1"/><rect x="290" y="112" width="60" height="32" rx="6" fill="#9ca3af"/><rect x="284" y="108" width="72" height="8" rx="4" fill="#6b7280"/><g stroke="#cbd5e1" stroke-width="3" fill="none" opacity=".8"><path d="M305,100 q-6,-10 0,-20 q6,-10 0,-20"/><path d="M325,100 q-6,-10 0,-20 q6,-10 0,-20"/></g>`;
+const FRIDGE = (open) => `<rect x="280" y="70" width="90" height="155" rx="6" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/>${open ? `<rect x="286" y="76" width="78" height="143" fill="#fefce8"/><line x1="286" y1="120" x2="364" y2="120" stroke="#d1d5db" stroke-width="3"/><line x1="286" y1="165" x2="364" y2="165" stroke="#d1d5db" stroke-width="3"/><rect x="300" y="132" width="12" height="32" rx="3" fill="#7dd3fc"/><circle cx="335" cy="108" r="9" fill="#f97316"/><rect x="236" y="72" width="44" height="153" rx="6" fill="#d1d5db" stroke="#9ca3af" stroke-width="2"/>` : `<line x1="280" y1="120" x2="370" y2="120" stroke="#9ca3af" stroke-width="2"/><rect x="290" y="90" width="5" height="20" rx="2" fill="#9ca3af"/>`}`;
+const TABLE = `<rect x="70" y="160" width="260" height="14" rx="4" fill="#92400e"/><rect x="85" y="174" width="10" height="51" fill="#78350f"/><rect x="305" y="174" width="10" height="51" fill="#78350f"/><ellipse cx="150" cy="158" rx="26" ry="6" fill="#fff" stroke="#cbd5e1"/><ellipse cx="250" cy="158" rx="26" ry="6" fill="#fff" stroke="#cbd5e1"/><ellipse cx="150" cy="155" rx="14" ry="4" fill="#fef3c7"/><ellipse cx="250" cy="155" rx="14" ry="4" fill="#fef3c7"/><rect x="194" y="136" width="14" height="22" rx="3" fill="#bae6fd" opacity=".9"/>`;
+const STOP = `<rect x="88" y="70" width="6" height="140" fill="#64748b"/><rect x="62" y="52" width="58" height="34" rx="6" fill="#16a34a"/><text x="91" y="75" text-anchor="middle" font-size="16" font-weight="900" font-family="system-ui,sans-serif" fill="#fff">BUS</text>`;
+const BUS = (x, open, inside) => `<g transform="translate(${x},0)"><rect x="0" y="95" width="210" height="105" rx="16" fill="#facc15"/><rect x="0" y="170" width="210" height="10" fill="#ca8a04"/>${[0, 1, 2].map(i => `<rect x="${60 + i * 48}" y="110" width="40" height="38" rx="6" fill="#bae6fd"/>`).join('')}<rect x="12" y="110" width="36" height="78" rx="5" fill="${open ? '#334155' : '#bae6fd'}" stroke="#a16207" stroke-width="2"/>${inside || ''}<circle cx="50" cy="202" r="17" fill="#1f2937"/><circle cx="170" cy="202" r="17" fill="#1f2937"/><circle cx="50" cy="202" r="6" fill="#9ca3af"/><circle cx="170" cy="202" r="6" fill="#9ca3af"/><rect x="-2" y="150" width="8" height="12" rx="2" fill="#fef08a"/></g>`;
+const SPEED = (x, y) => `<g stroke="#64748b" stroke-width="3" stroke-linecap="round" opacity=".7"><line x1="${x}" y1="${y}" x2="${x + 30}" y2="${y}"/><line x1="${x + 6}" y1="${y + 18}" x2="${x + 40}" y2="${y + 18}"/><line x1="${x}" y1="${y + 36}" x2="${x + 26}" y2="${y + 36}"/></g>`;
+const CLOCK = (x, y) => `<g transform="translate(${x},${y})"><circle r="24" fill="#fff" stroke="#334155" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="-15" stroke="#111" stroke-width="3"/><line x1="0" y1="0" x2="12" y2="4" stroke="#111" stroke-width="3"/><circle r="3" fill="#ef4444"/></g>`;
+const BOY = { skin: SK.boy, shirt: '#2563eb', pants: '#1e293b', s: .78 };
+const GIRL = { skin: SK.girl, shirt: '#db2777', female: true, skirt: '#7c3aed', pants: SK.girl, s: .78 };
+const MOM = { skin: SK.mom, shirt: '#0d9488', female: true, skirt: '#334155', pants: SK.mom, s: .95, hairC: '#111' };
+const MAN = { skin: SK.man, shirt: '#f59e0b', pants: '#1f2937', s: .95, hairC: '#3b2314' };
+const P = (base, o) => person(Object.assign({}, base, o));
+const svg = inner => `<svg class="scene" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const SCENES = {
+  boyEat: () => svg(ROOM() + P(BOY, { x: 200, y: 228, hR: [10, -138], extra: APPLE(10, -136, 10) })),
+  boyDrop: () => svg(ROOM() + P(BOY, { x: 170, y: 228, hL: [-42, -110], hR: [42, -110], mouth: 'o' }) + APPLE(250, 214, 9) + `<g stroke="#e11d48" stroke-width="3" stroke-linecap="round" opacity=".6"><line x1="244" y1="170" x2="246" y2="190"/><line x1="256" y1="172" x2="255" y2="192"/></g>` + BUBBLE(130, 55, 'Oh no!', 90)),
+  boyPick: () => svg(ROOM() + P(BOY, { x: 175, y: 228, bend: 55, hR: [30, -60], hL: [-10, -60], fL: [-14, 0], fR: [14, 0] }) + APPLE(232, 215, 9)),
+  boyWash: () => svg(ROOM() + SINK + P(BOY, { x: 285, y: 228, hL: [52, -102], hR: [66, -104], extra: APPLE(76, -106, 9) })),
+  boyAgain: () => svg(ROOM() + P(BOY, { x: 200, y: 228, hR: [10, -138], extra: APPLE(10, -136, 10) }) + `<text x="270" y="90" font-size="44">😋</text><text x="90" y="90" font-size="38" fill="#16a34a" font-weight="900" font-family="system-ui">↻</text>`),
+  momCook: () => svg(ROOM() + STOVE + P(MOM, { x: 210, y: 228, hR: [60, -118], extra: `<line x1="60" y1="-118" x2="86" y2="-96" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>` })),
+  girlHungry: () => svg(ROOM() + P(GIRL, { x: 200, y: 228, hL: [-8, -84], hR: [8, -86], mouth: 'sad' }) + BUBBLE(275, 70, '🍽️ ?', 70)),
+  girlFridge: () => svg(ROOM() + FRIDGE(true) + P(GIRL, { x: 190, y: 228, hR: [52, -120] })),
+  girlDrink: () => svg(ROOM() + P(GIRL, { x: 200, y: 228, hR: [10, -138], extra: `<rect x="2" y="-156" width="16" height="26" rx="3" fill="#bae6fd" stroke="#38bdf8" stroke-width="2"/>` })),
+  eatTogether: () => svg(ROOM() + P(MOM, { x: 150, y: 228, hR: [26, -96] }) + P(GIRL, { x: 250, y: 228, hL: [-26, -96] }) + TABLE),
+  manWait: () => svg(SKY() + STOP + P(MAN, { x: 170, y: 214 })),
+  busLate: () => svg(SKY() + STOP + P(MAN, { x: 170, y: 214, hL: [-6, -98], hR: [6, -98], mouth: 'sad' }) + CLOCK(290, 90) + BUBBLE(240, 150, '😟', 50)),
+  manWatch: () => svg(SKY() + STOP + P(MAN, { x: 180, y: 214, hL: [-6, -124], extra: `<rect x="-14" y="-127" width="14" height="10" rx="3" fill="#111"/><rect x="-11" y="-125" width="8" height="6" rx="1" fill="#e5e7eb"/>` })),
+  busArrive: () => svg(SKY() + STOP + P(MAN, { x: 120, y: 214, hR: [40, -150] }) + BUS(190, false) + SPEED(370, 120)),
+  manBus: () => svg(SKY() + STOP + BUS(110, true, `<clipPath id="w"><rect x="108" y="110" width="40" height="38" rx="6"/></clipPath><g clip-path="url(#w)">${P(MAN, { x: 128, y: 210, s: .6 })}</g>`))
+};
+
+/* ================= HISTORIAS ================= */
+/* teach: w = palabra (con dibujo), g = gramática. sp = palabras para deletrear */
+const STORIES = [
+  { id: 'apple', icon: '🍎', title: 'The boy and the apple', es: 'El niño y la manzana', lines: [
+    { en: 'The boy is eating an apple.', es: 'El niño está comiendo una manzana.', scene: 'boyEat', sp: ['apple', 'boy', 'eating'], teach: [
+      { w: 'apple', es: 'manzana', pic: '🍎' },
+      { w: 'boy', es: 'niño', pic: '👦' },
+      { w: 'eating', es: 'comiendo', pic: 'scene', note: '<b>eat</b> = comer. <b>eating</b> = comiendo. En inglés, para decir que algo está pasando AHORA se usa <b>is + verbo con -ing</b>: <i>is eating</i> = está comiendo.', say: ['eat', 'eating', 'is eating'] },
+      { g: 'a, an, the', html: '<b>a</b> = un / una → <i>a boy</i> (un niño)<br><b>an</b> = un / una, pero delante de sonido de vocal (a, e, i, o, u) → <i>an apple</i> (una manzana)<br><b>the</b> = el / la / los / las → <i>the boy</i> (el niño). Se usa cuando ya sabemos de cuál hablamos.', say: ['a boy', 'an apple', 'the boy', 'the apple'] }
+    ] },
+    { en: 'Oh no! The apple falls on the floor.', es: '¡Ay no! La manzana se cae al piso.', scene: 'boyDrop', sp: ['falls', 'floor'], teach: [
+      { w: 'Oh no!', es: '¡Ay no!', pic: '😮' },
+      { w: 'falls', es: 'se cae', pic: 'scene', note: '<b>fall</b> = caer. Con <b>he, she, it</b> o una cosa (<i>the apple</i>), el verbo lleva <b>-s</b>: <i>the apple falls</i>.', say: ['fall', 'falls', 'the apple falls'] },
+      { w: 'floor', es: 'piso, suelo', pic: '🟫' },
+      { w: 'on', es: 'en, sobre', pic: '⬇️', note: '<b>on the floor</b> = en el piso. <b>on the table</b> = en la mesa.', say: ['on the floor', 'on the table'] }
+    ] },
+    { en: 'The boy picks up the apple.', es: 'El niño recoge la manzana.', scene: 'boyPick', sp: ['picks'], teach: [
+      { w: 'picks up', es: 'recoge', pic: 'scene', note: '<b>pick up</b> = recoger (del suelo). Son dos palabras que van juntas. Con <i>the boy</i> lleva <b>-s</b>: <i>picks up</i>.', say: ['pick up', 'picks up', 'the boy picks up the apple'] }
+    ] },
+    { en: 'He washes the apple.', es: 'Él lava la manzana.', scene: 'boyWash', sp: ['washes'], teach: [
+      { w: 'he', es: 'él', pic: '👦', note: '<b>he</b> = él (hombre o niño). <b>she</b> = ella. En vez de repetir <i>the boy</i>, decimos <b>he</b>.', say: ['he', 'she'] },
+      { w: 'washes', es: 'lava', pic: '🚰', note: '<b>wash</b> = lavar. Con <b>he</b> se dice <b>washes</b> (se agrega <b>-es</b> porque termina en <i>sh</i>).', say: ['wash', 'washes', 'he washes'] }
+    ] },
+    { en: 'Now he is eating the apple again.', es: 'Ahora él se está comiendo la manzana otra vez.', scene: 'boyAgain', sp: ['now', 'again'], teach: [
+      { w: 'now', es: 'ahora', pic: '⏰' },
+      { w: 'again', es: 'otra vez, de nuevo', pic: '🔁' },
+      { g: 'the apple (no "an apple")', html: 'Al principio dijimos <b>an apple</b> (una manzana, cualquiera). Ahora ya sabemos de cuál hablamos, así que es <b>the apple</b> (la manzana).', say: ['an apple', 'the apple'] }
+    ] }
+  ] },
+  { id: 'kitchen', icon: '🍚', title: 'In the kitchen', es: 'En la cocina', lines: [
+    { en: 'The mother is cooking rice.', es: 'La madre está cocinando arroz.', scene: 'momCook', sp: ['mother', 'cooking', 'rice'], teach: [
+      { w: 'mother', es: 'madre, mamá', pic: '👩' },
+      { w: 'rice', es: 'arroz', pic: '🍚' },
+      { w: 'cooking', es: 'cocinando', pic: 'scene', note: '<b>cook</b> = cocinar. <b>is cooking</b> = está cocinando (ahora mismo). Igual que <i>is eating</i>.', say: ['cook', 'cooking', 'is cooking'] }
+    ] },
+    { en: 'The girl is hungry.', es: 'La niña tiene hambre.', scene: 'girlHungry', sp: ['girl', 'hungry'], teach: [
+      { w: 'girl', es: 'niña', pic: '👧' },
+      { w: 'hungry', es: 'con hambre', pic: 'scene', note: 'En español <i>tenemos</i> hambre; en inglés <b>estamos</b> hambrientos: <b>is hungry</b> = tiene hambre. <i>I am hungry</i> = tengo hambre.', say: ['hungry', 'is hungry', 'I am hungry'] }
+    ] },
+    { en: 'She opens the fridge.', es: 'Ella abre el refrigerador.', scene: 'girlFridge', sp: ['she', 'opens', 'fridge'], teach: [
+      { w: 'she', es: 'ella', pic: '👧' },
+      { w: 'opens', es: 'abre', pic: 'scene', note: '<b>open</b> = abrir. Con <b>she</b> lleva <b>-s</b>: <i>she opens</i>.', say: ['open', 'opens', 'she opens'] },
+      { w: 'fridge', es: 'refrigerador, nevera', pic: '🧊' }
+    ] },
+    { en: 'She drinks a glass of water.', es: 'Ella se toma un vaso de agua.', scene: 'girlDrink', sp: ['drinks', 'glass', 'water'], teach: [
+      { w: 'drinks', es: 'bebe, toma', pic: 'scene', note: '<b>drink</b> = beber. <i>she drinks</i> = ella bebe.', say: ['drink', 'drinks', 'she drinks'] },
+      { w: 'glass', es: 'vaso', pic: '🥛' },
+      { w: 'water', es: 'agua', pic: '💧' },
+      { g: 'a glass of …', html: '<b>a glass of water</b> = un vaso de agua. <b>of</b> = de. También: <i>a cup of coffee</i> (una taza de café), <i>a bag of rice</i> (una bolsa de arroz).', say: ['a glass of water', 'a cup of coffee'] }
+    ] },
+    { en: 'They eat together at the table.', es: 'Ellas comen juntas en la mesa.', scene: 'eatTogether', sp: ['they', 'together', 'table'], teach: [
+      { w: 'they', es: 'ellos, ellas', pic: '👩‍👧', note: '<b>they</b> = ellos / ellas. Con <b>they</b> el verbo NO lleva -s: <i>they eat</i> (no <i>they eats</i>).', say: ['they', 'they eat'] },
+      { w: 'together', es: 'juntos, juntas', pic: '🤝' },
+      { w: 'table', es: 'mesa', pic: '🍽️', note: '<b>at the table</b> = en la mesa (sentados a la mesa).', say: ['table', 'at the table'] }
+    ] }
+  ] },
+  { id: 'bus', icon: '🚌', title: 'Waiting for the bus', es: 'Esperando el autobús', lines: [
+    { en: 'The man is waiting for the bus.', es: 'El hombre está esperando el autobús.', scene: 'manWait', sp: ['man', 'waiting', 'bus'], teach: [
+      { w: 'man', es: 'hombre', pic: '👨' },
+      { w: 'bus', es: 'autobús, guagua', pic: '🚌' },
+      { w: 'waiting for', es: 'esperando', pic: 'scene', note: '<b>wait for</b> = esperar (a algo o alguien). Siempre con <b>for</b>: <i>waiting for the bus</i>.', say: ['wait for', 'waiting for', 'is waiting for the bus'] }
+    ] },
+    { en: 'The bus is late.', es: 'El autobús está atrasado.', scene: 'busLate', sp: ['late'], teach: [
+      { w: 'late', es: 'tarde, atrasado', pic: '⏰', note: '<b>is late</b> = llega tarde, está atrasado. <i>I am late</i> = llego tarde.', say: ['late', 'is late', 'I am late'] }
+    ] },
+    { en: 'He looks at his watch.', es: 'Él mira su reloj.', scene: 'manWatch', sp: ['looks', 'watch'], teach: [
+      { w: 'looks at', es: 'mira', pic: 'scene', note: '<b>look at</b> = mirar (algo). Con <b>he</b>: <i>he looks at</i>.', say: ['look at', 'looks at', 'he looks at'] },
+      { w: 'his', es: 'su (de él)', pic: '👨', note: '<b>his</b> = su (de él). <b>her</b> = su (de ella). <i>his watch</i> = su reloj (de él).', say: ['his watch', 'her watch'] },
+      { w: 'watch', es: 'reloj (de pulsera)', pic: '⌚' }
+    ] },
+    { en: 'The bus arrives.', es: 'El autobús llega.', scene: 'busArrive', sp: ['arrives'], teach: [
+      { w: 'arrives', es: 'llega', pic: 'scene', note: '<b>arrive</b> = llegar. <i>the bus arrives</i> = el autobús llega.', say: ['arrive', 'arrives', 'the bus arrives'] }
+    ] },
+    { en: 'He gets on the bus and sits down.', es: 'Él se sube al autobús y se sienta.', scene: 'manBus', sp: ['gets', 'sits'], teach: [
+      { w: 'gets on', es: 'se sube (a)', pic: 'scene', note: '<b>get on</b> = subirse (al autobús). <b>get off</b> = bajarse.', say: ['get on', 'gets on the bus', 'get off'] },
+      { w: 'and', es: 'y', pic: '➕' },
+      { w: 'sits down', es: 'se sienta', pic: '🪑', note: '<b>sit down</b> = sentarse. <i>Please, sit down</i> = Siéntese, por favor.', say: ['sit down', 'sits down', 'please, sit down'] }
+    ] }
+  ] }
+];
+
+/* ================= UTILIDADES, VOZ, GUARDADO ================= */
+const $ = s => document.querySelector(s);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function on(sel, fn) { const e = $(sel); if (e) e.onclick = fn; }
+function card(html) { $('#card').innerHTML = html; window.scrollTo(0, 0); }
+const norm = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+let VOICES = [];
+function loadVoices() { VOICES = speechSynthesis.getVoices(); }
+if (window.speechSynthesis) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
+function pickVoice() {
+  const vs = VOICES.filter(v => v.lang.toLowerCase().startsWith('en'));
+  for (const p of ['Jenny', 'Aria', 'Samantha', 'Google US English', 'Natural', 'United States']) { const v = vs.find(v => v.name.includes(p)); if (v) return v; }
+  return vs.find(v => v.lang.toLowerCase() === 'en-us') || vs[0] || null;
+}
+function speak(text, opt = {}) {
+  const rate = opt.rate || .9;
+  return new Promise(res => {
+    if (!window.speechSynthesis) return res();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(); if (v) u.voice = v;
+    u.lang = 'en-US'; u.rate = rate;
+    let done = false;
+    const fin = () => { if (!done) { done = true; clearTimeout(t); res(); } };
+    const t = setTimeout(fin, 1500 + text.length * 110 / rate);
+    u.onend = fin; u.onerror = fin;
+    setTimeout(() => speechSynthesis.speak(u), 50);
+  });
+}
+const HKEY = 'historias.v1', MKEY = 'tienda-ingles.v1';
+let H = {}; try { H = JSON.parse(localStorage.getItem(HKEY)) || {}; } catch (e) {}
+function saveH() { try { localStorage.setItem(HKEY, JSON.stringify(H)); } catch (e) {} }
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+/* Los minutos cuentan para la meta diaria de la app de práctica */
+let busy = false;
+setInterval(() => {
+  if (!busy || document.visibilityState !== 'visible') return;
+  try { const S = JSON.parse(localStorage.getItem(MKEY)) || { items: {}, days: {}, streak: 0, lastGoal: '' }; S.days = S.days || {}; const d = S.days[today()] || (S.days[today()] = { ms: 0, newCount: 0 }); d.ms += 10000; localStorage.setItem(MKEY, JSON.stringify(S)); } catch (e) {}
+}, 10000);
+
+/* ================= PASOS ================= */
+const next = (label = 'Siguiente ▸') => `<button class="b1" id="next">${label}</button>`;
+const waitNext = () => new Promise(r => on('#next', r));
+function marked(sentence, w) {
+  const ws = w ? norm(w).split(' ') : [];
+  return sentence.split(' ').map(tok => ws.includes(norm(tok)) ? `<mark>${esc(tok)}</mark>` : esc(tok)).join(' ');
+}
+async function sceneStep(st, L, label, hl) {
+  card(`<div class="step">${esc(st.title)} · ${label}</div>${SCENES[L.scene]()}
+    <div class="big">${marked(L.en, hl)}</div><div class="es hidden" id="es">${esc(L.es)}</div>
+    <div class="row"><button class="b2" id="p1">🔊 Otra vez</button><button class="b2" id="p2">🐢 Lento</button><button class="b2" id="tr">¿Qué significa?</button></div>${next()}`);
+  on('#p1', () => speak(L.en)); on('#p2', () => speak(L.en, { rate: .6 })); on('#tr', () => $('#es').classList.remove('hidden'));
+  speak(L.en); await waitNext();
+}
+async function sayStep(text, es, label, top = '') {
+  for (const rate of [.9, .6]) {
+    card(`<div class="step">${label}</div>${top}<div class="big">🗣️ ${esc(text)}</div>${es ? `<div class="es">${esc(es)}</div>` : ''}
+      <div class="small">Escucha y dilo en voz alta${rate < .9 ? ' (lento)' : ''}.</div>
+      <button class="b2" id="p1">🔊 Escuchar</button><button class="b1" id="next" disabled>Escucha primero…</button>`);
+    on('#p1', () => speak(text, { rate }));
+    await speak(text, { rate }); await wait(300);
+    const b = $('#next'); if (!b) return; b.disabled = false; b.textContent = '✓ Ya lo dije';
+    await waitNext();
+  }
+}
+async function teachStep(st, L, t, label) {
+  if (t.g) {
+    card(`<div class="step">${esc(st.title)} · ${label} · Gramática</div><h2>📘 ${esc(t.g)}</h2><div class="tip">${t.html}</div>
+      ${(t.say || []).map((s, i) => `<button class="b2" data-s="${i}">🔊 ${esc(s)}</button>`).join('')}${next()}`);
+  } else {
+    const pic = t.pic === 'scene' ? SCENES[L.scene]() : `<div class="pic">${t.pic}</div>`;
+    card(`<div class="step">${esc(st.title)} · ${label} · Palabra nueva</div>${pic}
+      <div class="word">${esc(t.w)}<small>${esc(t.es)}</small></div>${t.note ? `<div class="tip">${t.note}</div>` : ''}
+      <div class="row"><button class="b2" id="p1">🔊 Otra vez</button><button class="b2" id="p2">🐢 Lento</button>
+      ${(t.say || []).map((s, i) => `<button class="b2" data-s="${i}">🔊 ${esc(s)}</button>`).join('')}</div>${next()}`);
+    on('#p1', () => speak(t.w)); on('#p2', () => speak(t.w, { rate: .55 }));
+    speak(t.w);
+  }
+  document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => speak(t.say[+b.dataset.s]));
+  await waitNext();
+  if (t.w) await sayStep(t.w, t.es, `${esc(st.title)} · ${label} · Repite`);
+}
+function wordsOf(s) { return s.split(/\s+/).map(x => x.replace(/^[¿¡"]+|[.,!?"]+$/g, '')).filter(Boolean); }
+async function orderStep(st, L, label) {
+  const words = wordsOf(L.en);
+  while (true) {
+    const pool = shuffle(words.map((w, i) => ({ w, id: i }))), placed = [];
+    const res = await new Promise(resolve => {
+      const render = () => {
+        card(`<div class="step">${esc(st.title)} · ${label} · Ordena la oración</div>${SCENES[L.scene]()}
+          <div class="es">«${esc(L.es)}»</div>
+          <div class="slots">${placed.length ? placed.map((p, i) => `<button class="chip on" data-p="${i}">${esc(p.w)}</button>`).join('') : '<span class="small">Toca las palabras en orden…</span>'}</div>
+          <div class="chips">${pool.map((p, i) => placed.includes(p) ? `<span class="chip ghost">${esc(p.w)}</span>` : `<button class="chip" data-i="${i}">${esc(p.w)}</button>`).join('')}</div>
+          <div class="row"><button class="b2" id="clr">↺ Borrar</button><button class="b2" id="hint">💡 Escuchar</button></div>
+          <button class="b1" id="chk" ${placed.length === words.length ? '' : 'disabled'}>Comprobar</button>`);
+        document.querySelectorAll('.chip[data-i]').forEach(b => b.onclick = () => { placed.push(pool[+b.dataset.i]); render(); });
+        document.querySelectorAll('.chip[data-p]').forEach(b => b.onclick = () => { placed.splice(+b.dataset.p, 1); render(); });
+        on('#clr', () => { placed.length = 0; render(); }); on('#hint', () => speak(L.en, { rate: .7 }));
+        on('#chk', () => resolve(placed.map(p => p.w).join(' ')));
+      };
+      render();
+    });
+    if (norm(res) === norm(L.en)) { speak(L.en); card(`<div class="ok">✔ ¡Bien ordenada!</div><div class="big">${esc(L.en)}</div>${next()}`); await waitNext(); return; }
+    card(`<div class="bad">✘ El orden no es correcto</div><div class="small">Tú pusiste:</div><div class="big">${esc(res)}</div>
+      <div class="small">Lo correcto:</div><div class="big">${esc(L.en)}</div>${next('Intentar otra vez ▸')}`);
+    speak(L.en); await waitNext();
+  }
+}
+async function spellStep(st, word, label) {
+  const letters = word.split('');
+  const extra = shuffle('abcdeghilmnorstuw'.split('').filter(c => !letters.includes(c))).slice(0, 2);
+  while (true) {
+    const pool = shuffle([...letters, ...extra].map((c, i) => ({ c, id: i }))), placed = [];
+    const res = await new Promise(resolve => {
+      const render = () => {
+        card(`<div class="step">${esc(st.title)} · ${label} · Deletrea</div>
+          <div class="small">Escucha y escribe la palabra tocando las letras:</div>
+          <div class="row"><button class="b2" id="p1">🔊 ${'Escuchar'}</button><button class="b2" id="p2">🐢 Lento</button></div>
+          <div class="slots">${placed.map((p, i) => `<button class="chip on letter" data-p="${i}">${esc(p.c)}</button>`).join('') || '<span class="small">…</span>'}</div>
+          <div class="chips">${pool.map((p, i) => placed.includes(p) ? `<span class="chip ghost letter">${esc(p.c)}</span>` : `<button class="chip letter" data-i="${i}">${esc(p.c)}</button>`).join('')}</div>
+          <div class="small">Ojo: sobran 2 letras.</div>
+          <div class="row"><button class="b2" id="clr">↺ Borrar</button></div>
+          <button class="b1" id="chk" ${placed.length ? '' : 'disabled'}>Comprobar</button>`);
+        document.querySelectorAll('.chip[data-i]').forEach(b => b.onclick = () => { placed.push(pool[+b.dataset.i]); render(); });
+        document.querySelectorAll('.chip[data-p]').forEach(b => b.onclick = () => { placed.splice(+b.dataset.p, 1); render(); });
+        on('#clr', () => { placed.length = 0; render(); }); on('#p1', () => speak(word)); on('#p2', () => speak(word, { rate: .5 }));
+        on('#chk', () => resolve(placed.map(p => p.c).join('')));
+      };
+      render(); speak(word);
+    });
+    if (res === word) { card(`<div class="ok">✔ ¡Bien escrita!</div><div class="word">${esc(word)}</div>${next()}`); speak(word); await waitNext(); return; }
+    card(`<div class="bad">✘ No está bien escrita</div><div class="small">Tú pusiste:</div><div class="word">${esc(res)}</div><div class="small">Lo correcto:</div><div class="word">${esc(word)}</div>
+      <div class="tip">${esc(word.split('').join(' - '))}</div>${next('Intentar otra vez ▸')}`);
+    speak(word); await waitNext();
+  }
+}
+async function typeStep(st, L, label) {
+  let tries = 0;
+  while (true) {
+    card(`<div class="step">${esc(st.title)} · ${label} · Escribe la oración</div>${SCENES[L.scene]()}
+      <div class="es">«${esc(L.es)}»</div>
+      <div class="row"><button class="b2" id="p1">🔊 Escuchar</button><button class="b2" id="p2">🐢 Lento</button></div>
+      <input class="inp" id="inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Escribe en inglés…">
+      <div class="small">No importan las mayúsculas ni los puntos.</div>
+      <button class="b1" id="chk">Comprobar</button>${tries >= 2 ? '<button class="b2 wide" id="show">Ver la respuesta</button>' : ''}`);
+    on('#p1', () => speak(L.en)); on('#p2', () => speak(L.en, { rate: .6 }));
+    const res = await new Promise(resolve => { on('#chk', () => resolve($('#inp').value)); $('#inp').onkeydown = e => { if (e.key === 'Enter') resolve($('#inp').value); }; on('#show', () => resolve(null)); });
+    if (res !== null && norm(res) === norm(L.en)) { speak(L.en); card(`<div class="ok">✔ ¡Perfecto!</div><div class="big">${esc(L.en)}</div>${next()}`); await waitNext(); return; }
+    tries++;
+    const good = new Set(norm(res || '').split(' '));
+    const marks = L.en.split(' ').map(tok => good.has(norm(tok)) ? esc(tok) : `<span class="miss">${esc(tok)}</span>`).join(' ');
+    card(`<div class="bad">${res === null ? 'Esta es la respuesta' : '✘ Todavía no'}</div>${res !== null ? `<div class="small">Tú escribiste:</div><div class="big">${esc(res)}</div>` : ''}
+      <div class="small">Lo correcto (en rojo lo que faltó o está mal):</div><div class="big">${marks}</div>${next('Escribirla otra vez ▸')}`);
+    speak(L.en); await waitNext();
+  }
+}
+async function reviewPrev(st, k) {
+  if (!k) return;
+  for (let i = 0; i < k; i++) {
+    const L = st.lines[i];
+    card(`<div class="step">${esc(st.title)} · Repaso de la historia · ${i + 1} de ${k}</div>${SCENES[L.scene]()}
+      <div class="big">${esc(L.en)}</div><div class="es">${esc(L.es)}</div>
+      <div class="small">Escucha y repítela en voz alta.</div>
+      <button class="b2" id="p1">🔊 Otra vez</button><button class="b1" id="next" disabled>Escucha primero…</button>`);
+    on('#p1', () => speak(L.en));
+    await speak(L.en); await wait(300);
+    const b = $('#next'); b.disabled = false; b.textContent = '✓ Ya la dije';
+    await waitNext();
+  }
+}
+async function learnLine(st, k) {
+  const L = st.lines[k], label = `Frase ${k + 1} de ${st.lines.length}`;
+  await reviewPrev(st, k);
+  await sceneStep(st, L, label + ' · Mira y escucha');
+  for (const t of L.teach) {
+    await teachStep(st, L, t, label);
+    await sceneStep(st, L, label + ' · Otra vez la escena', t.w || '');
+  }
+  await sayStep(L.en, L.es, `${esc(st.title)} · ${label} · Repite la frase completa`, SCENES[L.scene]());
+  await orderStep(st, L, label);
+  for (const w of L.sp) await spellStep(st, w, label);
+  await typeStep(st, L, label);
+  H[st.id] = Math.max(H[st.id] || 0, k + 1); saveH();
+}
+async function fullText(st) {
+  const lines = st.lines;
+  const render = cur => card(`<div class="step">${esc(st.title)} · 📖 Texto completo</div>
+    ${lines.map((L, i) => `<div class="line ${i === cur ? 'now' : ''}">${SCENES[L.scene]()}<div>${esc(L.en)}<small>${esc(L.es)}</small></div></div>`).join('')}
+    <button class="b2 wide" id="all">🔊 Escuchar todo el texto</button>${next('Ordenar la historia ▸')}`);
+  render(-1);
+  const playAll = async () => { for (let i = 0; i < lines.length; i++) { render(i); bind(); await speak(lines[i].en); await wait(250); } render(-1); bind(); };
+  const bind = () => on('#all', playAll);
+  bind();
+  await new Promise(r => { const loop = () => on('#next', r); loop(); const obs = new MutationObserver(loop); obs.observe($('#card'), { childList: true }); });
+  /* ordenar las escenas en el orden de la historia */
+  while (true) {
+    const pool = shuffle(lines.map((L, i) => i)), placed = [];
+    const res = await new Promise(resolve => {
+      const render2 = () => {
+        card(`<div class="step">${esc(st.title)} · Ordena la historia</div><div class="small">Toca las frases en el orden en que pasan.</div>
+          <div class="slots" style="flex-direction:column;align-items:stretch">${placed.map(i => `<div class="line"><div>${esc(lines[i].en)}</div></div>`).join('') || '<span class="small">…</span>'}</div>
+          ${pool.filter(i => !placed.includes(i)).map(i => `<button class="b2" data-i="${i}" style="text-align:left">${esc(lines[i].en)}</button>`).join('')}
+          <div class="row"><button class="b2" id="clr">↺ Borrar</button></div>
+          <button class="b1" id="chk" ${placed.length === lines.length ? '' : 'disabled'}>Comprobar</button>`);
+        document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { placed.push(+b.dataset.i); render2(); });
+        on('#clr', () => { placed.length = 0; render2(); });
+        on('#chk', () => resolve(placed.slice()));
+      };
+      render2();
+    });
+    if (res.every((v, i) => v === i)) break;
+    card(`<div class="bad">✘ Ese no es el orden</div><div class="small">Mira otra vez la historia:</div>${lines.map(L => `<div class="line">${SCENES[L.scene]()}<div>${esc(L.en)}</div></div>`).join('')}${next('Intentar otra vez ▸')}`);
+    await waitNext();
+  }
+  H[st.id + '_done'] = (H[st.id + '_done'] || 0) + 1; saveH();
+  card(`<div class="ok">🎉 ¡Texto aprendido!</div><div class="big">${esc(st.title)}</div><div class="es">${esc(st.es)}</div>
+    <div class="tip">Ahora léelo todo en voz alta sin mirar la traducción. Mañana repásalo una vez más.</div>${next('Volver ▸')}`);
+  await waitNext();
+}
+async function playStory(st) {
+  busy = true;
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+  const k = H[st.id] || 0;
+  if (k < st.lines.length) {
+    await learnLine(st, k);
+    if ((H[st.id] || 0) < st.lines.length) {
+      card(`<div class="ok">✔ ¡Frase aprendida!</div>${SCENES[st.lines[k].scene]()}<div class="big">${esc(st.lines[k].en)}</div>
+        <div class="tip">La próxima vez repasarás todo lo anterior y aprenderás la siguiente parte de la historia.</div>
+        <button class="b1" id="more">▶ Seguir con la próxima frase</button><button class="b2 wide" id="home">Volver</button>`);
+      const go = await new Promise(r => { on('#more', () => r(true)); on('#home', () => r(false)); });
+      busy = false;
+      return go ? playStory(st) : home();
+    }
+  }
+  await fullText(st);
+  busy = false; home();
+}
+function home() {
+  busy = false;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  card(`<a class="b2" href="index.html" style="align-self:flex-start">← Práctica</a>
+    <h1>📚 Historias</h1>
+    <div class="es">Aprende frase por frase: escucha, mira, repite, ordena, deletrea y escribe. Cada vez repasas todo lo anterior y agregas algo nuevo.</div>
+    ${STORIES.map((st, i) => {
+      const k = H[st.id] || 0, n = st.lines.length, done = H[st.id + '_done'];
+      return `<div class="story"><span class="ico">${st.icon}</span><div><b>${esc(st.title)}</b><small>${esc(st.es)} · ${done ? '✔ aprendido' : `${k} de ${n} frases`}</small>
+        <div class="bar"><i style="width:${Math.round(k / n * 100)}%"></i></div></div>
+        <button class="b1" data-i="${i}" style="padding:10px 14px;font-size:16px">${done ? 'Repasar' : k ? 'Seguir' : 'Empezar'}</button></div>`;
+    }).join('')}
+    <p class="small">Consejo: termina una historia antes de empezar otra.</p>`);
+  document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => playStory(STORIES[+b.dataset.i]));
+}
+home();
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
