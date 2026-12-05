@@ -1,0 +1,570 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tienda 3D · Guía al cliente</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:0}
+#app canvas{display:block}
+.hidden{display:none!important}
+#top{position:fixed;top:8px;left:8px;right:8px;z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#top > *{pointer-events:auto}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{font:700 13px system-ui;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(15,15,20,.6);color:#fff;text-decoration:none;cursor:pointer}
+#views{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
+#views button{flex:0 0 auto;font:600 12px system-ui;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(15,15,20,.55);color:#fff;cursor:pointer}
+.card{background:rgba(10,14,28,.84);border-radius:14px;padding:10px 12px;max-width:520px}
+.where{font-size:19px;font-weight:800}
+.es{color:#fcd34d;font-size:14px;line-height:1.35}
+.tip{font-size:13px;line-height:1.45;margin-top:6px}
+.tip b{font-size:15px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.chips button,.mini{font:600 12px system-ui;padding:4px 9px;border-radius:999px;border:1px solid #334155;background:#1e293b;color:#fff;cursor:pointer}
+#mission{border:2px solid #fcd34d}
+#mission .t{font-size:11px;color:#fcd34d;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+#mission .q{font-size:18px;font-weight:800;margin:3px 0}
+.b1{background:#fcd34d;color:#1a1400;border:none;border-radius:10px;padding:8px 12px;font:800 14px system-ui;cursor:pointer}
+.ok{color:#4ade80;font-weight:800;font-size:16px}
+.bad{color:#f87171;font-weight:800;font-size:16px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.85);z-index:3;pointer-events:none}
+#stick{display:none;position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.55);z-index:6;pointer-events:none}
+#knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.8)}
+#hint{position:fixed;bottom:10px;right:12px;font-size:12px;opacity:.85;z-index:5;text-shadow:0 1px 3px #000;text-align:right;line-height:1.4}
+#start{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.55)}
+#start .box{background:#f6f1ea;color:#1e1e1c;border-radius:16px;padding:22px 24px;max-width:420px;margin:16px}
+#start h1{margin:0 0 6px;font-size:24px}
+#start p{font-size:14px;line-height:1.5;margin:6px 0}
+#start kbd{background:#1e1e1c;color:#fff;border-radius:4px;padding:1px 6px;font-size:12px}
+#toast{position:fixed;left:50%;top:45%;transform:translateX(-50%);z-index:15;background:#15803d;color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;text-align:center;max-width:90%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="cross"></div>
+<div id="top">
+  <div class="bar">
+    <a class="pill" href="index.html">← Práctica</a>
+    <button class="pill" id="missionbtn">🎯 Misión</button>
+    <span class="pill" id="mins">0/25 min</span>
+    <span class="pill" id="score">✔ 0 · ✘ 0</span>
+  </div>
+  <div id="views"></div>
+  <div id="mission" class="card hidden"></div>
+  <div id="cap" class="card hidden"></div>
+</div>
+<div id="stick"><div id="knob"></div></div>
+<div id="hint">PC: W A S D o flechas para caminar · arrastra el ratón para mirar<br>Teléfono: dedo izquierdo para caminar · dedo derecho para mirar</div>
+<div id="toast" class="hidden"></div>
+<div id="start"><div class="box">
+  <h1>🏬 Tienda 3D</h1>
+  <p>Camina por la tienda como si estuvieras dentro.</p>
+  <p><b>PC:</b> <kbd>W A S D</kbd> o flechas para caminar, <kbd>Shift</kbd> para ir rápido. Arrastra con el ratón para mirar.</p>
+  <p><b>Teléfono:</b> pon el dedo en la mitad izquierda para caminar y arrastra en la mitad derecha para mirar.</p>
+  <p><b>🎯 Misión:</b> un cliente te pregunta dónde está algo y tú lo llevas caminando. Él te sigue.</p>
+  <p>La escalera del fondo, a la derecha, sube a los juguetes y a la ropa de niños.</p>
+  <button class="b1" id="go">Entrar a la tienda</button>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+if (!window.THREE) {
+  document.getElementById('start').innerHTML = '<div class="box"><h1>Sin conexión</h1><p>La tienda 3D necesita internet la primera vez para cargar el motor 3D. Conéctate y recarga la página.</p></div>';
+  throw new Error('THREE no cargó');
+}
+
+/* ================= GUARDADO (compartido con la app de práctica) ================= */
+const CFG = { goalMin: 25 };
+const KEY = 'tienda-ingles.v1';
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function addDays(ds, n) { const d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return s; } catch (e) {} return { items: {}, days: {}, streak: 0, lastGoal: '' }; }
+let S = load();
+S.days = S.days || {};
+S.tour = S.tour || { served: 0, errors: 0 };
+function save() {
+  try {
+    const fresh = load();
+    fresh.days = S.days; fresh.streak = S.streak; fresh.lastGoal = S.lastGoal; fresh.tour = S.tour;
+    localStorage.setItem(KEY, JSON.stringify(fresh));
+  } catch (e) {}
+}
+function dayRec() { const t = today(); return S.days[t] || (S.days[t] = { ms: 0, newCount: 0 }); }
+
+/* ================= UTILIDADES Y VOZ ================= */
+const $ = s => document.querySelector(s);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function on(sel, fn) { const e = $(sel); if (e) e.onclick = fn; }
+let VOICES = [];
+function loadVoices() { VOICES = speechSynthesis.getVoices(); }
+if (window.speechSynthesis) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
+function pickVoice() {
+  const vs = VOICES.filter(v => v.lang.toLowerCase().startsWith('en'));
+  for (const p of ['Jenny', 'Aria', 'Samantha', 'Google US English', 'Natural', 'United States']) { const v = vs.find(v => v.name.includes(p)); if (v) return v; }
+  return vs.find(v => v.lang.toLowerCase() === 'en-us') || vs[0] || null;
+}
+function speak(text, opt = {}) {
+  return new Promise(res => {
+    if (!window.speechSynthesis) return res();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(); if (v) u.voice = v;
+    u.lang = 'en-US'; u.rate = opt.rate || .92; u.pitch = opt.pitch || 1;
+    let done = false;
+    const fin = () => { if (!done) { done = true; clearTimeout(t); res(); } };
+    const t = setTimeout(fin, 1500 + text.length * 110 / u.rate);
+    u.onend = fin; u.onerror = fin;
+    setTimeout(() => speechSynthesis.speak(u), 50);
+  });
+}
+const sayCustomer = t => speak(t, { pitch: 1.25 });
+
+/* ================= CONTENIDO ================= */
+/* Zonas de la tienda (metros). f: 0 = planta baja, 1 = arriba, 2 = cualquiera */
+const ZONES = [
+  { id: 'escalera', x0: 13, x1: 15, z0: 1, z1: 6.6, f: 2 },
+  { id: 'entrada', x0: 7, x1: 14, z0: 13, z1: 16, f: 0 },
+  { id: 'caja', x0: 14, x1: 20, z0: 11, z1: 16, f: 0 },
+  { id: 'mujer', x0: 0, x1: 7, z0: 6, z1: 16, f: 0 },
+  { id: 'hombre', x0: 15, x1: 20, z0: 5, z1: 11, f: 0 },
+  { id: 'zapatos', x0: 0, x1: 7.5, z0: 0, z1: 6, f: 0 },
+  { id: 'probador', x0: 7.5, x1: 12.5, z0: 0, z1: 4, f: 0 },
+  { id: 'centro', x0: 7, x1: 15, z0: 0, z1: 13, f: 0 },
+  { id: 'juguetes', x0: 0, x1: 13, z0: 0, z1: 8, f: 1 },
+  { id: 'ninos', x0: 15, x1: 20, z0: 0, z1: 8, f: 1 },
+  { id: 'arriba', x0: 0, x1: 20, z0: 0, z1: 8, f: 1 }
+];
+const PLACES = {
+  entrada: { en: 'Entrance', es: 'Entrada', say: `This is the entrance.`, words: [['welcome', 'bienvenido'], ['door', 'puerta']] },
+  centro: { en: 'Middle of the store', es: 'Centro de la tienda', say: `This is the middle of the store.`, words: [['aisle', 'pasillo'], ['straight ahead', 'derecho, al frente']] },
+  caja: { en: 'Cashier', es: 'Caja', say: `This is the cashier. You pay here.`, words: [['cash register', 'caja registradora'], ['receipt', 'recibo'], ['card', 'tarjeta'], ['bag', 'bolsa']] },
+  mujer: { en: "Women's clothes", es: 'Ropa de mujer', say: `This is the women's section.`, words: [['dress', 'vestido'], ['blouse', 'blusa'], ['skirt', 'falda']] },
+  hombre: { en: "Men's clothes", es: 'Ropa de hombre', say: `This is the men's section.`, words: [['shirt', 'camisa'], ['pants', 'pantalones'], ['jeans', 'jeans']] },
+  zapatos: { en: 'Shoes', es: 'Zapatos', say: `This is the shoe section.`, words: [['shoes', 'zapatos'], ['sneakers', 'tenis'], ['sandals', 'sandalias'], ['size', 'talla']] },
+  probador: { en: 'Fitting rooms', es: 'Probadores', say: `These are the fitting rooms.`, words: [['fitting room', 'probador'], ['mirror', 'espejo'], ['curtain', 'cortina']] },
+  escalera: { en: 'Stairs', es: 'Escalera', say: `These are the stairs.`, words: [['stairs', 'escalera'], ['upstairs', 'arriba'], ['downstairs', 'abajo']] },
+  juguetes: { en: 'Toys', es: 'Juguetes', say: `This is the toy section. It's upstairs.`, words: [['toys', 'juguetes'], ['ball', 'pelota'], ['teddy bear', 'osito de peluche'], ['batteries', 'baterías']] },
+  ninos: { en: "Kids' clothes", es: 'Ropa de niños', say: `This is the kids' section. It's upstairs.`, words: [["kids' clothes", 'ropa de niños'], ['baby clothes', 'ropa de bebé']] },
+  arriba: { en: 'Upstairs', es: 'Piso de arriba', say: `You are upstairs.`, words: [['upstairs', 'arriba']] }
+};
+const DIRS = {
+  caja: [`It's right by the door, on your right.`, `Está junto a la puerta, a su derecha.`],
+  mujer: [`They're on the left side of the store.`, `Están en el lado izquierdo de la tienda.`],
+  hombre: [`They're on the right, behind the cashier.`, `Están a la derecha, detrás de la caja.`],
+  zapatos: [`They're at the back, on the left.`, `Están al fondo, a la izquierda.`],
+  probador: [`They're at the back, in the middle.`, `Están al fondo, en el centro.`],
+  juguetes: [`They're upstairs, on the left.`, `Están arriba, a la izquierda.`],
+  ninos: [`They're upstairs, on the right.`, `Están arriba, a la derecha.`]
+};
+const SECT = {
+  mujer: { here: [`Hmm… this is the women's section.`, `Mmm… esta es la sección de mujer.`], ask: [`women's clothes`, `ropa de mujer`] },
+  hombre: { here: [`Hmm… this is the men's section.`, `Mmm… esta es la sección de hombre.`], ask: [`men's clothes`, `ropa de hombre`] },
+  zapatos: { here: [`Hmm… these are shoes.`, `Mmm… esto son zapatos.`], ask: [`shoes`, `zapatos`] },
+  probador: { here: [`Hmm… these are the fitting rooms.`, `Mmm… estos son los probadores.`], ask: [`the fitting rooms`, `los probadores`] },
+  caja: { here: [`Hmm… this is the cashier.`, `Mmm… esta es la caja.`], ask: [`the cashier`, `la caja`] },
+  juguetes: { here: [`Hmm… these are toys.`, `Mmm… esto son juguetes.`], ask: [`toys`, `juguetes`] },
+  ninos: { here: [`Hmm… these are kids' clothes.`, `Mmm… esto es ropa de niños.`], ask: [`kids' clothes`, `ropa de niños`] }
+};
+const QUEST = {
+  mujer: [[`Where are the women's clothes?`, `¿Dónde está la ropa de mujer?`], [`I'm looking for a dress.`, `Busco un vestido.`], [`Where can I find blouses?`, `¿Dónde encuentro blusas?`]],
+  hombre: [[`Where are the men's shirts?`, `¿Dónde están las camisas de hombre?`], [`I need some pants.`, `Necesito unos pantalones.`], [`Where's the men's section?`, `¿Dónde está la sección de hombre?`]],
+  zapatos: [[`Where are the shoes?`, `¿Dónde están los zapatos?`], [`I'm looking for sneakers.`, `Busco tenis.`], [`Where de shoes deh?`, `¿Dónde están los zapatos? (creolés)`]],
+  probador: [[`Where can I try this on?`, `¿Dónde me puedo probar esto?`], [`Where are the fitting rooms?`, `¿Dónde están los probadores?`]],
+  caja: [[`Where do I pay?`, `¿Dónde pago?`], [`Where's the cashier?`, `¿Dónde está la caja?`], [`I'm ready to pay.`, `Ya estoy listo para pagar.`]],
+  juguetes: [[`Where are the toys?`, `¿Dónde están los juguetes?`], [`I need a gift for my son.`, `Necesito un regalo para mi hijo.`], [`Toys deh where?`, `¿Dónde están los juguetes? (creolés)`]],
+  ninos: [[`Where are the kids' clothes?`, `¿Dónde está la ropa de niños?`], [`I'm looking for baby clothes.`, `Busco ropa de bebé.`]]
+};
+/* Botones para saltar a cada lugar: [x, z, piso, hacia dónde mira] */
+const VIEWS = {
+  'Entrance': [10, 14.8, 0, 0], "Women's": [3.5, 15.2, 0, 0], "Men's": [17.6, 10.8, 0, 0], 'Cashier': [14.4, 14.6, 0, -.8],
+  'Shoes': [5.5, 4.5, 0, .9], 'Fitting rooms': [10, 3.7, 0, 0], 'Stairs': [14, 6.4, 0, 0],
+  'Toys': [10.5, 6.2, 1, .9], "Kids'": [17.6, 7.3, 1, 0]
+};
+
+/* ================= ESCENA 3D ================= */
+const app = $('#app');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+app.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfe7ee);
+const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, .05, 120);
+camera.rotation.order = 'YXZ';
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a68, .72));
+const sun = new THREE.DirectionalLight(0xffffff, .3); sun.position.set(6, 14, 10); scene.add(sun);
+
+const MATS = {};
+const mat = c => MATS[c] || (MATS[c] = new THREE.MeshLambertMaterial({ color: c }));
+const glass = new THREE.MeshLambertMaterial({ color: 0xbfe3f5, transparent: true, opacity: .35 });
+function boxB(x0, x1, y0, y1, z0, z1, m) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)), typeof m === 'number' ? mat(m) : m);
+  mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  scene.add(mesh);
+  return mesh;
+}
+function cyl(r, h, x, y, z, c, rotZ) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 10), mat(c));
+  m.position.set(x, y, z); if (rotZ) m.rotation.z = rotZ; scene.add(m); return m;
+}
+function ball(r, x, y, z, c) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), mat(c)); m.position.set(x, y, z); scene.add(m); return m; }
+function tileTexture(c1, c2, n) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const g = cv.getContext('2d'); g.fillStyle = c1; g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = c2; g.lineWidth = 3; g.strokeRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n[0], n[1]); return t;
+}
+function sign(text, bg, x, y, z, ry = 0, w = 2.6, h = .62) {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
+  const g = cv.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, 512, 128);
+  g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 6; g.strokeRect(6, 6, 500, 116);
+  let fs = 70; g.font = `bold ${fs}px Segoe UI, Arial, sans-serif`;
+  while (g.measureText(text).width > 470 && fs > 24) { fs -= 4; g.font = `bold ${fs}px Segoe UI, Arial, sans-serif`; }
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 68);
+  const t = new THREE.CanvasTexture(cv);
+  const m1 = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t }));
+  const m2 = m1.clone(); m2.rotation.y = Math.PI;
+  const grp = new THREE.Group(); grp.add(m1, m2); grp.position.set(x, y, z); grp.rotation.y = ry; scene.add(grp);
+  return grp;
+}
+
+/* Piso, paredes, techo */
+const FLOOR_Y = 3.2;
+boxB(0, 20, -.1, 0, 0, 16, new THREE.MeshLambertMaterial({ map: tileTexture('#c9b9a2', '#b3a28a', [20, 16]) }));
+boxB(-.2, 0, 0, 6.4, 0, 16, 0xf1e9dd); boxB(20, 20.2, 0, 6.4, 0, 16, 0xf1e9dd); boxB(0, 20, 0, 6.4, -.2, 0, 0xece3d5);
+boxB(0, 9, 0, 6.4, 16, 16.2, 0xf1e9dd); boxB(11, 20, 0, 6.4, 16, 16.2, 0xf1e9dd); boxB(9, 11, 2.6, 6.4, 16, 16.2, 0xf1e9dd);
+boxB(9, 11, 0, 2.6, 16.05, 16.1, glass);
+boxB(0, 20, 6.4, 6.5, 0, 16, 0xfaf7f2);
+boxB(8.6, 11.4, .005, .02, 14.6, 15.8, 0x7c2d3a);
+sign('WELCOME', '#0a7d3e', 10, 3.2, 15.9, Math.PI, 2.4, .55);
+for (const [x, z] of [[5, 4], [15, 4], [5, 12], [15, 12], [10, 8]]) boxB(x - .6, x + .6, 6.36, 6.4, z - .6, z + .6, 0xffffff);
+
+/* Piso de arriba (entresuelo), barandas y escalera */
+const slab = 0xe8ddcd;
+boxB(0, 13, FLOOR_Y - .2, FLOOR_Y, 0, 8, new THREE.MeshLambertMaterial({ map: tileTexture('#e6d8c3', '#cdbda6', [13, 8]) }));
+boxB(15, 20, FLOOR_Y - .2, FLOOR_Y, 0, 8, new THREE.MeshLambertMaterial({ map: tileTexture('#e6d8c3', '#cdbda6', [5, 8]) }));
+boxB(13, 15, FLOOR_Y - .2, FLOOR_Y, 0, 1, slab);
+boxB(13, 15, FLOOR_Y - .2, FLOOR_Y, 6, 8, slab);
+boxB(0, 20, FLOOR_Y, FLOOR_Y + 1, 7.96, 8.0, glass); boxB(0, 20, FLOOR_Y + .96, FLOOR_Y + 1.04, 7.93, 8.03, 0x555555);
+boxB(12.96, 13.0, 0, FLOOR_Y + 1, 1, 6, glass); boxB(15.0, 15.04, 0, FLOOR_Y + 1, 1, 6, glass);
+boxB(13, 15, FLOOR_Y, FLOOR_Y + 1, 5.98, 6.02, glass);
+for (let i = 0; i < 16; i++) {
+  const zb = 6 - i * 5 / 16, za = 6 - (i + 1) * 5 / 16;
+  boxB(13, 15, 0, (i + 1) * FLOOR_Y / 16, za, zb, i % 2 ? 0xb8a690 : 0xcdbba4);
+}
+
+/* Muebles */
+function rack(x0, x1, z, type, colors, base = 0, along = 'x') {
+  const len = Math.abs(x1 - x0), n = Math.max(2, Math.floor(len / .45));
+  const h = type === 'kid' ? 1.3 : 1.65;
+  if (along === 'x') {
+    cyl(.025, len, (x0 + x1) / 2, base + h, z, 0x888888, Math.PI / 2);
+    cyl(.025, h, x0, base + h / 2, z, 0x888888); cyl(.025, h, x1, base + h / 2, z, 0x888888);
+  }
+  for (let i = 0; i < n; i++) {
+    const x = x0 + (i + .5) * len / n, c = colors[i % colors.length];
+    if (type === 'dress') { const m = new THREE.Mesh(new THREE.ConeGeometry(.24, .95, 4), mat(c)); m.position.set(x, base + h - .55, z); m.rotation.y = Math.PI / 4; m.scale.z = .35; scene.add(m); }
+    else if (type === 'pants') boxB(x - .17, x + .17, base + h - 1.0, base + h - .08, z - .03, z + .03, c);
+    else if (type === 'kid') boxB(x - .15, x + .15, base + h - .5, base + h - .08, z - .03, z + .03, c);
+    else boxB(x - .22, x + .22, base + h - .72, base + h - .08, z - .03, z + .03, c);
+  }
+}
+function shelfUnit(x0, x1, z0, z1, rows, kind, base = 0) {
+  const H = 2.0;
+  boxB(x0, x1, base, base + H, z0, z1, 0x7a5a40);
+  const front = (z1 - z0) > (x1 - x0) ? 'x' : 'z';
+  const cols = ['#222', '#a52a2a', '#f4f4f4', '#1d4ed8', '#d97706', '#db2777', '#065f46', '#ef4444', '#22c55e', '#a855f7'];
+  for (let r = 0; r < rows; r++) {
+    const y = base + .25 + r * (H - .3) / rows;
+    const len = front === 'z' ? x1 - x0 : z1 - z0;
+    const n = Math.floor(len / .42);
+    for (let i = 0; i < n; i++) {
+      const t = (i + .5) * len / n, c = parseInt(cols[(i + r * 3) % cols.length].slice(1), 16);
+      const px = front === 'z' ? x0 + t : (x0 + x1) / 2 + (x0 < 1 ? .2 : -.2);
+      const pz = front === 'z' ? (z0 + z1) / 2 + (z0 < 1 ? .2 : -.2) : z0 + t;
+      if (kind === 'shoes') boxB(px - .14, px + .14, y, y + .1, pz - .08, pz + .08, c);
+      else {
+        const k = (i + r) % 3;
+        if (k === 0) ball(.13, px, y + .13, pz, c);
+        else if (k === 1) boxB(px - .12, px + .12, y, y + .24, pz - .12, pz + .12, c);
+        else { ball(.11, px, y + .11, pz, 0xa0522d); ball(.08, px, y + .27, pz, 0xa0522d); }
+      }
+    }
+  }
+}
+function mannequin(x, z, c, base = 0) {
+  cyl(.03, .9, x, base + .45, z, 0x888888);
+  const body = new THREE.Mesh(new THREE.ConeGeometry(.3, 1.0, 12), mat(c)); body.position.set(x, base + 1.15, z); scene.add(body);
+  ball(.13, x, base + 1.82, z, 0xe8d5c4);
+}
+const DRESS = [0xec4899, 0xf472b6, 0xa855f7, 0xf59e0b, 0xef4444, 0x14b8a6];
+const MEN = [0x1d4ed8, 0x64748b, 0x0f766e, 0xf1f5f9, 0x1e293b];
+const KID = [0xfde047, 0x86efac, 0x93c5fd, 0xf9a8d4, 0xfdba74];
+
+/* Ropa de mujer (izquierda) */
+rack(1.2, 5.8, 9.6, 'dress', DRESS); rack(1.2, 5.8, 12.6, 'blouse', [0xfbcfe8, 0xc4b5fd, 0xfde68a, 0xfca5a5]);
+mannequin(6.3, 7.6, 0xdb2777); mannequin(6.3, 14.6, 0x7c3aed);
+sign('WOMEN', '#db2777', 3.5, 2.75, 11, 0);
+/* Ropa de hombre (derecha, detrás de la caja) */
+rack(15.8, 19.5, 6.8, 'shirt', MEN); rack(15.8, 19.5, 8.6, 'pants', [0x1e3a8a, 0x111827, 0x78716c, 0x1e40af]);
+sign('MEN', '#1d4ed8', 17.6, 2.65, 6.0, 0);
+/* Caja (adelante, a la derecha) */
+boxB(15, 18, 0, 1.0, 12, 13, 0x5b4636); boxB(14.9, 18.1, 1.0, 1.06, 11.95, 13.05, 0x3f3128);
+boxB(16.6, 17.4, 1.06, 1.5, 12.3, 12.7, 0x222222); boxB(16.65, 17.35, 1.15, 1.45, 12.29, 12.3, 0x38bdf8);
+boxB(15.3, 15.7, 1.06, 1.4, 12.3, 12.6, 0xf59e0b);
+sign('CASHIER', '#15803d', 16.5, 2.85, 12.5, 0);
+/* Zapatos (fondo, izquierda, debajo del piso de arriba) */
+shelfUnit(0, .5, .6, 5.6, 5, 'shoes'); shelfUnit(.6, 7, 0, .5, 5, 'shoes');
+boxB(2.5, 5, 0, .45, 3, 3.5, 0x8b5e3c);
+sign('SHOES', '#7c3aed', 3.6, 2.6, 5.9, 0);
+/* Probadores (fondo, centro) */
+for (const x of [8, 9.33, 10.67, 12]) boxB(x - .04, x + .04, 0, 2.3, 0, 2.5, 0xd6c7b5);
+for (let i = 0; i < 3; i++) { const x0 = 8.06 + i * 1.333; boxB(x0, x0 + 1.22, .25, 2.2, 2.47, 2.5, i % 2 ? 0x7c2d3a : 0x9b3a4a); }
+boxB(7.3, 7.9, .2, 2.0, .05, .1, 0xcfe8f5);
+sign('FITTING ROOMS', '#9b3a4a', 10, 2.7, 2.65, 0);
+/* Escalera */
+sign('STAIRS ↑ TOYS · KIDS', '#ea580c', 14, 2.55, 6.75, 0, 2.6, .55);
+/* Arriba: juguetes (izquierda) y ropa de niños (derecha) */
+shelfUnit(0, .5, .6, 7.4, 4, 'toys', FLOOR_Y); shelfUnit(.6, 12.5, 0, .5, 4, 'toys', FLOOR_Y);
+boxB(4, 9, FLOOR_Y, FLOOR_Y + .9, 3.6, 4.4, 0x9b7653);
+for (let i = 0; i < 10; i++) { const x = 4.3 + i * .5, c = [0xef4444, 0x22c55e, 0x3b82f6, 0xf59e0b, 0xa855f7][i % 5]; if (i % 3 === 0) ball(.16, x, FLOOR_Y + 1.06, 4, c); else if (i % 3 === 1) boxB(x - .15, x + .15, FLOOR_Y + .9, FLOOR_Y + 1.2, 3.85, 4.15, c); else { ball(.13, x, FLOOR_Y + 1.03, 4, 0xa0522d); ball(.09, x, FLOOR_Y + 1.22, 4, 0xa0522d); } }
+sign('TOYS', '#ea580c', 6.5, FLOOR_Y + 2.5, 7.5, 0);
+rack(15.8, 19.5, 3.0, 'kid', KID, FLOOR_Y); rack(15.8, 19.5, 5.4, 'kid', [0xfb7185, 0x38bdf8, 0xa3e635, 0xfacc15], FLOOR_Y);
+sign("KIDS' CLOTHES", '#0d9488', 17.6, FLOOR_Y + 2.5, 7.5, 0);
+
+/* El cliente que te sigue */
+const cust = new THREE.Group();
+const cBody = new THREE.Mesh(new THREE.CylinderGeometry(.2, .26, 1.1, 12), mat(0x2a9d8f)); cBody.position.y = .95;
+const cLegs = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .45, 10), mat(0x264653)); cLegs.position.y = .22;
+const cHead = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 10), mat(0x8d5a3b)); cHead.position.y = 1.68;
+cust.add(cBody, cLegs, cHead); cust.visible = false; scene.add(cust);
+
+/* ================= MOVIMIENTO Y CHOQUES ================= */
+const P = { x: 10, z: 14.8, y: 0, yaw: 0, pitch: 0 };
+const R = .3;
+/* paredes como segmentos: [x1, z1, x2, z2, nivel] nivel 0 = abajo, 1 = arriba, 2 = ambos */
+const SEGS = [
+  [0, 0, 20, 0, 2], [20, 0, 20, 16, 2], [20, 16, 0, 16, 2], [0, 16, 0, 0, 2],
+  [13, 1, 13, 6, 2], [15, 1, 15, 6, 2], [13, 1, 15, 1, 0], [13, 6, 15, 6, 1], [0, 8, 13, 8, 1], [15, 8, 20, 8, 1],
+  [8, 0, 8, 2.5, 0], [9.33, 0, 9.33, 2.5, 0], [10.67, 0, 10.67, 2.5, 0], [12, 0, 12, 2.5, 0],
+  [15, 12, 18, 12, 0], [18, 12, 18, 13, 0], [18, 13, 15, 13, 0], [15, 13, 15, 12, 0],
+  [1.2, 9.6, 5.8, 9.6, 0], [1.2, 12.6, 5.8, 12.6, 0], [15.8, 6.8, 19.5, 6.8, 0], [15.8, 8.6, 19.5, 8.6, 0],
+  [2.5, 3, 5, 3, 0], [5, 3, 5, 3.5, 0], [5, 3.5, 2.5, 3.5, 0], [2.5, 3.5, 2.5, 3, 0],
+  [.5, .6, .5, 5.6, 0], [.6, .5, 7, .5, 0], [.5, .6, .5, 7.4, 1], [.6, .5, 12.5, .5, 1],
+  [4, 3.6, 9, 3.6, 1], [9, 3.6, 9, 4.4, 1], [9, 4.4, 4, 4.4, 1], [4, 4.4, 4, 3.6, 1],
+  [15.8, 3.0, 19.5, 3.0, 1], [15.8, 5.4, 19.5, 5.4, 1]
+];
+function groundAt(x, z, y) {
+  if (x > 13 && x < 15 && z > 1 && z < 6) return FLOOR_Y * (6 - z) / 5;
+  if (y > 1.6 && z < 8) return FLOOR_Y;
+  return 0;
+}
+function level() { return P.y > 1.6 ? 1 : 0; }
+function collide() {
+  const lv = level();
+  for (let it = 0; it < 3; it++) for (const s of SEGS) {
+    if (s[4] !== 2 && s[4] !== lv) continue;
+    const dx = s[2] - s[0], dz = s[3] - s[1], L2 = dx * dx + dz * dz || 1e-6;
+    let t = ((P.x - s[0]) * dx + (P.z - s[1]) * dz) / L2; t = Math.max(0, Math.min(1, t));
+    const cx = s[0] + t * dx, cz = s[1] + t * dz, ex = P.x - cx, ez = P.z - cz, d = Math.hypot(ex, ez);
+    if (d < R) { if (d < 1e-5) { P.x += R; continue; } P.x = cx + ex / d * R; P.z = cz + ez / d * R; }
+  }
+  P.x = Math.max(.31, Math.min(19.69, P.x)); P.z = Math.max(.31, Math.min(15.69, P.z));
+}
+const keys = {};
+addEventListener('keydown', e => { keys[e.code] = true; });
+addEventListener('keyup', e => { keys[e.code] = false; });
+const joy = { id: null, x: 0, y: 0, cx: 0, cy: 0 };
+const look = { id: null, lx: 0, ly: 0 };
+const cv = renderer.domElement;
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' && e.clientX < innerWidth * .45 && joy.id === null) {
+    joy.id = e.pointerId; joy.cx = e.clientX; joy.cy = e.clientY; joy.x = joy.y = 0;
+    const st = $('#stick'); st.style.left = e.clientX + 'px'; st.style.top = e.clientY + 'px'; st.style.display = 'block';
+  } else if (look.id === null) { look.id = e.pointerId; look.lx = e.clientX; look.ly = e.clientY; }
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', e => {
+  if (e.pointerId === joy.id) {
+    let dx = e.clientX - joy.cx, dy = e.clientY - joy.cy; const d = Math.hypot(dx, dy), m = 50;
+    if (d > m) { dx = dx / d * m; dy = dy / d * m; }
+    joy.x = dx / m; joy.y = dy / m;
+    $('#knob').style.left = (40 + dx) + 'px'; $('#knob').style.top = (40 + dy) + 'px';
+  } else if (e.pointerId === look.id) {
+    P.yaw -= (e.clientX - look.lx) * .005; P.pitch -= (e.clientY - look.ly) * .004;
+    P.pitch = Math.max(-1.1, Math.min(1.1, P.pitch));
+    look.lx = e.clientX; look.ly = e.clientY;
+  }
+});
+function endPtr(e) {
+  if (e.pointerId === joy.id) { joy.id = null; joy.x = joy.y = 0; $('#stick').style.display = 'none'; $('#knob').style.left = '40px'; $('#knob').style.top = '40px'; }
+  if (e.pointerId === look.id) look.id = null;
+}
+cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+
+function teleport(x, z, f, yaw) { P.x = x; P.z = z; P.y = f ? FLOOR_Y : 0; P.yaw = yaw; P.pitch = 0; trail.length = 0; }
+
+/* ================= ZONAS, LEYENDA Y MISIONES ================= */
+let zone = null, zoneT = 0, pendingZone = null, active = false, mission = null;
+function zoneAt() {
+  const lv = level();
+  for (const z of ZONES) if ((z.f === 2 || z.f === lv) && P.x >= z.x0 && P.x < z.x1 && P.z >= z.z0 && P.z < z.z1) return z.id;
+  return null;
+}
+function showCaption(id) {
+  const Pl = PLACES[id], d = DIRS[id], c = $('#cap');
+  c.innerHTML = `<div class="row" style="margin-top:0"><span class="where">📍 ${esc(Pl.en)}</span><span class="es">${esc(Pl.es)}</span>
+      <button class="mini" id="say">🔊</button><button class="mini" id="more">📖 Palabras</button></div>
+    ${d ? `<div class="tip">Si preguntan, dile: <b>${esc(d[0])}</b> <button class="mini" id="dir">🔊</button> <span class="es">${esc(d[1])}</span></div>` : ''}
+    <div class="chips hidden" id="wchips">${Pl.words.map((w, i) => `<button data-w="${i}">🔊 ${esc(w[0])} · ${esc(w[1])}</button>`).join('')}</div>`;
+  c.classList.toggle('hidden', !!(mission && !mission.done));
+  on('#say', () => speak(Pl.say));
+  on('#more', () => $('#wchips').classList.toggle('hidden'));
+  on('#dir', () => speak(d[0]));
+  c.querySelectorAll('[data-w]').forEach(b => b.onclick = () => speak(Pl.words[+b.dataset.w][0]));
+}
+function enterZone(id) {
+  zone = id;
+  if (!active || !id) return;
+  if (mission && !mission.done) {
+    if (id === mission.target) return missionSuccess();
+    showCaption(id);
+    return;
+  }
+  showCaption(id);
+  speak(PLACES[id].say);
+}
+function updateScore() { $('#score').textContent = `✔ ${S.tour.served} · ✘ ${S.tour.errors}`; }
+function startMission() {
+  let target;
+  do { target = pick(Object.keys(QUEST)); } while ((mission && target === mission.target) || target === zone);
+  const q = pick(QUEST[target]);
+  mission = { target, q };
+  trail.length = 0;
+  cust.visible = true;
+  const fx = P.x - Math.sin(P.yaw + Math.PI) * 1.2, fz = P.z - Math.cos(P.yaw + Math.PI) * 1.2;
+  cust.position.set(fx, P.y, fz);
+  $('#views').classList.add('hidden');
+  $('#cap').classList.add('hidden');
+  const m = $('#mission');
+  m.innerHTML = `<div class="t">🎯 Misión · llévalo caminando, te va a seguir</div>
+    <div class="q">🧍 ${esc(q[0])}</div>
+    <div class="es hidden" id="mes">${esc(q[1])}</div>
+    <div class="row"><button class="mini" id="m1">🔊 Otra vez</button><button class="mini" id="m2">¿Qué significa?</button>
+    <button class="b1" id="m4">📍 ¡Es aquí!</button><button class="mini" id="m3">✕ Cancelar</button></div>`;
+  m.classList.remove('hidden');
+  on('#m1', () => sayCustomer(q[0]));
+  on('#m2', () => $('#mes').classList.remove('hidden'));
+  on('#m3', endMission);
+  on('#m4', claimHere);
+  sayCustomer(q[0]);
+}
+function endMission() { mission = null; cust.visible = false; $('#mission').classList.add('hidden'); $('#views').classList.remove('hidden'); }
+async function missionSuccess() {
+  if (!mission || mission.done) return;
+  mission.done = true;
+  const T = mission.target, d = DIRS[T];
+  S.tour.served++; save(); updateScore();
+  const m = $('#mission');
+  m.innerHTML = `<div class="ok">✔ ¡Lo trajiste al lugar correcto!</div>
+    <div class="tip">La próxima vez, díselo en inglés:<br><b>${esc(d[0])}</b><br><span class="es">${esc(d[1])}</span></div>
+    <div class="row"><button class="mini" id="d1">🔊 Escuchar</button><button class="b1" id="again">🎯 Otra misión</button><button class="mini" id="free">Seguir caminando</button></div>`;
+  on('#d1', () => speak(d[0]));
+  on('#again', startMission);
+  on('#free', endMission);
+  showCaption(T);
+  await sayCustomer('Perfect, thank you!');
+  await wait(250);
+  speak(d[0]);
+}
+function claimHere() {
+  if (!mission || mission.done) return;
+  const id = zone;
+  if (id === mission.target) return missionSuccess();
+  S.tour.errors++; save(); updateScore();
+  const TT = SECT[mission.target];
+  const here = SECT[id] ? SECT[id].here : [`Hmm… there's nothing here.`, `Mmm… aquí no hay nada.`];
+  const line = [`${here[0]} But I asked for ${TT.ask[0]}.`, `${here[1]} Pero yo pregunté por ${TT.ask[1]}.`];
+  toast(`🧍 ${line[0]}\n${line[1]}`);
+  sayCustomer(line[0]);
+}
+on('#missionbtn', () => { if (!active || (mission && !mission.done)) return; teleport(10, 14.8, 0, 0); startMission(); });
+
+/* Botones para saltar */
+for (const [name, v] of Object.entries(VIEWS)) {
+  const b = document.createElement('button'); b.textContent = name;
+  b.onclick = () => teleport(...v);
+  $('#views').appendChild(b);
+}
+
+/* ================= MINUTOS Y META ================= */
+function toast(msg) { const e = $('#toast'); e.innerText = msg; e.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hidden'), 4500); }
+function updateMins() { $('#mins').textContent = Math.floor(dayRec().ms / 60000) + '/' + CFG.goalMin + ' min'; }
+function checkGoal() {
+  const d = dayRec();
+  if (d.ms < CFG.goalMin * 60000 || d.goal) return;
+  d.goal = true;
+  const t = today();
+  S.streak = S.lastGoal === addDays(t, -1) ? (S.streak || 0) + 1 : (S.lastGoal === t ? S.streak : 1);
+  S.lastGoal = t; save();
+  toast(`🎉 ¡Meta de ${CFG.goalMin} minutos cumplida! Racha: ${S.streak} día(s)`);
+}
+setInterval(() => {
+  if (active && document.visibilityState === 'visible') {
+    const d = dayRec(); d.ms += 1000;
+    if (d.ms % 10000 === 0) save();
+    updateMins(); checkGoal();
+  }
+}, 1000);
+
+/* ================= BUCLE PRINCIPAL ================= */
+const trail = [];
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (active) {
+    let fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y;
+    let str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + joy.x;
+    if (keys.ArrowLeft) P.yaw += 2 * dt;
+    if (keys.ArrowRight) P.yaw -= 2 * dt;
+    const len = Math.hypot(fwd, str); if (len > 1) { fwd /= len; str /= len; }
+    const sp = 2.3 * (keys.ShiftLeft || keys.ShiftRight ? 1.8 : 1);
+    P.x += (-Math.sin(P.yaw) * fwd + Math.cos(P.yaw) * str) * sp * dt;
+    P.z += (-Math.cos(P.yaw) * fwd - Math.sin(P.yaw) * str) * sp * dt;
+    collide();
+    const gy = groundAt(P.x, P.z, P.y);
+    P.y += (gy - P.y) * Math.min(1, dt * 14);
+    const zid = zoneAt();
+    if (zid !== pendingZone) { pendingZone = zid; zoneT = now; }
+    else if (zid !== zone && now - zoneT > 450) enterZone(zid);
+    if (cust.visible) {
+      trail.push({ x: P.x, y: P.y, z: P.z, t: now });
+      while (trail.length > 2 && now - trail[1].t > 900) trail.shift();
+      const tgt = trail[0];
+      if (tgt && Math.hypot(tgt.x - P.x, tgt.z - P.z) > 0.9) { cust.position.x += (tgt.x - cust.position.x) * Math.min(1, dt * 4); cust.position.z += (tgt.z - cust.position.z) * Math.min(1, dt * 4); }
+      cust.position.y += (groundAt(cust.position.x, cust.position.z, cust.position.y) - cust.position.y) * Math.min(1, dt * 10);
+      cust.rotation.y = Math.atan2(P.x - cust.position.x, P.z - cust.position.z);
+    }
+  }
+  camera.position.set(P.x, P.y + 1.6, P.z);
+  camera.rotation.set(P.pitch, P.yaw, 0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+on('#go', () => {
+  $('#start').classList.add('hidden');
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+  active = true;
+  zone = null;
+});
+updateMins(); updateScore();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

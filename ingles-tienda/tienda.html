@@ -1,0 +1,1020 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Tienda 3D · Guía al cliente</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:fixed;inset:0}
+#app canvas{display:block}
+.hidden{display:none!important}
+#top{position:fixed;top:8px;left:8px;right:8px;z-index:5;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#top > *{pointer-events:auto}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{font:700 13px system-ui;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(15,15,20,.6);color:#fff;text-decoration:none;cursor:pointer}
+#views{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
+#views button{flex:0 0 auto;font:600 12px system-ui;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(15,15,20,.55);color:#fff;cursor:pointer}
+.card{background:rgba(10,14,28,.84);border-radius:14px;padding:10px 12px;max-width:520px}
+.where{font-size:19px;font-weight:800}
+.es{color:#fcd34d;font-size:14px;line-height:1.35}
+.tip{font-size:13px;line-height:1.45;margin-top:6px}
+.tip b{font-size:15px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.chips button,.mini{font:600 12px system-ui;padding:4px 9px;border-radius:999px;border:1px solid #334155;background:#1e293b;color:#fff;cursor:pointer}
+#mission{border:2px solid #fcd34d}
+#mission .t{font-size:11px;color:#fcd34d;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+#mission .q{font-size:18px;font-weight:800;margin:3px 0}
+.b1{background:#fcd34d;color:#1a1400;border:none;border-radius:10px;padding:8px 12px;font:800 14px system-ui;cursor:pointer}
+.ok{color:#4ade80;font-weight:800;font-size:16px}
+.bad{color:#f87171;font-weight:800;font-size:16px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.85);z-index:3;pointer-events:none}
+#stick{display:none;position:fixed;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.55);z-index:6;pointer-events:none}
+#knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.8)}
+#hint{position:fixed;bottom:10px;right:12px;font-size:12px;opacity:.85;z-index:5;text-shadow:0 1px 3px #000;text-align:right;line-height:1.4}
+#start{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(10,10,14,.55)}
+#start .box{background:#f6f1ea;color:#1e1e1c;border-radius:16px;padding:22px 24px;max-width:420px;margin:16px}
+#start h1{margin:0 0 6px;font-size:24px}
+#start p{font-size:14px;line-height:1.5;margin:6px 0}
+#start kbd{background:#1e1e1c;color:#fff;border-radius:4px;padding:1px 6px;font-size:12px}
+#ask{position:fixed;left:0;right:0;bottom:0;z-index:7;max-height:60%;overflow-y:auto;padding:28px 12px 14px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(rgba(8,12,24,0),rgba(8,12,24,.95) 26px)}
+#ask .who{color:#7fd3ff;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+.bigq{font-size:20px;font-weight:800;line-height:1.3}
+.opt{text-align:left;background:#1e293b;color:#fff;border:2px solid #334155;border-radius:12px;padding:10px 12px;font:700 16px system-ui;cursor:pointer}
+.opt small{display:block;color:#fcd34d;font-weight:500;font-size:13px;margin-top:3px}
+.opt.wrong{border-color:#ef4444;background:rgba(127,29,29,.5)}
+.opt.right{border-color:#22c55e;background:rgba(20,83,45,.55)}
+.good{background:rgba(74,222,128,.12);border-left:4px solid #4ade80;padding:8px 10px;border-radius:8px;font-size:15px;line-height:1.45}
+.mic{font:800 17px system-ui;padding:11px 16px;border-radius:999px;border:none;background:#22c55e;color:#04130a;cursor:pointer}
+.mic.on{background:#ef4444;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.miss{color:#f87171;font-weight:800;text-decoration:underline}
+.hit{color:#4ade80;font-weight:700}
+.why{background:rgba(248,113,113,.12);border-left:4px solid #f87171;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.45}
+#toast{position:fixed;left:50%;top:45%;transform:translateX(-50%);z-index:15;background:#15803d;color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;text-align:center;max-width:90%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="cross"></div>
+<div id="top">
+  <div class="bar">
+    <a class="pill" href="index.html">← Práctica</a>
+    <button class="pill" id="missionbtn">🎯 Misión</button>
+    <span class="pill" id="mins">0/25 min</span>
+    <span class="pill" id="score">✔ 0 · ✘ 0</span>
+  </div>
+  <div id="views"></div>
+  <div id="mission" class="card hidden"></div>
+  <div id="cap" class="card hidden"></div>
+</div>
+<div id="stick"><div id="knob"></div></div>
+<div id="hint">PC: W A S D o flechas para caminar · arrastra el ratón para mirar<br>Teléfono: dedo izquierdo para caminar · dedo derecho para mirar</div>
+<div id="toast" class="hidden"></div>
+<div id="ask" class="hidden"></div>
+<div id="start"><div class="box">
+  <h1>🏬 Tienda 3D</h1>
+  <p>Camina por la tienda como si estuvieras dentro.</p>
+  <p><b>PC:</b> <kbd>W A S D</kbd> o flechas para caminar, <kbd>Shift</kbd> para ir rápido. Arrastra con el ratón para mirar.</p>
+  <p><b>Teléfono:</b> pon el dedo en la mitad izquierda para caminar y arrastra en la mitad derecha para mirar.</p>
+  <p><b>🎯 Misión:</b> un cliente te pide algo. Elige la respuesta correcta, <b>dísela en voz alta</b> 🎤, llévalo caminando (te sigue) y al llegar <b>toca en el estante</b> justo lo que pide.</p>
+  <p><b>🛍️ Atender aquí:</b> en cada sección puedes atender a un cliente sin caminar.</p>
+  <p>La escalera del fondo, a la derecha, sube a los juguetes, los electrodomésticos y la ropa de niños. Las cosas del hogar están en el centro, frente a los probadores.</p>
+  <button class="b1" id="go">Entrar a la tienda</button>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="objetos.js"></script>
+<script>
+if (!window.THREE) {
+  document.getElementById('start').innerHTML = '<div class="box"><h1>Sin conexión</h1><p>La tienda 3D necesita internet la primera vez para cargar el motor 3D. Conéctate y recarga la página.</p></div>';
+  throw new Error('THREE no cargó');
+}
+
+/* ================= GUARDADO (compartido con la app de práctica) ================= */
+const CFG = { goalMin: 25 };
+const KEY = 'tienda-ingles.v1';
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function addDays(ds, n) { const d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return s; } catch (e) {} return { items: {}, days: {}, streak: 0, lastGoal: '' }; }
+let S = load();
+S.days = S.days || {};
+S.tour = S.tour || { served: 0, errors: 0 };
+function save() {
+  try {
+    const fresh = load();
+    fresh.days = S.days; fresh.streak = S.streak; fresh.lastGoal = S.lastGoal; fresh.tour = S.tour;
+    localStorage.setItem(KEY, JSON.stringify(fresh));
+  } catch (e) {}
+}
+function dayRec() { const t = today(); return S.days[t] || (S.days[t] = { ms: 0, newCount: 0 }); }
+
+/* ================= UTILIDADES Y VOZ ================= */
+const $ = s => document.querySelector(s);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function on(sel, fn) { const e = $(sel); if (e) e.onclick = fn; }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let VOICES = [];
+function loadVoices() { VOICES = speechSynthesis.getVoices(); }
+if (window.speechSynthesis) { speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
+function pickVoice() {
+  const vs = VOICES.filter(v => v.lang.toLowerCase().startsWith('en'));
+  for (const p of ['Jenny', 'Aria', 'Samantha', 'Google US English', 'Natural', 'United States']) { const v = vs.find(v => v.name.includes(p)); if (v) return v; }
+  return vs.find(v => v.lang.toLowerCase() === 'en-us') || vs[0] || null;
+}
+function speak(text, opt = {}) {
+  return new Promise(res => {
+    if (!window.speechSynthesis) return res();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(); if (v) u.voice = v;
+    u.lang = 'en-US'; u.rate = opt.rate || .92; u.pitch = opt.pitch || 1;
+    let done = false;
+    const fin = () => { if (!done) { done = true; clearTimeout(t); res(); } };
+    const t = setTimeout(fin, 1500 + text.length * 110 / u.rate);
+    u.onend = fin; u.onerror = fin;
+    setTimeout(() => speechSynthesis.speak(u), 50);
+  });
+}
+const sayCustomer = t => speak(t, { pitch: 1.25 });
+
+/* ================= CONTENIDO ================= */
+/* Zonas de la tienda (metros). f: 0 = planta baja, 1 = arriba, 2 = cualquiera */
+const ZONES = [
+  { id: 'escalera', x0: 13, x1: 15, z0: 1, z1: 6.6, f: 2 },
+  { id: 'entrada', x0: 7, x1: 14, z0: 13, z1: 16, f: 0 },
+  { id: 'caja', x0: 14, x1: 20, z0: 11, z1: 16, f: 0 },
+  { id: 'mujer', x0: 0, x1: 7, z0: 6, z1: 16, f: 0 },
+  { id: 'hombre', x0: 15, x1: 20, z0: 5, z1: 11, f: 0 },
+  { id: 'zapatos', x0: 0, x1: 7.5, z0: 0, z1: 6, f: 0 },
+  { id: 'probador', x0: 7.5, x1: 12.5, z0: 0, z1: 4, f: 0 },
+  { id: 'accesorios', x0: 8, x1: 12, z0: 9, z1: 12.5, f: 0 },
+  { id: 'hogar', x0: 7.5, x1: 12.6, z0: 4.2, z1: 8.6, f: 0 },
+  { id: 'centro', x0: 7, x1: 15, z0: 0, z1: 13, f: 0 },
+  { id: 'electro', x0: 6.5, x1: 13, z0: 0, z1: 8, f: 1 },
+  { id: 'juguetes', x0: 0, x1: 6.5, z0: 0, z1: 8, f: 1 },
+  { id: 'ninos', x0: 15, x1: 20, z0: 0, z1: 8, f: 1 },
+  { id: 'arriba', x0: 0, x1: 20, z0: 0, z1: 8, f: 1 }
+];
+const PLACES = {
+  entrada: { en: 'Entrance', es: 'Entrada', say: `This is the entrance.`, words: [['welcome', 'bienvenido'], ['door', 'puerta']] },
+  centro: { en: 'Middle of the store', es: 'Centro de la tienda', say: `This is the middle of the store.`, words: [['aisle', 'pasillo'], ['straight ahead', 'derecho, al frente']] },
+  caja: { en: 'Cashier', es: 'Caja', say: `This is the cashier. You pay here.`, words: [['cash register', 'caja registradora'], ['receipt', 'recibo'], ['card', 'tarjeta'], ['bag', 'bolsa']] },
+  mujer: { en: "Women's clothes", es: 'Ropa de mujer', say: `This is the women's section.`, words: [['dress', 'vestido'], ['blouse', 'blusa'], ['skirt', 'falda']] },
+  hombre: { en: "Men's clothes", es: 'Ropa de hombre', say: `This is the men's section.`, words: [['shirt', 'camisa'], ['pants', 'pantalones'], ['jeans', 'jeans']] },
+  zapatos: { en: 'Shoes', es: 'Zapatos', say: `This is the shoe section.`, words: [['shoes', 'zapatos'], ['sneakers', 'tenis'], ['sandals', 'sandalias'], ['size', 'talla']] },
+  probador: { en: 'Fitting rooms', es: 'Probadores', say: `These are the fitting rooms.`, words: [['fitting room', 'probador'], ['mirror', 'espejo'], ['curtain', 'cortina']] },
+  escalera: { en: 'Stairs', es: 'Escalera', say: `These are the stairs.`, words: [['stairs', 'escalera'], ['upstairs', 'arriba'], ['downstairs', 'abajo']] },
+  juguetes: { en: 'Toys', es: 'Juguetes', say: `This is the toy section. It's upstairs.`, words: [['toys', 'juguetes'], ['ball', 'pelota'], ['teddy bear', 'osito de peluche'], ['batteries', 'baterías']] },
+  ninos: { en: "Kids' clothes", es: 'Ropa de niños', say: `This is the kids' section. It's upstairs.`, words: [["kids' clothes", 'ropa de niños'], ['baby clothes', 'ropa de bebé']] },
+  electro: { en: 'Appliances', es: 'Electrodomésticos', say: `This is the appliance section. It's upstairs.`, words: [['fan', 'ventilador'], ['air conditioner', 'aire acondicionado'], ['microwave', 'microondas'], ['rice cooker', 'olla arrocera'], ['blender', 'batidora'], ['iron', 'plancha'], ['kettle', 'hervidor']] },
+  hogar: { en: 'Home goods', es: 'Cosas del hogar', say: `This is the home section.`, words: [['broom', 'escoba'], ['rug', 'alfombra'], ['pot', 'olla'], ['frying pan', 'sartén'], ['plate', 'plato'], ['bowl', 'pozuelo'], ['glass', 'vaso'], ['cup', 'taza'], ['spoon', 'cuchara'], ['fork', 'tenedor']] },
+  accesorios: { en: 'Hats & bags', es: 'Gorros y bolsos', say: `These are hats and bags.`, words: [['hat', 'gorro, sombrero'], ['cap', 'gorra'], ['bag', 'bolso, cartera'], ['belt', 'cinturón']] },
+  arriba: { en: 'Upstairs', es: 'Piso de arriba', say: `You are upstairs.`, words: [['upstairs', 'arriba']] }
+};
+const DIRS = {
+  caja: [`It's right by the door, on your right.`, `Está junto a la puerta, a su derecha.`],
+  mujer: [`They're on the left side of the store.`, `Están en el lado izquierdo de la tienda.`],
+  hombre: [`They're on the right, behind the cashier.`, `Están a la derecha, detrás de la caja.`],
+  zapatos: [`They're at the back, on the left.`, `Están al fondo, a la izquierda.`],
+  probador: [`They're at the back, in the middle.`, `Están al fondo, en el centro.`],
+  juguetes: [`They're upstairs, on the left.`, `Están arriba, a la izquierda.`],
+  ninos: [`They're upstairs, on the right.`, `Están arriba, a la derecha.`],
+  accesorios: [`They're in the middle of the store, near the entrance.`, `Están en el centro de la tienda, cerca de la entrada.`],
+  electro: [`They're upstairs, on the left, next to the toys.`, `Están arriba, a la izquierda, al lado de los juguetes.`],
+  hogar: [`They're in the middle of the store, in front of the fitting rooms.`, `Están en el centro de la tienda, frente a los probadores.`]
+};
+const SECT = {
+  mujer: { here: [`Hmm… this is the women's section.`, `Mmm… esta es la sección de mujer.`], ask: [`women's clothes`, `ropa de mujer`] },
+  hombre: { here: [`Hmm… this is the men's section.`, `Mmm… esta es la sección de hombre.`], ask: [`men's clothes`, `ropa de hombre`] },
+  zapatos: { here: [`Hmm… these are shoes.`, `Mmm… esto son zapatos.`], ask: [`shoes`, `zapatos`] },
+  probador: { here: [`Hmm… these are the fitting rooms.`, `Mmm… estos son los probadores.`], ask: [`the fitting rooms`, `los probadores`] },
+  caja: { here: [`Hmm… this is the cashier.`, `Mmm… esta es la caja.`], ask: [`the cashier`, `la caja`] },
+  juguetes: { here: [`Hmm… these are toys.`, `Mmm… esto son juguetes.`], ask: [`toys`, `juguetes`] },
+  ninos: { here: [`Hmm… these are kids' clothes.`, `Mmm… esto es ropa de niños.`], ask: [`kids' clothes`, `ropa de niños`] },
+  accesorios: { here: [`Hmm… these are hats and bags.`, `Mmm… esto son gorros y bolsos.`], ask: [`hats and bags`, `gorros y bolsos`] },
+  electro: { here: [`Hmm… these are appliances.`, `Mmm… esto son electrodomésticos.`], ask: [`appliances`, `electrodomésticos`] },
+  hogar: { here: [`Hmm… these are things for the home.`, `Mmm… esto son cosas del hogar.`], ask: [`things for the home`, `cosas del hogar`] }
+};
+/* Pedidos de los clientes: q = lo que pide, ok = respuesta correcta, t = trampas [inglés, español, por qué está mal], ask = lo que busca */
+const REQUESTS = [
+  { target: 'mujer', q: [`I want a blue blouse for a birthday party.`, `Quiero una blusa azul para una fiesta de cumpleaños.`], ask: [`a blue blouse`, `una blusa azul`], item: { type: 'blouse', color: 'blue' },
+    ok: [`Sure! We have blue blouses in the women's section.`, `¡Claro! Tenemos blusas azules en la sección de mujer.`],
+    t: [[`Happy birthday!`, `¡Feliz cumpleaños!`, `Se le dice a quien cumple años. Ella va a una fiesta: no es su cumpleaños.`],
+        [`Blue is my favourite colour.`, `El azul es mi color favorito.`, `Hablas de tus gustos y no la ayudas.`],
+        [`Sorry, we don't have parties.`, `Lo siento, no tenemos fiestas.`, `Ella no busca una fiesta: busca una blusa.`]] },
+  { target: 'mujer', q: [`I'm looking for a long dress for a wedding.`, `Busco un vestido largo para una boda.`], ask: [`a long dress`, `un vestido largo`], item: { type: 'dress' },
+    ok: [`Of course! Our dresses are in the women's section.`, `¡Por supuesto! Los vestidos están en la sección de mujer.`],
+    t: [[`Congratulations on your wedding!`, `¡Felicidades por su boda!`, `No es su boda: ella va a una boda.`],
+        [`I don't have a dress.`, `Yo no tengo vestido.`, `Hablas de ti, no de la tienda.`],
+        [`The wedding is long.`, `La boda es larga.`, `"Long" es para el vestido, no para la boda. No tiene sentido.`]] },
+  { target: 'juguetes', q: [`I want a toy for my son. Maybe a doll or a small plane.`, `Quiero un juguete para mi hijo. Quizás una muñeca o un avioncito.`], ask: [`a toy for my son`, `un juguete para mi hijo`], item: { type: 'plane' },
+    ok: [`Great! We have dolls and toy planes upstairs.`, `¡Genial! Tenemos muñecas y avioncitos arriba.`],
+    t: [[`Your son is small.`, `Su hijo es pequeño.`, `Hablas del niño, no de los juguetes.`],
+        [`I like planes.`, `Me gustan los aviones.`, `Hablas de tus gustos.`],
+        [`The plane leaves at five.`, `El avión sale a las cinco.`, `Hablas de un avión de verdad, no de un juguete.`]] },
+  { target: 'juguetes', q: [`Do you have a teddy bear for a baby?`, `¿Tiene un osito de peluche para un bebé?`], ask: [`a teddy bear`, `un osito de peluche`], item: { type: 'teddy' },
+    ok: [`Yes! Teddy bears are in the toy section, upstairs.`, `¡Sí! Los ositos están en la sección de juguetes, arriba.`],
+    t: [[`Yes, I have a baby.`, `Sí, tengo un bebé.`, `Hablas de ti, no de lo que vende la tienda.`],
+        [`Bears are dangerous.`, `Los osos son peligrosos.`, `Pide un osito de peluche, no un oso de verdad.`],
+        [`No, babies can't walk.`, `No, los bebés no caminan.`, `No respondes lo que pregunta.`]] },
+  { target: 'ninos', q: [`I need small shorts for my son. He's four.`, `Necesito un short pequeño para mi hijo. Tiene cuatro años.`], ask: [`shorts for my son`, `un short para mi hijo`], item: { type: 'shorts' },
+    ok: [`No problem. Kids' clothes are upstairs.`, `No hay problema. La ropa de niños está arriba.`],
+    t: [[`I'm four.`, `Tengo cuatro años.`, `Hablas de ti.`],
+        [`Shorts are short.`, `Los shorts son cortos.`, `Es obvio y no la ayudas.`],
+        [`At four o'clock.`, `A las cuatro.`, `Es una hora. El niño tiene cuatro años.`]] },
+  { target: 'ninos', q: [`I'm looking for a school shirt for my daughter.`, `Busco una camisa de escuela para mi hija.`], ask: [`a shirt for my daughter`, `una camisa para mi hija`], item: { type: 'tshirt', color: 'white' },
+    ok: [`Sure. Kids' shirts are upstairs, on the right.`, `Claro. Las camisas de niños están arriba, a la derecha.`],
+    t: [[`Your daughter is at school.`, `Su hija está en la escuela.`, `No la ayudas a encontrar nada.`],
+        [`I don't go to school.`, `Yo no voy a la escuela.`, `Hablas de ti.`],
+        [`Shirts are for men.`, `Las camisas son para hombres.`, `No es verdad y no la ayudas.`]] },
+  { target: 'hombre', q: [`I want a T-shirt for my husband. He wears a large.`, `Quiero un pulóver para mi esposo. Usa talla grande.`], ask: [`a T-shirt for my husband`, `un pulóver para mi esposo`], item: { type: 'tshirt' },
+    ok: [`Sure! Men's T-shirts are on the right, behind the cashier.`, `¡Claro! Los pulóveres de hombre están a la derecha, detrás de la caja.`],
+    t: [[`Your husband is large.`, `Su esposo es grande.`, `¡Ofensivo! Hablas de su cuerpo. "Large" es la talla.`],
+        [`I don't have a husband.`, `Yo no tengo esposo.`, `Hablas de ti.`],
+        [`Large is too big.`, `Grande es demasiado.`, `No la ayudas.`]] },
+  { target: 'hombre', q: [`I need black pants for work.`, `Necesito unos pantalones negros para el trabajo.`], ask: [`black pants`, `pantalones negros`], item: { type: 'pants', color: 'black' },
+    ok: [`Of course. Men's pants are over there, on the right.`, `Por supuesto. Los pantalones de hombre están allá, a la derecha.`],
+    t: [[`I work here.`, `Yo trabajo aquí.`, `Es verdad, pero no respondes.`],
+        [`Black is dark.`, `El negro es oscuro.`, `No la ayudas.`],
+        [`Go to work.`, `Vaya a trabajar.`, `¡Grosero! Le das una orden.`]] },
+  { target: 'zapatos', q: [`I need shoes that fit well for a wedding.`, `Necesito unos zapatos que me queden bien para una boda.`], ask: [`shoes for a wedding`, `zapatos para una boda`], item: { type: 'sandals' },
+    ok: [`Sure! Let me show you our shoes.`, `¡Claro! Déjeme enseñarle nuestros zapatos.`],
+    t: [[`My shoes fit well.`, `Mis zapatos me quedan bien.`, `Hablas de tus zapatos.`],
+        [`The wedding was nice.`, `La boda estuvo bonita.`, `Hablas en pasado de una boda que no ha pasado.`],
+        [`Shoes are on your feet.`, `Los zapatos van en los pies.`, `Es obvio y no la ayudas.`]] },
+  { target: 'zapatos', q: [`Do you have sneakers for running?`, `¿Tiene tenis para correr?`], ask: [`sneakers`, `tenis`], item: { type: 'sneakers' },
+    ok: [`Yes, we have sneakers in the shoe section.`, `Sí, tenemos tenis en la sección de zapatos.`],
+    t: [[`I don't like running.`, `No me gusta correr.`, `Hablas de tus gustos.`],
+        [`Run, please!`, `¡Corra, por favor!`, `Le das una orden. No tiene sentido.`],
+        [`Yes, I'm running.`, `Sí, estoy corriendo.`, `Hablas de ti.`]] },
+  { target: 'accesorios', q: [`I want a hat for the sun.`, `Quiero un gorro para el sol.`], ask: [`a hat`, `un gorro`], item: { type: 'hat' },
+    ok: [`We have hats in the middle of the store.`, `Tenemos gorros en el centro de la tienda.`],
+    t: [[`The sun is hot today.`, `El sol está fuerte hoy.`, `Es verdad, pero no la ayudas.`],
+        [`I have a hat.`, `Yo tengo un gorro.`, `Hablas de ti.`],
+        [`Hats are for heads.`, `Los gorros son para la cabeza.`, `Es obvio y no la ayudas.`]] },
+  { target: 'accesorios', q: [`Do you sell bags? I need a small black bag.`, `¿Venden bolsos? Necesito un bolso negro pequeño.`], ask: [`a small black bag`, `un bolso negro pequeño`], item: { type: 'bag', color: 'black' },
+    ok: [`Yes! Bags and hats are in the middle of the store.`, `¡Sí! Los bolsos y los gorros están en el centro de la tienda.`],
+    t: [[`Yes, here's a shopping bag.`, `Sí, aquí tiene una bolsa de compras.`, `Ella quiere comprar un bolso, no una bolsa para llevar lo que compre.`],
+        [`I have a small bag.`, `Yo tengo un bolso pequeño.`, `Hablas de ti.`],
+        [`Black is my favourite.`, `El negro es mi favorito.`, `Hablas de tus gustos.`]] },
+  { target: 'electro', q: [`I need a fan. It's very hot in my house.`, `Necesito un ventilador. Hace mucho calor en mi casa.`], ask: [`a fan`, `un ventilador`], item: { type: 'fan', color: 'white' },
+    ok: [`We have fans upstairs, in the appliance section.`, `Tenemos ventiladores arriba, en la sección de electrodomésticos.`],
+    t: [[`Open the window.`, `Abra la ventana.`, `Le das una orden y no la ayudas a comprar nada.`],
+        [`It's hot today.`, `Hoy hace calor.`, `Es verdad, pero no la ayudas.`],
+        [`I have a fan at home.`, `Yo tengo un ventilador en casa.`, `Hablas de ti.`]] },
+  { target: 'electro', q: [`Do you sell air conditioners?`, `¿Venden aires acondicionados?`], ask: [`an air conditioner`, `un aire acondicionado`], item: { type: 'ac' },
+    ok: [`Yes! Air conditioners are upstairs, in the appliance section.`, `¡Sí! Los aires acondicionados están arriba, en la sección de electrodomésticos.`],
+    t: [[`Yes, the air is cold.`, `Sí, el aire está frío.`, `Hablas del aire de la tienda, no de vender aires acondicionados.`],
+        [`I don't like the cold.`, `No me gusta el frío.`, `Hablas de tus gustos.`],
+        [`No, we sell air.`, `No, vendemos aire.`, `No tiene sentido.`]] },
+  { target: 'electro', q: [`I'm looking for a rice cooker.`, `Busco una olla arrocera.`], ask: [`a rice cooker`, `una olla arrocera`], item: { type: 'riceCooker' },
+    ok: [`Sure! Rice cookers are upstairs, with the appliances.`, `¡Claro! Las ollas arroceras están arriba, con los electrodomésticos.`],
+    t: [[`I like rice.`, `Me gusta el arroz.`, `Hablas de tus gustos.`],
+        [`Cook it at home.`, `Cocínelo en casa.`, `Le das una orden y no la ayudas a encontrar la olla.`],
+        [`Rice is in the supermarket.`, `El arroz está en el supermercado.`, `Ella no busca arroz: busca una olla para cocinarlo.`]] },
+  { target: 'hogar', q: [`I need plates and glasses for my new house.`, `Necesito platos y vasos para mi casa nueva.`], ask: [`plates and glasses`, `platos y vasos`], item: { type: 'plate' },
+    ok: [`Of course! Plates and glasses are in the home section.`, `¡Por supuesto! Los platos y los vasos están en la sección del hogar.`],
+    t: [[`Congratulations on your new house!`, `¡Felicidades por su casa nueva!`, `Es amable, pero no respondes: ella busca platos y vasos.`],
+        [`My house is old.`, `Mi casa es vieja.`, `Hablas de ti.`],
+        [`Glasses are for your eyes.`, `Los espejuelos son para los ojos.`, `"Glasses" también significa espejuelos, pero ella habla de vasos para tomar.`]] },
+  { target: 'hogar', q: [`Where can I find a broom?`, `¿Dónde encuentro una escoba?`], ask: [`a broom`, `una escoba`], item: { type: 'broom' },
+    ok: [`Brooms are in the home section, in the middle of the store.`, `Las escobas están en la sección del hogar, en el centro de la tienda.`],
+    t: [[`I clean my house.`, `Yo limpio mi casa.`, `Hablas de ti.`],
+        [`The floor is clean.`, `El piso está limpio.`, `No la ayudas.`],
+        [`Sweep the floor, please.`, `Barra el piso, por favor.`, `¡Grosero! Le das una orden.`]] },
+  { target: 'hogar', q: [`I want a big pot to cook soup.`, `Quiero una olla grande para hacer sopa.`], ask: [`a big pot`, `una olla grande`], item: { type: 'pot' },
+    ok: [`Sure! Pots and pans are in the home section.`, `¡Claro! Las ollas y los sartenes están en la sección del hogar.`],
+    t: [[`I love soup!`, `¡Me encanta la sopa!`, `Hablas de tus gustos.`],
+        [`The soup is hot.`, `La sopa está caliente.`, `Todavía no hay sopa. No la ayudas.`],
+        [`We don't sell soup.`, `No vendemos sopa.`, `Ella no busca sopa: busca una olla.`]] },
+  { target: 'probador', q: [`Can I try on this dress?`, `¿Me puedo probar este vestido?`], ask: [`the fitting rooms`, `los probadores`],
+    ok: [`Of course! The fitting rooms are at the back.`, `¡Por supuesto! Los probadores están al fondo.`],
+    t: [[`You can't try.`, `No puede probárselo.`, `En una tienda de ropa casi siempre se puede.`],
+        [`Try it on the floor.`, `Pruébeselo en el piso.`, `No tiene sentido.`],
+        [`This dress is mine.`, `Este vestido es mío.`, `No es verdad y no la ayudas.`]] },
+  { target: 'caja', q: [`I'm ready to pay. Where do I go?`, `Ya estoy listo para pagar. ¿A dónde voy?`], ask: [`the cashier`, `la caja`],
+    ok: [`The cashier is right by the door.`, `La caja está justo al lado de la puerta.`],
+    t: [[`Go home.`, `Váyase a casa.`, `¡Grosero!`],
+        [`You're welcome.`, `De nada.`, `Nadie te dio las gracias.`],
+        [`Pay me here.`, `Págueme aquí.`, `Se paga en la caja, no a ti.`]] }
+];
+const FIRST_TIME = [`Thank you! It's my first time in this store. Can you show me?`, `¡Gracias! Es mi primera vez en esta tienda. ¿Me puede llevar?`];
+const ARRIVED = [`Oh, here it is! Thank you so much!`, `¡Ah, aquí está! ¡Muchísimas gracias!`];
+/* Botones para saltar a cada lugar: [x, z, piso, hacia dónde mira] */
+const VIEWS = {
+  'Entrance': [10, 14.8, 0, 0], "Women's": [3.5, 15.2, 0, 0], "Men's": [17.6, 10.8, 0, 0], 'Cashier': [14.4, 14.6, 0, -.8],
+  'Shoes': [5.5, 4.5, 0, .9], 'Fitting rooms': [10, 3.7, 0, 0], 'Stairs': [14, 6.4, 0, 0],
+  'Hats & bags': [10, 12.3, 0, 0], 'Toys': [3.5, 6.6, 1, 0], 'Appliances': [9.75, 6.8, 1, 0], 'Home': [10, 8.3, 0, 0], "Kids'": [17.6, 7.3, 1, 0]
+};
+
+/* ================= ESCENA 3D ================= */
+const app = $('#app');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+app.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdfe7ee);
+const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, .05, 120);
+camera.rotation.order = 'YXZ';
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a68, .72));
+const sun = new THREE.DirectionalLight(0xffffff, .3); sun.position.set(6, 14, 10); scene.add(sun);
+
+const MATS = {};
+const mat = c => MATS[c] || (MATS[c] = new THREE.MeshLambertMaterial({ color: c }));
+const glass = new THREE.MeshLambertMaterial({ color: 0xbfe3f5, transparent: true, opacity: .35 });
+function boxB(x0, x1, y0, y1, z0, z1, m) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)), typeof m === 'number' ? mat(m) : m);
+  mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  scene.add(mesh);
+  return mesh;
+}
+function cyl(r, h, x, y, z, c, rotZ) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 10), mat(c));
+  m.position.set(x, y, z); if (rotZ) m.rotation.z = rotZ; scene.add(m); return m;
+}
+function ball(r, x, y, z, c) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), mat(c)); m.position.set(x, y, z); scene.add(m); return m; }
+function tileTexture(c1, c2, n) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const g = cv.getContext('2d'); g.fillStyle = c1; g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = c2; g.lineWidth = 3; g.strokeRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(n[0], n[1]); return t;
+}
+function sign(text, bg, x, y, z, ry = 0, w = 2.6, h = .62) {
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128;
+  const g = cv.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, 512, 128);
+  g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 6; g.strokeRect(6, 6, 500, 116);
+  let fs = 70; g.font = `bold ${fs}px Segoe UI, Arial, sans-serif`;
+  while (g.measureText(text).width > 470 && fs > 24) { fs -= 4; g.font = `bold ${fs}px Segoe UI, Arial, sans-serif`; }
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 68);
+  const t = new THREE.CanvasTexture(cv);
+  const m1 = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t }));
+  const m2 = m1.clone(); m2.rotation.y = Math.PI;
+  const grp = new THREE.Group(); grp.add(m1, m2); grp.position.set(x, y, z); grp.rotation.y = ry; scene.add(grp);
+  return grp;
+}
+
+/* Piso, paredes, techo */
+const FLOOR_Y = 3.2;
+boxB(0, 20, -.1, 0, 0, 16, new THREE.MeshLambertMaterial({ map: tileTexture('#c9b9a2', '#b3a28a', [20, 16]) }));
+boxB(-.2, 0, 0, 6.4, 0, 16, 0xf1e9dd); boxB(20, 20.2, 0, 6.4, 0, 16, 0xf1e9dd); boxB(0, 20, 0, 6.4, -.2, 0, 0xece3d5);
+boxB(0, 9, 0, 6.4, 16, 16.2, 0xf1e9dd); boxB(11, 20, 0, 6.4, 16, 16.2, 0xf1e9dd); boxB(9, 11, 2.6, 6.4, 16, 16.2, 0xf1e9dd);
+boxB(9, 11, 0, 2.6, 16.05, 16.1, glass);
+boxB(0, 20, 6.4, 6.5, 0, 16, 0xfaf7f2);
+boxB(8.6, 11.4, .005, .02, 14.6, 15.8, 0x7c2d3a);
+sign('WELCOME', '#0a7d3e', 10, 3.2, 15.9, Math.PI, 2.4, .55);
+for (const [x, z] of [[5, 4], [15, 4], [5, 12], [15, 12], [10, 8]]) boxB(x - .6, x + .6, 6.36, 6.4, z - .6, z + .6, 0xffffff);
+
+/* Piso de arriba (entresuelo), barandas y escalera */
+const slab = 0xe8ddcd;
+boxB(0, 13, FLOOR_Y - .2, FLOOR_Y, 0, 8, new THREE.MeshLambertMaterial({ map: tileTexture('#e6d8c3', '#cdbda6', [13, 8]) }));
+boxB(15, 20, FLOOR_Y - .2, FLOOR_Y, 0, 8, new THREE.MeshLambertMaterial({ map: tileTexture('#e6d8c3', '#cdbda6', [5, 8]) }));
+boxB(13, 15, FLOOR_Y - .2, FLOOR_Y, 0, 1, slab);
+boxB(13, 15, FLOOR_Y - .2, FLOOR_Y, 6, 8, slab);
+boxB(0, 20, FLOOR_Y, FLOOR_Y + 1, 7.96, 8.0, glass); boxB(0, 20, FLOOR_Y + .96, FLOOR_Y + 1.04, 7.93, 8.03, 0x555555);
+boxB(12.96, 13.0, 0, FLOOR_Y + 1, 1, 6, glass); boxB(15.0, 15.04, 0, FLOOR_Y + 1, 1, 6, glass);
+boxB(13, 15, FLOOR_Y, FLOOR_Y + 1, 5.98, 6.02, glass);
+for (let i = 0; i < 16; i++) {
+  const zb = 6 - i * 5 / 16, za = 6 - (i + 1) * 5 / 16;
+  boxB(13, 15, 0, (i + 1) * FLOOR_Y / 16, za, zb, i % 2 ? 0xb8a690 : 0xcdbba4);
+}
+
+/* Muebles */
+function rack(x0, x1, z, type, colors, base = 0, along = 'x') {
+  const len = Math.abs(x1 - x0), n = Math.max(2, Math.floor(len / .45));
+  const h = type === 'kid' ? 1.3 : 1.65;
+  if (along === 'x') {
+    cyl(.025, len, (x0 + x1) / 2, base + h, z, 0x888888, Math.PI / 2);
+    cyl(.025, h, x0, base + h / 2, z, 0x888888); cyl(.025, h, x1, base + h / 2, z, 0x888888);
+  }
+  for (let i = 0; i < n; i++) {
+    const x = x0 + (i + .5) * len / n, c = colors[i % colors.length];
+    if (type === 'dress') { const m = new THREE.Mesh(new THREE.ConeGeometry(.24, .95, 4), mat(c)); m.position.set(x, base + h - .55, z); m.rotation.y = Math.PI / 4; m.scale.z = .35; scene.add(m); }
+    else if (type === 'pants') boxB(x - .17, x + .17, base + h - 1.0, base + h - .08, z - .03, z + .03, c);
+    else if (type === 'kid') boxB(x - .15, x + .15, base + h - .5, base + h - .08, z - .03, z + .03, c);
+    else boxB(x - .22, x + .22, base + h - .72, base + h - .08, z - .03, z + .03, c);
+  }
+}
+function shelfUnit(x0, x1, z0, z1, rows, kind, base = 0) {
+  const H = 2.0;
+  boxB(x0, x1, base, base + H, z0, z1, 0x7a5a40);
+  const front = (z1 - z0) > (x1 - x0) ? 'x' : 'z';
+  const cols = ['#222', '#a52a2a', '#f4f4f4', '#1d4ed8', '#d97706', '#db2777', '#065f46', '#ef4444', '#22c55e', '#a855f7'];
+  for (let r = 0; r < rows; r++) {
+    const y = base + .25 + r * (H - .3) / rows;
+    const len = front === 'z' ? x1 - x0 : z1 - z0;
+    const n = Math.floor(len / .42);
+    for (let i = 0; i < n; i++) {
+      const t = (i + .5) * len / n, c = parseInt(cols[(i + r * 3) % cols.length].slice(1), 16);
+      const px = front === 'z' ? x0 + t : (x0 + x1) / 2 + (x0 < 1 ? .2 : -.2);
+      const pz = front === 'z' ? (z0 + z1) / 2 + (z0 < 1 ? .2 : -.2) : z0 + t;
+      if (kind === 'shoes') boxB(px - .14, px + .14, y, y + .1, pz - .08, pz + .08, c);
+      else if (kind === 'appl') boxB(px - .17, px + .17, y, y + .3, pz - .15, pz + .15, [0xf1f5f9, 0x9ca3af, 0x1f2937, 0xe5e7eb][(i + r) % 4]);
+      else {
+        const k = (i + r) % 3;
+        if (k === 0) ball(.13, px, y + .13, pz, c);
+        else if (k === 1) boxB(px - .12, px + .12, y, y + .24, pz - .12, pz + .12, c);
+        else { ball(.11, px, y + .11, pz, 0xa0522d); ball(.08, px, y + .27, pz, 0xa0522d); }
+      }
+    }
+  }
+}
+function mannequin(x, z, c, base = 0) {
+  const g = new THREE.Group(), skin = 0xf1ece4, dark = 0x374151;
+  const lathe = (pts, col, seg = 28) => { const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg), new THREE.MeshLambertMaterial({ color: col, side: THREE.DoubleSide })); g.add(m); return m; };
+  const tubeM = (pts, r, col) => { const cv = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], p[2] || 0))); const m = new THREE.Mesh(new THREE.TubeGeometry(cv, 20, r, 10, false), mat(col)); g.add(m); return m; };
+  const sph = (r, px, py, pz, col, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), mat(col)); m.position.set(px, py, pz); m.scale.set(sx, sy, sz); g.add(m); return m; };
+  /* base redonda y barra */
+  lathe([[0, 0], [.22, 0], [.22, .015], [.2, .03], [0, .03]], dark, 32);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .3, 10), mat(0x9ca3af)); rod.position.set(.07, .17, 0); g.add(rod);
+  /* piernas y pies */
+  for (const s of [-1, 1]) {
+    tubeM([[s * .075, .86], [s * .08, .62], [s * .065, .32], [s * .06, .08]], .045, skin);
+    sph(.045, s * .06, .065, .03, skin, .9, .6, 1.6);
+  }
+  /* torso */
+  const torso = lathe([[0, .82], [.17, .85], [.18, .95], [.15, 1.08], [.12, 1.18], [.15, 1.3], [.16, 1.38], [.14, 1.45], [.08, 1.5], [.045, 1.53], [.04, 1.62], [0, 1.62]], skin);
+  torso.scale.z = .72;
+  /* cabeza */
+  sph(.095, 0, 1.73, 0, skin, .85, 1.15, .95);
+  /* brazos */
+  for (const s of [-1, 1]) {
+    tubeM([[s * .15, 1.44], [s * .2, 1.3], [s * .22, 1.12], [s * .21, .96]], .03, skin);
+    sph(.035, s * .21, .93, 0, skin, .8, 1.3, .6);
+  }
+  /* vestido del color de la sección */
+  const dress = lathe([[.12, 1.47], [.165, 1.38], [.16, 1.3], [.13, 1.18], [.19, 1.0], [.24, .78], [.27, .62]], c, 32);
+  dress.scale.z = .78;
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(.132, .014, 8, 32), mat(new THREE.Color(c).multiplyScalar(.6).getHex()));
+  belt.rotation.x = Math.PI / 2; belt.position.y = 1.18; belt.scale.y = .78; g.add(belt);
+  for (const s of [-1, 1]) tubeM([[s * .06, 1.47, .06], [s * .08, 1.52, 0], [s * .06, 1.47, -.06]], .01, c);
+  g.position.set(x, base, z);
+  scene.add(g);
+}
+const DRESS = [0xec4899, 0xf472b6, 0xa855f7, 0xf59e0b, 0xef4444, 0x14b8a6];
+const MEN = [0x1d4ed8, 0x64748b, 0x0f766e, 0xf1f5f9, 0x1e293b];
+const KID = [0xfde047, 0x86efac, 0x93c5fd, 0xf9a8d4, 0xfdba74];
+
+/* Ropa de mujer (izquierda) */
+rack(1.2, 5.8, 9.6, 'dress', DRESS); rack(1.2, 5.8, 12.6, 'blouse', [0xfbcfe8, 0xc4b5fd, 0xfde68a, 0xfca5a5]);
+mannequin(6.3, 7.6, 0xdb2777); mannequin(6.3, 14.6, 0x7c3aed);
+sign('WOMEN', '#db2777', 3.5, 2.75, 11, 0);
+/* Ropa de hombre (derecha, detrás de la caja) */
+rack(15.8, 19.5, 6.0, 'shirt', MEN);
+sign('MEN', '#1d4ed8', 17.6, 2.65, 5.5, 0);
+/* Caja (adelante, a la derecha) */
+boxB(15, 18, 0, 1.0, 12, 13, 0x5b4636); boxB(14.9, 18.1, 1.0, 1.06, 11.95, 13.05, 0x3f3128);
+boxB(16.6, 17.4, 1.06, 1.5, 12.3, 12.7, 0x222222); boxB(16.65, 17.35, 1.15, 1.45, 12.29, 12.3, 0x38bdf8);
+boxB(15.3, 15.7, 1.06, 1.4, 12.3, 12.6, 0xf59e0b);
+sign('CASHIER', '#15803d', 16.5, 2.85, 12.5, 0);
+/* Zapatos (fondo, izquierda, debajo del piso de arriba) */
+shelfUnit(0, .5, .6, 5.6, 5, 'shoes'); shelfUnit(.6, 7, 0, .5, 5, 'shoes');
+sign('SHOES', '#7c3aed', 3.6, 2.6, 5.9, 0);
+/* Probadores (fondo, centro) */
+for (const x of [8, 9.33, 10.67, 12]) boxB(x - .04, x + .04, 0, 2.3, 0, 2.5, 0xd6c7b5);
+for (let i = 0; i < 3; i++) { const x0 = 8.06 + i * 1.333; boxB(x0, x0 + 1.22, .25, 2.2, 2.47, 2.5, i % 2 ? 0x7c2d3a : 0x9b3a4a); }
+boxB(7.3, 7.9, .2, 2.0, .05, .1, 0xcfe8f5);
+sign('FITTING ROOMS', '#9b3a4a', 10, 2.7, 2.65, 0);
+/* Escalera */
+sign('↑ TOYS · KIDS · APPLIANCES', '#ea580c', 14, 2.55, 6.75, 0, 2.6, .55);
+/* Arriba: juguetes (izquierda) y ropa de niños (derecha) */
+shelfUnit(0, .5, .6, 7.4, 4, 'toys', FLOOR_Y); shelfUnit(.6, 6.3, 0, .5, 4, 'toys', FLOOR_Y); shelfUnit(6.5, 12.5, 0, .5, 3, 'appl', FLOOR_Y);
+boxB(1.5, 5.5, FLOOR_Y, FLOOR_Y + .9, 3.6, 4.4, 0x9b7653);
+sign('TOYS', '#ea580c', 3.2, FLOOR_Y + 2.5, 7.5, 0);
+sign('APPLIANCES', '#475569', 9.75, FLOOR_Y + 2.5, 7.5, 0);
+sign('HOME', '#0369a1', 10, 2.55, 6, 0, 2.2, .52);
+rack(15.8, 19.5, 2.2, 'kid', KID, FLOOR_Y);
+sign("KIDS' CLOTHES", '#0d9488', 17.6, FLOOR_Y + 2.5, 7.5, 0);
+
+/* Gorros y bolsos (centro, cerca de la entrada): la mesa la crea la exhibición de abajo */
+sign('HATS & BAGS', '#b45309', 10, 2.6, 10.5, 0, 2.2, .52);
+
+/* ================= ARTÍCULOS QUE SE PUEDEN TOCAR ================= */
+const COLORS = [['red', 'rojo', 0xe11d48], ['blue', 'azul', 0x2563eb], ['pink', 'rosado', 0xf472b6], ['green', 'verde', 0x16a34a], ['yellow', 'amarillo', 0xfacc15],
+  ['black', 'negro', 0x1f2937], ['white', 'blanco', 0xf1f5f9], ['purple', 'morado', 0x9333ea], ['orange', 'anaranjado', 0xf97316], ['gray', 'gris', 0x9ca3af]];
+const ITEM = {
+  blouse: { en: 'blouse', es: 'una blusa' }, dress: { en: 'dress', es: 'un vestido' }, skirt: { en: 'skirt', es: 'una falda' },
+  bra: { en: 'bra', es: 'un ajustador (brasier)' }, panties: { en: 'panties', es: 'un blúmer (panti)', pl: 1 },
+  shirtLong: { en: 'long-sleeve shirt', es: 'una camisa de mangas largas' }, shirtShort: { en: 'short-sleeve shirt', es: 'una camisa de mangas cortas' },
+  tshirt: { en: 'T-shirt', es: 'un pulóver (camiseta)' }, pants: { en: 'pants', es: 'un pantalón', pl: 1 }, shorts: { en: 'shorts', es: 'un short', pl: 1 },
+  ball: { en: 'ball', es: 'una pelota' }, doll: { en: 'doll', es: 'una muñeca' }, plane: { en: 'toy plane', es: 'un avioncito' },
+  teddy: { en: 'teddy bear', es: 'un osito de peluche' }, car: { en: 'toy car', es: 'un carrito' },
+  sneakers: { en: 'sneakers', es: 'unos tenis', pl: 1 }, sandals: { en: 'sandals', es: 'unas sandalias', pl: 1 }, boots: { en: 'boots', es: 'unas botas', pl: 1 },
+  fan: { en: 'fan', es: 'un ventilador' }, ac: { en: 'air conditioner', es: 'un aire acondicionado' }, microwave: { en: 'microwave', es: 'un microondas' },
+  blender: { en: 'blender', es: 'una batidora' }, riceCooker: { en: 'rice cooker', es: 'una olla arrocera' }, iron: { en: 'iron', es: 'una plancha' }, kettle: { en: 'kettle', es: 'un hervidor (jarra eléctrica)' },
+  broom: { en: 'broom', es: 'una escoba' }, rug: { en: 'rug', es: 'una alfombra' }, pot: { en: 'pot', es: 'una olla' }, pan: { en: 'frying pan', es: 'un sartén' },
+  plate: { en: 'plate', es: 'un plato' }, bowl: { en: 'bowl', es: 'un pozuelo' }, glass: { en: 'glass', es: 'un vaso' }, cup: { en: 'cup', es: 'una taza' },
+  spoon: { en: 'spoon', es: 'una cuchara' }, fork: { en: 'fork', es: 'un tenedor' },
+  hat: { en: 'hat', es: 'un sombrero' }, cap: { en: 'cap', es: 'una gorra' }, bag: { en: 'bag', es: 'un bolso' }
+};
+/* Dónde está la exhibición de cada sección y qué tipos de artículos tiene */
+const CAT = {
+  mujer: { types: ['blouse', 'dress', 'skirt', 'bra', 'panties'], disp: 'rack', x0: 1.6, x1: 5.4, z: 7.0, y: 1.75, base: 0, n: 5 },
+  hombre: { types: ['shirtLong', 'shirtShort', 'tshirt', 'pants', 'shorts'], disp: 'rack', x0: 15.9, x1: 19.3, z: 8.0, y: 1.75, base: 0, n: 5 },
+  ninos: { types: ['tshirt', 'shorts', 'dress', 'pants'], disp: 'rack', x0: 15.9, x1: 19.3, z: 4.6, y: FLOOR_Y + 1.5, base: FLOOR_Y, n: 5, kid: true },
+  juguetes: { types: ['ball', 'doll', 'plane', 'teddy', 'car'], disp: 'table', x0: 1.9, x1: 5.1, z: 4.0, y: FLOOR_Y + .9, base: FLOOR_Y, n: 5, hasTable: true },
+  zapatos: { types: ['sneakers', 'sandals', 'boots'], disp: 'table', x0: 1.9, x1: 5.1, z: 3.3, y: .7, base: 0, n: 4 },
+  accesorios: { types: ['hat', 'cap', 'bag'], disp: 'table', x0: 9.0, x1: 11.0, z: 10.5, y: .9, base: 0, n: 4 },
+  electro: { types: ['fan', 'ac', 'microwave', 'blender', 'riceCooker', 'iron', 'kettle'], disp: 'table', x0: 7.5, x1: 12.0, z: 4.0, y: FLOOR_Y + .75, base: FLOOR_Y, n: 5, gap: .9, colors: ['white', 'black', 'gray', 'red', 'blue'] },
+  hogar: { types: ['broom', 'rug', 'pot', 'pan', 'plate', 'bowl', 'glass', 'cup', 'spoon', 'fork'], disp: 'table', x0: 7.8, x1: 12.0, z: 6.0, y: .8, base: 0, n: 5, gap: .84 }
+};
+const DISPLAYS = {};
+function buildDisplay(sec) {
+  const C = CAT[sec], grp = new THREE.Group();
+  scene.add(grp); DISPLAYS[sec] = grp;
+  if (C.disp === 'rack') {
+    cyl(.025, C.x1 - C.x0 + .3, (C.x0 + C.x1) / 2, C.y + .06, C.z, 0x888888, Math.PI / 2);
+    const h = C.y + .06 - C.base;
+    cyl(.025, h, C.x0 - .15, C.base + h / 2, C.z, 0x888888); cyl(.025, h, C.x1 + .15, C.base + h / 2, C.z, 0x888888);
+  } else if (!C.hasTable) {
+    boxB(C.x0 - .3, C.x1 + .3, C.base, C.y, C.z - .3, C.z + .3, 0x9b7653);
+  }
+  fillDisplay(sec, makeSet(sec).items);
+}
+function fillDisplay(sec, items) {
+  const C = CAT[sec], grp = DISPLAYS[sec];
+  while (grp.children.length) grp.remove(grp.children[0]);
+  items.forEach((it, i) => {
+    const g = makeItem(it.type, it.col[2], C.kid);
+    const gap = Math.min((C.x1 - C.x0) / items.length, C.gap || (C.disp === 'rack' ? .76 : .5)), mid = (C.x0 + C.x1) / 2;
+    g.position.set(mid + (i - (items.length - 1) / 2) * gap, C.y, C.z);
+    g.userData.item = it;
+    grp.add(g);
+  });
+}
+function makeSet(sec, want) {
+  const C = CAT[sec], n = C.n;
+  const tType = want && want.type && C.types.includes(want.type) ? want.type : pick(C.types);
+  const PAL = C.colors ? COLORS.filter(c => C.colors.includes(c[0])) : COLORS;
+  const tCol = (want && want.color && COLORS.find(c => c[0] === want.color)) || pick(PAL);
+  const target = { type: tType, col: tCol };
+  const items = [target], used = new Set([tType + tCol[0]]);
+  const add = it => { if (items.length < n && !used.has(it.type + it.col[0])) { used.add(it.type + it.col[0]); items.push(it); } };
+  shuffle(PAL.filter(c => c !== tCol)).slice(0, 2).forEach(c => add({ type: tType, col: c }));
+  shuffle(C.types.filter(t => t !== tType)).slice(0, 2).forEach(t => add({ type: t, col: tCol }));
+  let guard = 0; while (items.length < n && guard++ < 60) add({ type: pick(C.types), col: pick(PAL) });
+  return { target, items: shuffle(items) };
+}
+function reqPhrase(t, kid) {
+  const I = ITEM[t.type], c = t.col;
+  const who = kid ? (t.type === 'dress' ? ['daughter', 'hija'] : pick([['son', 'hijo'], ['daughter', 'hija']])) : null;
+  const en = I.pl ? `I'm looking for ${c[0]} ${I.en}${who ? ' for my ' + who[0] : ''}.` : `I want ${an(c[0])} ${c[0]} ${I.en}${who ? ' for my ' + who[0] : ''}.`;
+  return [en, `Quiero ${I.es} de color ${c[1]}${who ? ' para mi ' + who[1] : ''}.`];
+}
+function wrongPhrase(it, t) {
+  const I = ITEM[it.type], T = ITEM[t.type];
+  if (it.type === t.type) return I.pl
+    ? [`No, those are ${it.col[0]}. I want ${t.col[0]} ones.`, `No, esos son de color ${it.col[1]}. Yo los quiero de color ${t.col[1]}.`]
+    : [`No, that one is ${it.col[0]}. I want ${an(t.col[0])} ${t.col[0]} one.`, `No, ese es de color ${it.col[1]}. Yo quiero uno de color ${t.col[1]}.`];
+  if (it.type === 'shirtShort' && t.type === 'shirtLong') return [`No, that one has short sleeves. I want long sleeves.`, `No, esa tiene mangas cortas. Yo quiero mangas largas.`];
+  if (it.type === 'shirtLong' && t.type === 'shirtShort') return [`No, that one has long sleeves. I want short sleeves.`, `No, esa tiene mangas largas. Yo quiero mangas cortas.`];
+  const what = I.pl ? `No, those are ${I.en}.` : `No, that's ${an(I.en)} ${I.en}.`;
+  const want = T.pl ? `I want ${t.col[0]} ${T.en}.` : `I want ${an(t.col[0])} ${t.col[0]} ${T.en}.`;
+  return [`${what} ${want}`, `No, eso es ${I.es}. Yo quiero ${T.es} de color ${t.col[1]}.`];
+}
+
+/* El cliente que te sigue */
+const cust = new THREE.Group();
+const cBody = new THREE.Mesh(new THREE.CylinderGeometry(.2, .26, 1.1, 12), mat(0x2a9d8f)); cBody.position.y = .95;
+const cLegs = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .45, 10), mat(0x264653)); cLegs.position.y = .22;
+const cHead = new THREE.Mesh(new THREE.SphereGeometry(.17, 14, 10), mat(0x8d5a3b)); cHead.position.y = 1.68;
+cust.add(cBody, cLegs, cHead); cust.visible = false; scene.add(cust);
+for (const sec of Object.keys(CAT)) buildDisplay(sec);
+
+/* ================= MOVIMIENTO Y CHOQUES ================= */
+const P = { x: 10, z: 14.8, y: 0, yaw: 0, pitch: 0 };
+const R = .3;
+/* paredes como segmentos: [x1, z1, x2, z2, nivel] nivel 0 = abajo, 1 = arriba, 2 = ambos */
+const SEGS = [
+  [0, 0, 20, 0, 2], [20, 0, 20, 16, 2], [20, 16, 0, 16, 2], [0, 16, 0, 0, 2],
+  [13, 1, 13, 6, 2], [15, 1, 15, 6, 2], [13, 1, 15, 1, 0], [13, 6, 15, 6, 1], [0, 8, 13, 8, 1], [15, 8, 20, 8, 1],
+  [8, 0, 8, 2.5, 0], [9.33, 0, 9.33, 2.5, 0], [10.67, 0, 10.67, 2.5, 0], [12, 0, 12, 2.5, 0],
+  [15, 12, 18, 12, 0], [18, 12, 18, 13, 0], [18, 13, 15, 13, 0], [15, 13, 15, 12, 0],
+  [1.2, 9.6, 5.8, 9.6, 0], [1.2, 12.6, 5.8, 12.6, 0], [15.8, 6.0, 19.5, 6.0, 0], [15.8, 8.0, 19.4, 8.0, 0], [1.5, 7.0, 5.5, 7.0, 0],
+  [1.6, 3, 5.4, 3, 0], [5.4, 3, 5.4, 3.6, 0], [5.4, 3.6, 1.6, 3.6, 0], [1.6, 3.6, 1.6, 3, 0],
+  [.5, .6, .5, 5.6, 0], [.6, .5, 7, .5, 0], [.5, .6, .5, 7.4, 1], [.6, .5, 12.5, .5, 1],
+  [1.5, 3.6, 5.5, 3.6, 1], [5.5, 3.6, 5.5, 4.4, 1], [5.5, 4.4, 1.5, 4.4, 1], [1.5, 4.4, 1.5, 3.6, 1],
+  [7.2, 3.7, 12.3, 3.7, 1], [12.3, 3.7, 12.3, 4.3, 1], [12.3, 4.3, 7.2, 4.3, 1], [7.2, 4.3, 7.2, 3.7, 1],
+  [7.5, 5.7, 12.3, 5.7, 0], [12.3, 5.7, 12.3, 6.3, 0], [12.3, 6.3, 7.5, 6.3, 0], [7.5, 6.3, 7.5, 5.7, 0],
+  [15.8, 2.2, 19.5, 2.2, 1], [15.8, 4.6, 19.4, 4.6, 1],
+  [8.7, 10.2, 11.3, 10.2, 0], [11.3, 10.2, 11.3, 10.8, 0], [11.3, 10.8, 8.7, 10.8, 0], [8.7, 10.8, 8.7, 10.2, 0]
+];
+function groundAt(x, z, y) {
+  if (x > 13 && x < 15 && z > 1 && z < 6) return FLOOR_Y * (6 - z) / 5;
+  if (y > 1.6 && z < 8) return FLOOR_Y;
+  return 0;
+}
+function level() { return P.y > 1.6 ? 1 : 0; }
+function collide() {
+  const lv = level();
+  for (let it = 0; it < 3; it++) for (const s of SEGS) {
+    if (s[4] !== 2 && s[4] !== lv) continue;
+    const dx = s[2] - s[0], dz = s[3] - s[1], L2 = dx * dx + dz * dz || 1e-6;
+    let t = ((P.x - s[0]) * dx + (P.z - s[1]) * dz) / L2; t = Math.max(0, Math.min(1, t));
+    const cx = s[0] + t * dx, cz = s[1] + t * dz, ex = P.x - cx, ez = P.z - cz, d = Math.hypot(ex, ez);
+    if (d < R) { if (d < 1e-5) { P.x += R; continue; } P.x = cx + ex / d * R; P.z = cz + ez / d * R; }
+  }
+  P.x = Math.max(.31, Math.min(19.69, P.x)); P.z = Math.max(.31, Math.min(15.69, P.z));
+}
+const keys = {};
+addEventListener('keydown', e => { keys[e.code] = true; });
+addEventListener('keyup', e => { keys[e.code] = false; });
+const joy = { id: null, x: 0, y: 0, cx: 0, cy: 0 };
+const look = { id: null, lx: 0, ly: 0, sx: 0, sy: 0, t: 0 };
+const ray = new THREE.Raycaster();
+const cv = renderer.domElement;
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' && e.clientX < innerWidth * .45 && joy.id === null) {
+    joy.id = e.pointerId; joy.cx = e.clientX; joy.cy = e.clientY; joy.x = joy.y = 0;
+    const st = $('#stick'); st.style.left = e.clientX + 'px'; st.style.top = e.clientY + 'px'; st.style.display = 'block';
+  } else if (look.id === null) { look.id = e.pointerId; look.lx = look.sx = e.clientX; look.ly = look.sy = e.clientY; look.t = performance.now(); }
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', e => {
+  if (e.pointerId === joy.id) {
+    let dx = e.clientX - joy.cx, dy = e.clientY - joy.cy; const d = Math.hypot(dx, dy), m = 50;
+    if (d > m) { dx = dx / d * m; dy = dy / d * m; }
+    joy.x = dx / m; joy.y = dy / m;
+    $('#knob').style.left = (40 + dx) + 'px'; $('#knob').style.top = (40 + dy) + 'px';
+  } else if (e.pointerId === look.id) {
+    P.yaw -= (e.clientX - look.lx) * .005; P.pitch -= (e.clientY - look.ly) * .004;
+    P.pitch = Math.max(-1.1, Math.min(1.1, P.pitch));
+    look.lx = e.clientX; look.ly = e.clientY;
+  }
+});
+function endPtr(e) {
+  if (e.pointerId === joy.id) { joy.id = null; joy.x = joy.y = 0; $('#stick').style.display = 'none'; $('#knob').style.left = '40px'; $('#knob').style.top = '40px'; }
+  if (e.pointerId === look.id) {
+    if (e.type === 'pointerup' && Math.hypot(e.clientX - look.sx, e.clientY - look.sy) < 10 && performance.now() - look.t < 500) onTap(e.clientX, e.clientY);
+    look.id = null;
+  }
+}
+function onTap(x, y) {
+  if (!mission || mission.phase !== 'pick' || mission.done) return;
+  const r = cv.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1), camera);
+  const hits = ray.intersectObjects(DISPLAYS[mission.pickSec].children, true);
+  if (!hits.length) return;
+  if (hits[0].distance > 6) { toast('Acércate más al estante 🙂'); return; }
+  let o = hits[0].object;
+  while (o && !o.userData.item) o = o.parent;
+  if (o) choosePick(o);
+}
+cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr);
+
+function teleport(x, z, f, yaw) { P.x = x; P.z = z; P.y = f ? FLOOR_Y : 0; P.yaw = yaw; P.pitch = 0; trail.length = 0; }
+
+/* ================= ZONAS, LEYENDA Y MISIONES ================= */
+let zone = null, zoneT = 0, pendingZone = null, active = false, mission = null;
+function zoneAt() {
+  const lv = level();
+  for (const z of ZONES) if ((z.f === 2 || z.f === lv) && P.x >= z.x0 && P.x < z.x1 && P.z >= z.z0 && P.z < z.z1) return z.id;
+  return null;
+}
+function showCaption(id) {
+  const Pl = PLACES[id], d = DIRS[id], c = $('#cap');
+  c.innerHTML = `<div class="row" style="margin-top:0"><span class="where">📍 ${esc(Pl.en)}</span><span class="es">${esc(Pl.es)}</span>
+      <button class="mini" id="say">🔊</button><button class="mini" id="more">📖 Palabras</button>${CAT[id] ? '<button class="b1" id="serve">🛍️ Atender aquí</button>' : ''}</div>
+    ${d ? `<div class="tip">Si preguntan, dile: <b>${esc(d[0])}</b> <button class="mini" id="dir">🔊</button> <span class="es">${esc(d[1])}</span></div>` : ''}
+    <div class="chips hidden" id="wchips">${Pl.words.map((w, i) => `<button data-w="${i}">🔊 ${esc(w[0])} · ${esc(w[1])}</button>`).join('')}</div>`;
+  c.classList.toggle('hidden', !!(mission && !mission.done));
+  on('#say', () => speak(Pl.say));
+  on('#more', () => $('#wchips').classList.toggle('hidden'));
+  on('#serve', serveHere);
+  on('#dir', () => speak(d[0]));
+  c.querySelectorAll('[data-w]').forEach(b => b.onclick = () => speak(Pl.words[+b.dataset.w][0]));
+}
+function enterZone(id) {
+  zone = id;
+  if (!active || !id) return;
+  if (mission && !mission.done) {
+    if (mission.phase === 'walk' && id === mission.target) return missionSuccess();
+    showCaption(id);
+    return;
+  }
+  showCaption(id);
+  speak(PLACES[id].say);
+}
+function updateScore() { $('#score').textContent = `✔ ${S.tour.served} · ✘ ${S.tour.errors}`; }
+const CUST_COLORS = [[0x2a9d8f, 0x8d5a3b], [0xdb2777, 0xe0b48a], [0x6d597a, 0x5a3520], [0xf59e0b, 0x8d5a3b], [0x1d4ed8, 0xf1c9a5]];
+function startMission() {
+  let req;
+  do { req = pick(REQUESTS); } while (mission && req === mission.req);
+  mission = { req, target: req.target, phase: 'ask' };
+  const cc = pick(CUST_COLORS); cBody.material = mat(cc[0]); cHead.material = mat(cc[1]);
+  trail.length = 0;
+  const fx = P.x - Math.sin(P.yaw) * 2.2, fz = P.z - Math.cos(P.yaw) * 2.2;
+  cust.position.set(fx, P.y, fz);
+  cust.rotation.y = Math.atan2(P.x - fx, P.z - fz);
+  cust.visible = true;
+  P.pitch = -.12;
+  $('#views').classList.add('hidden');
+  $('#cap').classList.add('hidden');
+  $('#mission').classList.add('hidden');
+  askRound();
+  sayCustomer(req.q[0]);
+}
+function askRound() {
+  const req = mission.req;
+  const opts = shuffle([{ en: req.ok[0], es: req.ok[1], ok: true }, ...req.t.map(t => ({ en: t[0], es: t[1], why: t[2], ok: false }))]);
+  const a = $('#ask');
+  a.innerHTML = `<div class="who">🧍 Un cliente te pide</div>
+    <div class="bigq">${esc(req.q[0])}</div>
+    <div class="es hidden" id="qes">${esc(req.q[1])}</div>
+    <div class="row" style="margin-top:0"><button class="mini" id="q1">🔊 Otra vez</button><button class="mini" id="q2">🐢 Lento</button><button class="mini" id="q3">¿Qué significa?</button><button class="mini" id="q4">✕ Cancelar</button></div>
+    <div class="small" style="color:#94a3b8;font-size:12px">¿Qué le respondes?</div>
+    ${opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.en)}<small>${esc(o.es)}</small></button><div class="fb" id="fb${i}"></div>`).join('')}`;
+  a.classList.remove('hidden'); a.scrollTop = 0;
+  on('#q1', () => sayCustomer(req.q[0]));
+  on('#q2', () => speak(req.q[0], { pitch: 1.25, rate: .6 }));
+  on('#q3', () => $('#qes').classList.remove('hidden'));
+  on('#q4', endMission);
+  a.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(opts[+b.dataset.i], b));
+}
+async function answer(o, btn) {
+  if (!mission || mission.phase !== 'ask') return;
+  const a = $('#ask'), fb = $('#fb' + btn.dataset.i);
+  if (!o.ok) {
+    btn.classList.add('wrong'); btn.disabled = true;
+    fb.innerHTML = `<div class="why">✘ <b>Incorrecta.</b> ${esc(o.why)}</div>`;
+    S.tour.errors++; save(); updateScore();
+    speak(o.en);
+    return;
+  }
+  mission.phase = 'say'; mission.sayTries = 0; mission.sayOpt = o;
+  a.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b !== btn) b.classList.add('hidden'); });
+  a.querySelectorAll('.fb').forEach(f => { if (f !== fb) f.classList.add('hidden'); });
+  btn.classList.add('right');
+  fb.innerHTML = `<div class="good">✔ <b>¡Correcta!</b> Ahora <b>dísela en voz alta</b> al cliente.
+    <div class="row"><button class="mic" id="mic">🎤 Hablar</button><button class="mini" id="hear">🔊 Escuchar</button><button class="mini" id="slow">🐢 Lento</button></div>
+    <div id="heard" class="tip"></div></div>`;
+  on('#mic', () => listen());
+  on('#hear', () => speak(o.en));
+  on('#slow', () => speak(o.en, { rate: .6 }));
+  btn.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  await speak(o.en);
+  if (mission && mission.phase === 'say') listen();
+}
+/* ---- Reconocimiento de voz: hay que decir la frase correcta ---- */
+let rec = null;
+function stopRec() { if (rec) { try { rec.onend = null; rec.abort(); } catch (e) {} rec = null; } }
+const CONTR = { "it's": 'it is', "they're": 'they are', "we're": 'we are', "i'm": 'i am', "don't": 'do not', "you're": 'you are', "that's": 'that is', "here's": 'here is', "there's": 'there is', "let's": 'let us', "can't": 'can not' };
+function words(s) {
+  return s.toLowerCase().replace(/[’`]/g, "'").split(/\s+/)
+    .map(w => { const k = w.replace(/[^a-z']/g, ''); return CONTR[k] || k; }).join(' ')
+    .replace(/'/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+}
+function scoreSay(heard, target) {
+  const tw = words(target), hw = new Set(words(heard));
+  const miss = new Set(tw.filter(w => !hw.has(w)));
+  return { s: (tw.length - tw.filter(w => miss.has(w)).length) / (tw.length || 1), miss };
+}
+function sayHeard(html) { const h = $('#heard'); if (h) h.innerHTML = html; }
+function sayFail(html) {
+  mission.sayTries++;
+  const skip = mission.sayTries >= 3 ? ` <button class="mini" id="skip">Seguir sin micrófono</button>` : '';
+  sayHeard(html + skip);
+  on('#skip', () => { stopRec(); startWalk(); });
+}
+function listen() {
+  if (!mission || mission.phase !== 'say') return;
+  const SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const o = mission.sayOpt;
+  if (!SRC) { mission.sayTries = 2; return sayFail('Este navegador no reconoce la voz. Usa <b>Chrome</b> o <b>Edge</b>.'); }
+  stopRec();
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  const r = new SRC(); rec = r;
+  r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+  const mic = $('#mic');
+  if (mic) { mic.classList.add('on'); mic.textContent = '🎙️ Escuchando… habla ahora'; }
+  sayHeard('');
+  let handled = false;
+  r.onresult = e => {
+    handled = true;
+    const alts = [...e.results[0]].map(x => x.transcript);
+    let best = null, bestTxt = alts[0] || '';
+    for (const t of alts) { const sc = scoreSay(t, o.en); if (!best || sc.s > best.s) { best = sc; bestTxt = t; } }
+    if (best && best.s >= .7) {
+      sayHeard(`<span class="ok">✔ ¡Te entendí!</span> «${esc(bestTxt)}»`);
+      mission.phase = 'said';
+      setTimeout(startWalk, 900);
+    } else {
+      const marked = o.en.split(' ').map(tok => words(tok).some(w => best && best.miss.has(w)) ? `<span class="miss">${esc(tok)}</span>` : `<span class="hit">${esc(tok)}</span>`).join(' ');
+      sayFail(`✘ Entendí: «${esc(bestTxt)}»<br>Faltó lo que está en rojo: ${marked}<br>Toca 🎤 e inténtalo otra vez.`);
+    }
+  };
+  r.onerror = e => {
+    handled = true;
+    const msg = { 'not-allowed': 'El navegador no deja usar el micrófono. Dale <b>Permitir</b> cuando lo pida (candado o icono junto a la dirección).',
+      'service-not-allowed': 'El navegador no deja usar el micrófono. Dale <b>Permitir</b>.',
+      'no-speech': 'No te escuché. Toca 🎤 y habla más alto.', 'audio-capture': 'No encuentro micrófono en este equipo.',
+      'network': 'El reconocimiento de voz necesita internet.' }[e.error] || ('Error del micrófono: ' + e.error);
+    if (e.error !== 'aborted') sayFail('✘ ' + msg);
+  };
+  r.onend = () => {
+    const m = $('#mic'); if (m) { m.classList.remove('on'); m.textContent = '🎤 Hablar'; }
+    if (!handled && mission && mission.phase === 'say') sayFail('No te escuché. Toca 🎤 y habla.');
+    if (rec === r) rec = null;
+  };
+  try { r.start(); } catch (e) { sayFail('No pude abrir el micrófono. Toca 🎤 otra vez.'); }
+}
+async function startWalk() {
+  if (!mission || (mission.phase !== 'say' && mission.phase !== 'said')) return;
+  stopRec();
+  $('#ask').classList.add('hidden');
+  mission.phase = 'walk';
+  trail.length = 0;
+  cust.position.set(P.x + Math.sin(P.yaw) * 1.3, P.y, P.z + Math.cos(P.yaw) * 1.3);
+  const m = $('#mission');
+  m.innerHTML = `<div class="t">🎯 Misión · llévalo caminando, te va a seguir</div>
+    <div class="q">🧍 ${esc(FIRST_TIME[0])}</div>
+    <div class="es">${esc(FIRST_TIME[1])}</div>
+    <div class="tip">Busca: <b>${esc(mission.req.ask[0])}</b> <span class="es">(${esc(mission.req.ask[1])})</span></div>
+    <div class="row"><button class="mini" id="m1">🔊 Otra vez</button><button class="b1" id="m4">📍 ¡Es aquí!</button><button class="mini" id="m3">✕ Cancelar</button></div>`;
+  m.classList.remove('hidden');
+  on('#m1', () => sayCustomer(FIRST_TIME[0]));
+  on('#m3', endMission);
+  on('#m4', claimHere);
+  await sayCustomer(FIRST_TIME[0]);
+  if (mission && mission.phase === 'walk' && zone === mission.target) missionSuccess();
+}
+function endMission() {
+  stopRec();
+  mission = null; cust.visible = false;
+  $('#mission').classList.add('hidden'); $('#ask').classList.add('hidden'); $('#views').classList.remove('hidden');
+  if (zone) showCaption(zone);
+}
+async function missionSuccess() {
+  if (!mission || mission.done || mission.phase !== 'walk') return;
+  const T = mission.target, d = DIRS[T];
+  if (CAT[T]) {
+    mission.phase = 'arrived';
+    const m0 = $('#mission');
+    m0.innerHTML = `<div class="ok">✔ ¡Llegaron a la sección correcta!</div><div class="q">🧍 Oh, here it is! Let me see…</div><div class="es">¡Ah, aquí está! A ver…</div>`;
+    await sayCustomer('Oh, here it is! Let me see…');
+    startPick(T, mission.req.item);
+    return;
+  }
+  mission.done = true;
+  S.tour.served++; save(); updateScore();
+  const m = $('#mission');
+  m.innerHTML = `<div class="ok">✔ ¡Lo trajiste al lugar correcto!</div>
+    <div class="q">🧍 ${esc(ARRIVED[0])}</div><div class="es">${esc(ARRIVED[1])}</div>
+    <div class="tip">Si no puedes acompañarlo, también puedes decirle:<br><b>${esc(d[0])}</b><br><span class="es">${esc(d[1])}</span></div>
+    <div class="row"><button class="mini" id="d1">🔊 Escuchar</button><button class="b1" id="again">🎯 Otro cliente</button><button class="mini" id="free">Seguir caminando</button></div>`;
+  on('#d1', () => speak(d[0]));
+  on('#again', () => { teleport(10, 14.8, 0, 0); startMission(); });
+  on('#free', endMission);
+  await sayCustomer(ARRIVED[0]);
+  await wait(300);
+  speak(d[0]);
+}
+function startPick(sec, want) {
+  const set = makeSet(sec, want);
+  fillDisplay(sec, set.items);
+  mission.phase = 'pick'; mission.pickSec = sec; mission.pick = set;
+  mission.pickReq = reqPhrase(set.target, CAT[sec].kid);
+  showPickCard();
+  sayCustomer(mission.pickReq[0]);
+}
+function showPickCard(wrong) {
+  const q = mission.pickReq, m = $('#mission');
+  m.innerHTML = `<div class="t">🛍️ Atiende · acércate y toca lo que pide</div>
+    <div class="q">🧍 ${esc(q[0])}</div>
+    <div class="es hidden" id="pes">${esc(q[1])}</div>
+    ${wrong ? `<div class="why">✘ 🧍 ${esc(wrong[0])}<br><span class="es">${esc(wrong[1])}</span></div>` : ''}
+    <div class="row"><button class="mini" id="p1">🔊 Otra vez</button><button class="mini" id="p2">🐢 Lento</button><button class="mini" id="p3">¿Qué significa?</button><button class="mini" id="m3">✕ Cancelar</button></div>`;
+  m.classList.remove('hidden');
+  on('#p1', () => sayCustomer(q[0]));
+  on('#p2', () => speak(q[0], { pitch: 1.25, rate: .6 }));
+  on('#p3', () => $('#pes').classList.remove('hidden'));
+  on('#m3', endMission);
+}
+function choosePick(obj) {
+  const it = obj.userData.item, t = mission.pick.target;
+  obj.position.y += .06; setTimeout(() => { obj.position.y -= .06; }, 250);
+  if (it === t) return finishPick();
+  S.tour.errors++; save(); updateScore();
+  const w = wrongPhrase(it, t);
+  showPickCard(w);
+  sayCustomer(w[0]);
+}
+async function finishPick() {
+  const t = mission.pick.target, I = ITEM[t.type];
+  mission.done = true;
+  S.tour.served++; save(); updateScore();
+  const nounEs = I.es.split(' ').slice(1).join(' ');
+  const m = $('#mission');
+  m.innerHTML = `<div class="ok">✔ ¡Eso es justo lo que buscaba!</div>
+    <div class="q">🧍 Yes! That's the one. Thank you!</div><div class="es">¡Sí! Ese es. ¡Gracias!</div>
+    <div class="tip">Aprendiste: <b>${esc(t.col[0])}</b> = ${esc(t.col[1])} · <b>${esc(I.en)}</b> = ${esc(nounEs)}<br>Al dárselo, di: <b>Here you go!</b> <span class="es">(¡Aquí tiene!)</span></div>
+    <div class="row"><button class="mini" id="d1">🔊 Here you go!</button><button class="b1" id="again">🎯 Otro cliente</button><button class="mini" id="free">Seguir caminando</button></div>`;
+  on('#d1', () => speak('Here you go!'));
+  on('#again', () => { teleport(10, 14.8, 0, 0); startMission(); });
+  on('#free', endMission);
+  await sayCustomer(`Yes! That's the one. Thank you!`);
+}
+function serveHere() {
+  const sec = zone;
+  if (!CAT[sec] || (mission && !mission.done)) return;
+  mission = { standalone: true, target: sec, phase: 'pick' };
+  const cc = pick(CUST_COLORS); cBody.material = mat(cc[0]); cHead.material = mat(cc[1]);
+  trail.length = 0;
+  cust.position.set(P.x + Math.sin(P.yaw) * 1.2, P.y, P.z + Math.cos(P.yaw) * 1.2);
+  cust.visible = true;
+  $('#views').classList.add('hidden'); $('#cap').classList.add('hidden');
+  startPick(sec);
+}
+function claimHere() {
+  if (!mission || mission.done || mission.phase !== 'walk') return;
+  const id = zone;
+  if (id === mission.target) return missionSuccess();
+  S.tour.errors++; save(); updateScore();
+  const here = SECT[id] ? SECT[id].here : [`Hmm… there's nothing here.`, `Mmm… aquí no hay nada.`];
+  const ask = mission.req.ask;
+  const line = [`${here[0]} But I'm looking for ${ask[0]}.`, `${here[1]} Pero yo busco ${ask[1]}.`];
+  toast(`🧍 ${line[0]}\n${line[1]}`);
+  sayCustomer(line[0]);
+}
+on('#missionbtn', () => { if (!active || (mission && !mission.done)) return; teleport(10, 14.8, 0, 0); startMission(); });
+
+/* Botones para saltar */
+for (const [name, v] of Object.entries(VIEWS)) {
+  const b = document.createElement('button'); b.textContent = name;
+  b.onclick = () => teleport(...v);
+  $('#views').appendChild(b);
+}
+
+/* ================= MINUTOS Y META ================= */
+function toast(msg) { const e = $('#toast'); e.innerText = msg; e.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hidden'), 4500); }
+function updateMins() { $('#mins').textContent = Math.floor(dayRec().ms / 60000) + '/' + CFG.goalMin + ' min'; }
+function checkGoal() {
+  const d = dayRec();
+  if (d.ms < CFG.goalMin * 60000 || d.goal) return;
+  d.goal = true;
+  const t = today();
+  S.streak = S.lastGoal === addDays(t, -1) ? (S.streak || 0) + 1 : (S.lastGoal === t ? S.streak : 1);
+  S.lastGoal = t; save();
+  toast(`🎉 ¡Meta de ${CFG.goalMin} minutos cumplida! Racha: ${S.streak} día(s)`);
+}
+setInterval(() => {
+  if (active && document.visibilityState === 'visible') {
+    const d = dayRec(); d.ms += 1000;
+    if (d.ms % 10000 === 0) save();
+    updateMins(); checkGoal();
+  }
+}, 1000);
+
+/* ================= BUCLE PRINCIPAL ================= */
+const trail = [];
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const canWalk = active && !(mission && ['ask', 'say', 'said'].includes(mission.phase));
+  if (canWalk) {
+    let fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y;
+    let str = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + joy.x;
+    if (keys.ArrowLeft) P.yaw += 2 * dt;
+    if (keys.ArrowRight) P.yaw -= 2 * dt;
+    const len = Math.hypot(fwd, str); if (len > 1) { fwd /= len; str /= len; }
+    const sp = 2.3 * (keys.ShiftLeft || keys.ShiftRight ? 1.8 : 1);
+    P.x += (-Math.sin(P.yaw) * fwd + Math.cos(P.yaw) * str) * sp * dt;
+    P.z += (-Math.cos(P.yaw) * fwd - Math.sin(P.yaw) * str) * sp * dt;
+    collide();
+    const gy = groundAt(P.x, P.z, P.y);
+    P.y += (gy - P.y) * Math.min(1, dt * 14);
+    const zid = zoneAt();
+    if (zid !== pendingZone) { pendingZone = zid; zoneT = now; }
+    else if (zid !== zone && now - zoneT > 450) enterZone(zid);
+    if (cust.visible && mission && !['ask', 'say', 'said'].includes(mission.phase)) {
+      trail.push({ x: P.x, y: P.y, z: P.z, t: now });
+      while (trail.length > 2 && now - trail[1].t > 900) trail.shift();
+      const tgt = trail[0];
+      if (tgt && Math.hypot(tgt.x - P.x, tgt.z - P.z) > 0.9) { cust.position.x += (tgt.x - cust.position.x) * Math.min(1, dt * 4); cust.position.z += (tgt.z - cust.position.z) * Math.min(1, dt * 4); }
+      cust.position.y += (groundAt(cust.position.x, cust.position.z, cust.position.y) - cust.position.y) * Math.min(1, dt * 10);
+      cust.rotation.y = Math.atan2(P.x - cust.position.x, P.z - cust.position.z);
+    }
+  }
+  camera.position.set(P.x, P.y + 1.6, P.z);
+  camera.rotation.set(P.pitch, P.yaw, 0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+on('#go', () => {
+  $('#start').classList.add('hidden');
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+  active = true;
+  zone = null;
+});
+updateMins(); updateScore();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
