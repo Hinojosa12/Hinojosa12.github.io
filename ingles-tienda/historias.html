@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -400,7 +400,7 @@ async function fullText(st) {
   const playAll = async () => { for (let i = 0; i < lines.length; i++) { render(i); bind(); await speak(lines[i].en); await wait(250); } render(-1); bind(); };
   const bind = () => on('#all', playAll);
   bind();
-  await new Promise(r => { const loop = () => on('#next', r); loop(); const obs = new MutationObserver(loop); obs.observe($('#card'), { childList: true }); });
+  await new Promise(r => { const done = () => { obs.disconnect(); r(); }; const loop = () => on('#next', done); const obs = new MutationObserver(loop); obs.observe($('#card'), { childList: true }); loop(); });
   /* ordenar las escenas en el orden de la historia */
   while (true) {
     const pool = shuffle(lines.map((L, i) => i)), placed = [];
